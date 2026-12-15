@@ -1,0 +1,17 @@
+# Harbour Rush
+
+Drive a Hong Kong red taxi against an open-wheel rival through a fictional city inspired by Nathan Road, Victoria Harbour and a cable-stayed bridge. The three-gate race shares its roads with taxis, buses, minibuses and trams.
+
+Save **index.html** and open it with a WebGL 2 browser. The game includes Three.js and its MIT licence, generates geometry and textures locally and synthesizes sound with Web Audio. It uses system fonts and needs no downloads. If iPhone Files shows a document preview, open the HTML as a web page in Safari. Turn the phone sideways for the driving controls.
+
+## Driving
+
+Hold **W** or **↑** through the countdown, steer with **A/D** or **←/→**, and brake or reverse with **S** or **↓**. Hold **Space** to break rear grip, release it and counter-steer to straighten. **R** resets and repairs, **C** changes camera and **F** switches to free roam. **Enter** restarts, **M** opens the map, **V** toggles sound, **P** pauses and **T** toggles touch controls. Backtick shows the frame counters.
+
+On a touchscreen, tap **Tap to race**, then hold **Gas** with one thumb and steer with the other. **Brake / R** brakes and reverses. Hold **Drift** to slide. Pause to enable automatic throttle. Tap **Race again** at the finish.
+
+Beat the rival through all checkpoints. The last checkpoint is the finish. A negative split means you are ahead of your best single lap. Times persist in this browser when local storage is available.
+
+## About this build
+
+This is a procedural Three.js demo built iteratively with AI. The road layout, vehicles, driving and control logic come from the exact uploaded Iteration 7 HTML. This local history starts with that file. The [scene QA notes](Scene-QA.md) cover measurements, compromises and the [verification images](screenshots/iteration-8/). The game only needs index.html.

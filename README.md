@@ -15,3 +15,11 @@ Beat the rival through all checkpoints. The last checkpoint is the finish. A neg
 ## About this build
 
 This is a procedural Three.js demo built iteratively with AI. The road layout, vehicles, driving and control logic come from the exact uploaded Iteration 7 HTML. This local history starts with that file. The [scene QA notes](Scene-QA.md) cover measurements, compromises and the [verification images](screenshots/iteration-8/). The game only needs index.html.
+
+## Nathan Road at night
+
+Iteration 9 sets the race at night. Look for the red Skyloom Air billboard and seven lightboxes above the double-decker queue. The extra traffic leaves the inner outbound lane open at the start. The original traffic can still merge, so watch for indicators and brake lights.
+
+See the [night verification notes](Night-QA.md) for frame counts, scripted runs and limitations.
+
+[Street-level view](screenshots/iteration-9/street.jpg) · [Chase](screenshots/iteration-9/chase.jpg) · [Harbour](screenshots/iteration-9/harbour.jpg) · [Mobile](screenshots/iteration-9/mobile.jpg)

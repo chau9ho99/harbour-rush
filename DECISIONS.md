@@ -12,3 +12,16 @@
 - Animate the ferry, wake, water normals, moored boats, pedestrian movement and buoy flashes with the existing game clock.
 - Keep the bus stop display and street signs on the built-in system font stacks with Traditional Chinese and English labels.
 - Test matched views against the uploaded HTML and distinguish the software renderer from the hardware performance target.
+
+# Iteration 9 decisions
+
+- Use the reference for light, height relationships and traffic spacing. All artwork is generated locally and the photograph is absent from the game.
+- Fix the time at night with minimal horizon haze, bright arcade soffits, dark glass and a repeating arch facade on five existing Nathan Road lots.
+- Use the existing fonts for a fictional airline campaign, stacked directory signs and a second bus service.
+- Keep player, rival and bus geometry. Draw illuminated cabins in glass materials and vary commercial and private sedan liveries on the existing geometry.
+- Seed an additional 39 vehicles at reset. Keep the new queues out of the inside outbound lane and retain the existing controller for following distances.
+- Pool camera-facing glows and road light cones, project the player beams in road coordinates and reuse the planar reflection pass.
+- Limit close traffic cab detail to two on desktop and one on touch or reduced resolution. Use existing lighter wheel geometry on the buses.
+- Batch distant bus bodies and omit distant vehicle reflections and high facade trim from the road reflection budget.
+- Retain the original route, driving, rival, type stacks, adaptive resolution and input. Test desktop keyboard and emulated multitouch separately.
+- Commit only to local history and keep the game playable from one HTML file.

@@ -75,3 +75,6 @@
 - Round 3 uses a second original atlas for residential glazing, keeps the Poly Haven concrete layers and culls bracket, pipe and runoff detail near the camera.
 - Round 4 uses separate silhouettes in reflections and cuts out parking bays beyond the race lane, so the moving fleet keeps its existing collision and steering model.
 - Round 5 keeps articulated walkers near the camera, renders distant queues with simple silhouettes and uses depth-based optics only on the higher post tier.
+
+## Iteration 16
+- Round 6 places a mix of real and historical place names on original text-only boards, adds market stock to the deferred downloads and keeps procedural fallback art.

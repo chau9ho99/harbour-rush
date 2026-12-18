@@ -1,4 +1,4 @@
-# Mong Kok after dark · Iteration 15
+# Mong Kok after dark · Iterations 15 and 16
 
 [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/)
 
@@ -117,3 +117,27 @@ The HUD stays in its own pass. Auto on smaller screens can omit the lens samples
 | [Pedestrian area](screenshots/iteration-15/r5-sai.jpg) | 94,539 | 50 | 1280 × 800 |
 | [Portland at the stall](screenshots/iteration-15/r5-food.jpg) | 125,917 | 61 | 1280 × 800 |
 | [Mobile](screenshots/iteration-15/r5-m-drive.jpg) | 132,322 | 56 | 1055 × 488 |
+
+## 6 · Iteration 16 begins in Mong Kok
+
+| What stood out after round 5 | Change |
+|---|---|
+| Invented businesses made the district anonymous | Anchored eight bilingual vertical signs and 20 named fascias near specific lots. Real and historical names use original typesetting. Other shops carry product categories. |
+| The characters did not fit new lengths | Rebuilt two font subsets with verified coverage of 402 characters each. Distributed the stroke height over three to five characters. Moved a lamp whose post bisected 朗豪坊. |
+| No wayfinding beyond the visible streets | Added 12 bilingual direction plates, including 金魚街, 兆萬中心, 豉油街, 廣華街, 登打士街 and 油麻地果欄. These are directions rather than extra roads. |
+| The market was full of identical bright blocks | Added racks of hanging clothes, scarves, shoes, folded goods, crates and fruit. A new 401,554-byte original AI texture atlas streams after the first frame. |
+| Market shoppers stood in the road | Recessed the booths, moved waiting buyers onto the pavement, added angled braces, fluorescent tubes and work lights. |
+
+The first view now reads as Portland Street, with different sign lengths and fewer repeated words. The second still needs better junction furniture. These are mixed-era interpretations, not a guide to present-day tenants. The photos were not included in the game.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-15/r6-lane.jpg) | 139,603 | 61 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-15/r6-axis.jpg) | 118,416 | 60 | 1280 × 800 |
+| [Chase](screenshots/iteration-15/r6-drive.jpg) | 143,049 | 75 | 1280 × 800 |
+| [Portland landmarks](screenshots/iteration-15/r6-names.jpg) | 128,531 | 57 | 1280 × 800 |
+| [Market](screenshots/iteration-15/r6-market.jpg) | 93,507 | 52 | 1280 × 800 |
+| [Ladies’ Market](screenshots/iteration-15/r6-ladies.jpg) | 106,091 | 49 | 1280 × 800 |
+| [Argyle Centre](screenshots/iteration-15/r6-centre.jpg) | 66,371 | 56 | 1280 × 800 |
+| [Fruit Market sign](screenshots/iteration-15/r6-direction.jpg) | 23,595 | 39 | 1280 × 800 |
+| [Fa Yuen Street](screenshots/iteration-15/r6-fa.jpg) | 84,185 | 48 | 1280 × 800 |

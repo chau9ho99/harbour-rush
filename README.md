@@ -1,6 +1,6 @@
 # Harbour Rush
 
-[Iteration 15 · Rendering comparisons and performance](Street-QA.md)
+[Iterations 15–16 · Rendering comparisons and performance](Street-QA.md)
 
 [Play Harbour Rush](https://chau9ho99.github.io/harbour-rush/) · [Nathan Road](screenshots/iteration-14/nathan.jpg) · [Sai Yeung Choi Street South](screenshots/iteration-14/sai-yeung-choi.jpg) · [Tung Choi Street](screenshots/iteration-14/tung-choi.jpg) · [Mobile](screenshots/iteration-14/mobile.jpg)
 
@@ -8,9 +8,13 @@ Race a red taxi north on Nathan Road, turn right onto Argyle Street, then right 
 
 ## Mong Kok course
 
+[Langham Place and Newport Theatre](screenshots/iteration-15/r6-names.jpg) · [Ladies’ Market](screenshots/iteration-15/r6-ladies.jpg) · [Argyle Centre](screenshots/iteration-15/r6-centre.jpg)
+
+The signage spans different years. These shop names are typeset in the game’s own fonts, with no copied logos or affiliation. Locations are approximate. The directions include places outside the playable grid.
+
 Street order and approximate centreline offsets are based on [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), used under the Open Database License. The simplified grid in index.html is available under the same licence. The grid is rotated to align Nathan Road with the screen. Street widths, turn radii, station exits and building lots are approximations. The model covers selected blocks and omits minor roads. [Mong Kok street photographs](https://en.wikipedia.org/wiki/Mong_Kok) informed the scene. The game contains no copied photographs.
 
-This is a closed course with fictional shops, historical pedestrianisation on Sai Yeung Choi Street South and race traffic through the market. Traffic directions and vehicle access differ from real streets. The earlier waterfront course is available in the [previous version](https://github.com/chau9ho99/harbour-rush/tree/ff297a9).
+This is a closed course with real and historical Mong Kok names, historical pedestrianisation on Sai Yeung Choi Street South and race traffic through the market. Traffic directions and vehicle access differ from real streets. The earlier waterfront course is available in the [previous version](https://github.com/chau9ho99/harbour-rush/tree/ff297a9).
 
 [Previous chase camera](screenshots/iteration-14/before.jpg) · [Same camera in Mong Kok](screenshots/iteration-14/chase.jpg) · [Fa Yuen Street](screenshots/iteration-14/fa-yuen.jpg) · [Portland Street](screenshots/iteration-14/portland.jpg)
 
@@ -30,7 +34,7 @@ This is a procedural Three.js demo built iteratively with AI. Development starte
 
 ## Rendering assets
 
-The original shop and residential texture sheets in `assets/shop-bays.webp` and `assets/windows.webp` were generated with AI for this build. They are materials for the recessed windows. The screenshots are direct WebGL captures. No supplied reference photo is bundled. These materials load after the first game frame, and the local procedural bays work without a network.
+The original shop, residential and market texture sheets in `assets/shop-bays.webp`, `assets/windows.webp` and `assets/stock.webp` were generated with AI for this build. They are materials for the recessed windows. The screenshots are direct WebGL captures. No supplied reference photo is bundled. These materials load after the first game frame, and the local procedural bays work without a network.
 
 ## Earlier builds
 

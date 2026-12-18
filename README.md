@@ -30,7 +30,7 @@ This is a procedural Three.js demo built iteratively with AI. Development starte
 
 ## Rendering assets
 
-The original shop interior sheet in `assets/shop-bays.webp` was generated with AI for the fictional retailers in this build. It is a material for the recessed shop windows. The screenshots are direct WebGL captures. No supplied reference photo is bundled. This material loads after the first game frame, and the local procedural bays work without a network.
+The original shop and residential texture sheets in `assets/shop-bays.webp` and `assets/windows.webp` were generated with AI for this build. They are materials for the recessed windows. The screenshots are direct WebGL captures. No supplied reference photo is bundled. These materials load after the first game frame, and the local procedural bays work without a network.
 
 ## Earlier builds
 

@@ -53,3 +53,23 @@ The first photograph has irregular interiors, small specular highlights and dark
 | [Chase](screenshots/iteration-15/r2-drive.jpg) | 114,827 | 65 | 1280 × 800 |
 | [Kitchen](screenshots/iteration-15/r2-shops.jpg) | 75,103 | 53 | 1280 × 800 |
 | [Pavement](screenshots/iteration-15/r2-pavement.jpg) | 71,316 | 47 | 1280 × 800 |
+
+## 3 · Upper floors and building services
+
+| What stood out after round 2 | Change |
+|---|---|
+| Amber rectangles stood in for flats | Randomized 16 window finishes, curtain types, glass, shadows, mixed fluorescent and tungsten interiors. |
+| Flat wall colour made entire blocks read as one material | Mixed the existing concrete scan with runoff, grout, weathering, staining and wall-specific tint. |
+| Air conditioners floated or repeated at fixed intervals | Added individual brackets, coolant lines, fins, contact grime and rust drips aligned to the units. |
+| Balconies and wires were missing from the sightline | Added projecting bays, clothes on balconies, drain pipes and sagging wire runs above the shops. |
+| The roofline and commercial towers had a uniform grid | Added rooftop plant, tanks and aerials, grouped office lighting and tinted glass reflections. |
+
+The first trial also exposed sparkling metal door frames. Fractional interpolation between material indices selected the shop image on scattered pixels. The revised half-integer cutoffs remove those speckles. Compared with the references the extra depth reads best at oblique angles, but the pavements and road edges remain bare.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-15/r3-lane.jpg) | 61,339 | 48 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-15/r3-axis.jpg) | 97,212 | 54 | 1280 × 800 |
+| [Chase](screenshots/iteration-15/r3-drive.jpg) | 113,729 | 66 | 1280 × 800 |
+| [Street level](screenshots/iteration-15/r3-arch.jpg) | 88,571 | 53 | 1280 × 800 |
+| [Pavement](screenshots/iteration-15/r3-pavement.jpg) | 70,562 | 48 | 1280 × 800 |

@@ -4686,7 +4686,7 @@ void main(){
  vec3 n=normalize(norm),v=normalize(cameraPosition-wp);
  if(ink.a<99.5){
  if(wp.y>.25)c+=neonLight15(wp)*(.64+.47*c.r);
- 
+
  c*=(.68+.28*n.y+.125*n.x+.11*n.z)*(1.-night*.54);
  }else if(ink.a<112.5&&id>.5){
  float lit=smoothstep(.29,.74,max(c.b,c.r));
@@ -4745,7 +4745,7 @@ const islands14=[[-418,-383],[-337,-215],[-162,-103],[-65,-24],[38,75]];
 function Ht(n,e,t=0){let i=n.h+(n.r?e/n.r:0),r=n.x,s=n.z;return n.r?(r+=n.r*(fe(n.h)-fe(i)),s+=n.r*(ne(n.h)-ne(i))):(r+=e*ne(i),s-=e*fe(i)),{x:r+t*fe(i),z:s+t*ne(i),h:i,bend:!!n.r}}function Pt(n,e=0){let t=Bn(n+Hs,Sn),i=fn.find(r=>t<r.s+r.l);return Ht(i,t-i.s,e*lane14(fn.indexOf(i),t-i.s))}function Bs(n,e,t=!1){let i={d:1e5};for(let r of fn){if(t&&r.inner)continue;let s=n-r.x,o=e-r.z,a=s*ne(r.h)-o*fe(r.h);r.r&&(a=wi(Math.atan2(r.r*ne(r.h)-o,r.r*fe(r.h)-s)-r.h)*r.r),a=ze(a,0,r.l);let l=Ht(r,a),c=Math.hypot(n-l.x,e-l.z);c<i.d&&(i={...l,b:r,t:a,d:c,s:Bn(r.s+a-Hs,Sn)})}return i}var pd=rr(512),Vf=pd.createImageData(512,512);for(let n=0;n<Vf.data.length;n+=4)Vf.data.set([Pe()*255,Pe()*255,Pe()*255,255],n);pd.putImageData(Vf,0,0);var Fh=ss(pd);Fh.wrapS=Fh.wrapT=Li;var Ws=new pn;di.add(Ws);var Si=rr(1024,2048);G(Si,"#101527",0,0,1024,2048);for(let n of[1,-1]){for(let e of[492,477])G(Si,"#ffb62d",512+n*e-4,0,8,2048);for(let e=0;e<2048;e+=512)G(Si,"#dce3f3",512+n*249-5,e,10,248);G(Si,"#e9edf9",512+n*8-4,0,8,2048);for(let e of[128,384]){let t=512+n*e;e===384&&(Si.save(),Si.translate(t,1010),Si.scale(-n,-n),G(Si,"#e5e6f0",-9,-50,18,176),ti(Si,"#e5e6f0",19,[-36,0],[0,-78],[36,0]),Si.restore())}}for(let n=0;n<2200;n++){let e=Pe()*1024,t=Pe()*2048;G(Si,"#04091c33",e,t,Pe()*4,Pe()*100)}var md=ss(Si);md.wrapT=Li;md.anisotropy=4;var um={value:new ye},Yo={night:Gs,spot:um,tex:{value:md},mirror:{value:cd.texture},noise:{value:Fh},size:{value:new ye},time:{value:0},car:{value:Ie()},heading:{value:0}},fm=new tn({side:Nn,uniforms:Yo,vertexShader:"varying vec3 p;varying vec2 u;void main(){p=position;u=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}",fragmentShader:`uniform vec2 spot;uniform sampler2D mirror,noise,tex;uniform vec2 size;uniform float time,heading;uniform vec3 car;varying vec3 p;varying vec2 u;
  ${ud}
  void main(){
- 
+
  vec2 coord=gl_FragCoord.xy/size;
  vec2 q=p.xz;
  vec3 rnd=texture2D(noise,q*.049).rgb;
@@ -4857,44 +4857,104 @@ function district14(lights){
     E(mx,H/2,z,thick,H,span-.045,0xffffff,tower?637+k%3:670+age);
     E(mx,H+.25,z,thick+.08,.56,span,al);
     E(mx,H+1.55,z,6,3,5,0x647176);
-    E(outer-side*.52,2.86,z,1.31,5.72,span-.06,dark);
+    // A threshold, recessed window, folding door tracks, services bay and
+    // fascia project separately. The interior image stays behind the jambs.
+    E(outer-side*.15,2.86,z,.52,5.72,span-.06,dark);
     for(const q of [-1,1]){
-      const at=z+span*q*.247;
-      Ti(outer-side*1.21,1.76,at,span*.476,3.12,840+(k+(q===1?1:0))%4,-side*half);
-      Ti(outer-side*1.224,4.36,at,span*.478,1.63,830+(k+j+(q===1?1:0))%10,-side*half);
-      E(outer-side*1.32,3.35,at,.39,.07,span*.47,cream,100);
-      lights.push([outer-side*3,at,6.1,6.5,'#af8562']);
+      const at=z+span*q*.247,w=span*.483,lot=(k+j+(q===1?1:0)+index*3+2*b)%10;
+      const dry=x===120||x===179;
+      let tile=[1,1,2,11,3,4,7,6,(k%2?0:10),8][lot];
+      const food=x===-64&&side>0&&at>-128&&at<-112;
+      if(food)tile=2;
+      if(!food&&x!==0&&(b*2+k*3+q+4)%13===0)tile=9;
+      const quiet=tile===9;
+      let off=(lot%2?1:-1)*(w*.5-Math.min(3.6,w*.5));
+      let bay=w-2*Math.abs(off),mid=at+off;
+      const yaw=-side*half,face=d=>outer-side*d;
+      const metal=lot%4===0?0x67655c:lot%3===2?0x7c7e80:0x353c45;
+      const whiteLED=tile===1||tile===7||tile===10;
+      const glow=whiteLED?0xd5f9ff:tile===2?0xffb070:0xffebc6;
+      const lintel=3.12+(lot%4)*.136;
+      const sx=face(.461);
+      Ti(sx,lintel*.5+.11,mid,bay-.04,lintel-.22,900+tile,yaw);
+      if(w-bay>.15){
+        let service=at-Math.sign(off)*bay*.5;
+        Ti(sx,lintel*.5+.11,service,w-bay-.03,lintel-.22,(lot%4===1?905:909),yaw);
+        E(face(.85),lintel*.5,mid-Math.sign(off)*bay*.5,.93,lintel,.117,metal,912)
+      }
+      E(face(.84),.198,at,.84,.115,w,0x78746a,912);
+      E(face(.98),lintel,at,1.3,.163,w,dark,912);
+      E(face(.82),lintel*.5,at+w*.5,.87,lintel,.2,metal,912);
+      if(!quiet&&!dry&&!food){
+        for(let sign of [-1,1]){
+          const leaf=mid+sign*bay*(tile%2?.163:.257);
+          E(face(.714),lintel*.5+.13,leaf,.15,lintel-.2,.062,metal,912);
+          E(face(.83),1.32,leaf+sign*.093,.05,.61,.049,0xcac1b0,912);
+        }
+        E(face(.72),lintel-.34,mid,.19,.061,bay,metal,912);
+        E(face(.727),.373,mid,.17,.16,bay,metal,912)
+      }
+      // An occasional rolled-up shutter replaces the second horizontal label.
+      const head=lot%3===1?1.09:lot%3===0?1.4:1.28;
+      const cy=lintel+.23+head/2;
+      const signW=Math.min(7.88,w-.29);
+      E(face(.93),cy,mid,1.13,head+.159,signW+.16,0x383337,912);
+      if(!dry&&!quiet&&lot%4===0){
+        // folded strip of stainless facing on the canopy's outside edge
+        E(face(2.12),lintel+.16,mid,.063,.26,signW+.27,metal,912)
+      }
+      if(!quiet&&!food){
+        Ti(face(1.515),cy,mid,signW,head,830+lot,yaw);
+        E(face(1.64),lintel+.026,mid,.93,.081,signW+.25,0x3a3e42,912);
+        E(face(1.55),lintel-.067,mid,.093,.065,signW*(whiteLED?.82:.57),glow,100)
+      }else Ti(face(1.515),cy,mid,signW,head,909,yaw);
+      if(!quiet)lights.push([face(3),mid,6.3,6.1,whiteLED?'#71d5ff':tile===2?'#ff8b42':'#fabb81',.626]);
     }
     for(const dir of [-1,1])if(dir<0?j===0:j===count-1){
       const edge=z+dir*span/2;
       E(mx,2.7,edge,thick,5.4,.28,dark);
-      Ti(mx,1.79,edge+dir*.15,thick-.1,3.2,841+k%3,dir<0?pi:0);
-      Ti(mx,4.31,edge+dir*.16,thick-.1,1.55,830+k%10,dir<0?pi:0);
+      const bays=Math.max(1,Math.round(thick/7.3));
+      const yaw=dir<0?pi:0;
+      for(let u=0;u<bays;u++){
+        let dx=thick/bays,m=mx+dx*(u+.5-bays/2),id=(k+u*3)%10;
+        Ti(m,1.72,edge+dir*.16,dx-.24,3.06,900+[1,1,2,11,3,4,7,6,0,8][id],yaw);
+        if(u%3!==2)Ti(m,4.01,edge+dir*.19,dx-.38,1.16,830+id,yaw);
+        E(m,3.28,edge+dir*.63,dx-.13,.087,1.17,0x44413e,912);
+        E(m,3.20,edge+dir*.52,dx*.75,.055,.113,0xffefc9,100);
+        E(m+dx*.48,1.7,edge+dir*.33,.27,3.4,.61,al,912);
+      }
       lights.push([mx,edge+dir*2,8,6,'#977458']);
     }
-    // One projecting board at most, with at least one blank bay between signs.
+    // One framed sign per frontage. Alternate widths and mounting heights
+    // within the red, cyan and amber palette.
     if((x===0||(j+(side===1?0:1))%2===0) && !((x===0||x===-64)&&Math.abs(z+353)<19)){
-      let pos=z-side*(x===0?5.6:3.3),id=(j+b+index+(side<0?2:0))%3,wx=x===0?2.85:2.26,h=wx*3.92;
-      let cx=outer-side*(2.25+wx/2),cy=6.45+h*.5;
-      E(cx,cy,pos,wx+.17,h+.19,.42,dark);
+      const pos=z-side*(x===0?5.6:3.3),id=(j+b+index+(side<0?2:0)+(x===-64&&j===1?1:0))%3;
+      const variant=id+3*((j+2*b+index+(side>0?2:0))%(id===2?2:3));
+      const wx=(x===0?2.23:1.71)+.157*(k%4),h=wx*(3.55+.24*(k%3));
+      let cx=outer-side*(2.04+wx/2),cy=5.54+.41*(k%5)+h*.5;
+      E(cx,cy,pos,wx+.153,h+.17,.38,dark);
       for(let d of [-1,1]){
-       E(outer-side*1.56,cy+d*h*.365,pos,3.4,.135,.14,al);
-       Ti(cx,cy,pos+d*.218,wx,h,804+id,d<0?pi:0)
+       E(outer-side*1.56,cy+d*h*.369,pos,3.5,.114,.134,al,912);
+       Ti(cx,cy,pos+d*.196,wx,h,800+variant,d<0?pi:0);
+       E(cx+d*(wx*.5+.066),cy,pos,.061,h+.11,.46,al,912);
+       Kn(Ie(outer-side*.32,cy+h*.51,pos+d*1.62),Ie(cx,cy+h*.41,pos),.048,.048,al,912)
       }
       const tint=[0xff391c,0x1ac8d4,0xff922a][id];
-      ji(cx,cy,pos+.26,wx*1.9,h*1.3,tint);
+      ji(cx,cy,pos+.237,wx*1.94,h*1.28,tint);
       lights.push([outer-side*5,pos,9,8,['#ef1818','#05aeef','#ec590f'][id]])
     }
     if(j%2===0){
       const px=x+side*(w+.32);
       if(x===0||x===-64&&side<0){
+        const poleZ=z+(x===-64?span*.335:side*2.67);
+        {const z=poleZ;
         E(px,4,z,.11,8,.11,al);
         Kn(Ie(px,7.91,z),Ie(px-side*3.85,8.34,z),.13,.12,al);
         const led=(b+j+(side>0?1:0))%4===1;
         E(px-side*3.9,8.36,z,1.13,.13,.42,dark);
         E(px-side*3.9,8.27,z,.83,.06,.34,led?0xccf9ff:0xffdea1,100);
         ji(px-side*3.9,8.22,z,led?2.66:3.2,2.07,led?0x78d9ff:0xff7920);
-        lamps8.push({x:px-side*3.9,z,led});
+        lamps8.push({x:px-side*3.9,z,led})}
       }
     }
     for(let n=0;n<(x===60?8:3);n++){
@@ -5018,12 +5078,27 @@ function frontage14(){
   c.fillStyle=color;c.font='700 '+size+'px '+face;c.textAlign='center';c.textBaseline='middle';c.fillText(text,x,y,w)
  }
  const light='#fff1cb',warm='#ffc374',red='#9e2921',blue='#174653';
- ['明港銀行','銀帆數碼','港灣茶樓','良品日用','新月餅家','金禾珠寶','星港電話','榮雅餐館','海星百貨','花影琴行'].forEach((name,i)=>panel(i,()=>{
-   rect(0,0,512,256,i%4===3?blue:i%4===2?red:light);
-   const ink=i%4<2?(i%2?blue:red):light;
-   rect(12,12,488,4,ink);rect(12,241,488,4,ink);
-   marquee(c,name,256,103,455,139,ink,i%3?Bf:Er,false);
-   label(['HARBOUR BANK','SAIL DIGITAL','BAY TEA HOUSE','DAILY STORE','NEW MOON','JIN JEWELS','STAR MOBILE','WING HOUSE','SEASTAR','PETAL MUSIC'][i],256,210,37,421,ink,ri)
+ const latin=['HARBOUR BANK','SAIL DIGITAL','BAY TEA HOUSE','PETAL APPAREL','NEW MOON BAKERY','HERB GARDEN','STAR SPORTS','TIDE NOODLES','SEASTAR','BLOOM STUDIO'];
+ ['明港銀行','銀帆數碼','港灣茶樓','花影衣坊','新月餅家','百福藥房','星港衣裝','潮記粉麵','海星百貨','晴日花坊'].forEach((name,i)=>panel(i,()=>{
+   const board=['#eee9db','#084051','#772617','#172428','#f6da91','#485841','#e4eae6','#eee1bd','#842f24','#dfd3bc'][i];
+   const ink=['#bc2a22','#cbf5ff','#ffde98','#f4dfc3','#532d11','#ffefc3','#113749','#ac2619','#fff4c9','#4a4340'][i];
+   rect(0,0,512,256,board);
+   if(i%3!==0){
+    for(const x of [11,497])rect(x,13,2,231,ink);
+    for(const y of [12,240])rect(11,y,488,3,ink)
+   }
+   const emblem=i%2===0;
+   if(emblem){
+    c.save();c.translate(66,128);c.scale(.53,1);c.fillStyle=ink;c.strokeStyle=ink;c.lineWidth=5;
+    c.beginPath();c.arc(0,0,61,0,Math.PI*2);c.stroke();
+    for(let q=0;q<4+i%3;q++){c.rotate(Math.PI*2/(4+i%3));c.beginPath();c.ellipse(0,-32,10,22,.65,0,Math.PI*2);c.fill()}
+    c.restore()
+   }
+   marquee(c,name,emblem?301:256,99,emblem?318:351,132,ink,i%3?Bf:Er,false);
+   c.save();c.translate(emblem?301:256,205);c.scale(.63,1);
+   label(latin[i],0,0,38,441,ink,ri);c.restore();
+   for(let x=0;x<512;x+=64)rect(x,0,1,256,'#070c1409');
+   for(let y=0;y<13;y++)rect(0,y,512,1,'#11101826')
  }));
  let seed=155;function rnd(){return(seed=seed*16807%2147483647)/2147483647}
  for(let i=0;i<4;i++)panel(i+10,()=>{
@@ -5088,56 +5163,24 @@ function marketArt() {
     const face='夜航冰室玉蘭茶莊'.includes(s)||s.length>1&&s!=='錦霞閣'&&s!=='滿月樓'&&s!=='好夢旅店'?Bf:Er;
     marquee(ctx,s,x,y,w,size,color,face)
   }
-  const themes=[
-    ['琥珀','AMBRE 07','#33102c','#ec6141'],['漣光','LUCENT','#042747','#04d6d1'],
-    ['晴嶼','SOLÉA','#fd732d','#fff5c2'],['迴音','REVERB','#1a0f30','#da0e83']
-  ];
-  themes.forEach(([name,brand,bg,bright],id)=>tile(id,()=>{
-    const fill=ctx.createLinearGradient(0,190,60,932);fill.addColorStop(0,bg);fill.addColorStop(.62,bright);fill.addColorStop(1,bg);
-    block(0,0,256,1024,fill);
-    ctx.strokeStyle='#fff9';ctx.lineWidth=3;ctx.strokeRect(8,9,240,1004);
-    const title=id===2?'#372333':'#fffde7';
-    text11(name,128,133,99,title,224,Nr);text11(brand,128,228,42,title,215);
-    if(id===0){
-      disk(128,506,177,'#ffb45d');
-      block(88,340,80,85,'#332136');block(94,423,68,42,'#ffebad');
-      ctx.beginPath();ctx.roundRect(48,454,160,265,25);ctx.fillStyle='#703125';ctx.fill();
-      block(61,469,134,222,'#e76f27');block(68,491,116,167,'#ffb142');
-      block(62,537,132,95,'#fff2d5');text11('07',128,588,76,'#4a2237',118);
-      block(72,475,10,217,'#fffb');
-    }else if(id===1){
-      for(let r=253;r>0;r-=14)disk(44,561,r,r%4===1?'#06589c':'#01d2d5');
-      for(let [radius,color] of [[111,'#f6fcfe'],[101,'#182035'],[87,'#5585a8'],[81,'#071733'],[62,'#104879'],[46,'#090b1e']])disk(128,527,radius,color);
-      disk(152,492,17,'#a2ffff');disk(164,505,6,'white');text11('F 1.4',128,801,49,'white',212);
-    }else if(id===2){
-      for(let n=0;n<3;n++){
-        let x=n%2?167:70,y=360+171*n;
-        disk(x,y,108,'#ff9029');disk(x,y,96,'#fff3b0');
-        for(let j=0;j<9;j++){ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,86,j*.698,j*.698+.634);ctx.fillStyle=j%2?'#ff8217':'#ffb514';ctx.fill()}
-      }
-    }else{
-      for(let i=0;i<29;i++){ctx.strokeStyle=i%4?'#ffd8b9':'#fff';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(128+61*Math.sin(i*.24),360+i*14,123,42,i*.14,0,Math.PI*2);ctx.stroke()}
-      text11('LIVE',128,774,90,'white',216)
+  const uprights=['夜航冰室','星港戲院','玉蘭茶莊','紫藤舞廳','好夢旅店','雲門酒家','花影琴行','百福藥房'];
+  uprights.forEach((name,j)=>tile(j,()=>{
+    const ink=colors[j%3];
+    block(0,0,256,1024,['#190c14','#071524','#16101b','#211019'][j%4]);
+    for(let y=12;y<1024;y+=17)block(3,y,249,2,'#000814ab');
+    for(let x=15;x<256;x+=51)block(x,2,2,1020,'#a4b6c618');
+    ctx.save();ctx.shadowColor=ink;ctx.shadowBlur=13;
+    ctx.strokeStyle=ink;ctx.lineWidth=5;
+    ctx.beginPath();ctx.roundRect(10,10,236,1004,j%2?8:41);ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle=j%2?ink:'#ffe2af';ctx.lineWidth=1.44;
+    ctx.beginPath();ctx.roundRect(18,18,220,988,j%2?4:34);ctx.stroke();
+    if(j%2===0){
+      for(let x of [9,247])for(let y=52;y<993;y+=34)disk(x,y,2.5,'#fff5ce')
     }
-    text11(['香水系列','光影器材','島嶼果茶','深夜音樂會'][id],128,904,40,title,216,Nr);
-    text11(['EAU DE PARFUM','OPTICS','FRUIT TEA','KOWLOON'][id],128,963,24,title,213);
-  }));
-  ['夜航冰室','星港戲院','玉蘭茶莊','紫藤舞廳'].forEach((name,j)=>tile(j+4,()=>{
-    block(0,0,256,1024,'#091323');
-    ctx.strokeStyle=colors[(j+1)%3];ctx.lineWidth=5;ctx.strokeRect(10,10,236,1004);
-    ctx.strokeStyle=colors[j];ctx.lineWidth=2;ctx.strokeRect(17,17,222,990);
-    Array.from(name).forEach((letter,k)=>tube(letter,128,139+k*220,204,207,colors[j]));
-    text11(['CAFE','CINEMA','TEA','DANCE'][j],128,954,46,'white',194);
-  }));
-  ['滿月樓','碧海琴行','錦霞閣','花影','潮記粉麵','銀河唱片','燕子餅家','好夢旅店','百福藥房','夜貓沖印','雲門酒家','星光桌球'].forEach((name,j)=>tile(j+8,()=>{
-    const c=colors[j%4];block(0,0,512,256,['#190d1a','#062039','#073150','#281025'][j%4]);
-    ctx.strokeStyle=c;ctx.lineWidth=5;ctx.strokeRect(9,6,494,244);
-    for(let x=13;x<509;x+=21)for(let y of [7,249])disk(x,y,3.5,'#fffcb7');
-    ctx.strokeStyle='#469dd26e';ctx.lineWidth=1.4;
-    for(let i=22;i<497;i+=17){ctx.beginPath();ctx.moveTo(i,21);ctx.lineTo(i,235);ctx.stroke()}
-    ctx.strokeStyle=colors[(j+1)%3];ctx.lineWidth=3;ctx.strokeRect(16,11,480,234);
-    tube(name,256,128,222,455,c);
-
+    Array.from(name).forEach((letter,k)=>tube(letter,128,143+k*219,202,204,ink));
+    block(31,904,194,2,ink);
+    text11(['CAFE','CINEMA','TEA','DANCE','INN','DINING','PIANO','HERBS'][j],128,948,38,'#fef3db',188);
   }));
   tile(20,()=>{
     block(0,0,512,256,'#b42011');block(6,7,500,242,'#fff1af');block(10,11,492,234,'#b41f10');
@@ -5162,13 +5205,13 @@ function buildMarket(){
   function rod(x,y,z,u,v,w,d=.045,c=steel,k=0){Kn(Ie(x,y,z),Ie(u,v,w),d,d,c,k)}
   district14(lights);
   lights.push([-57.8,-120,7,7,'#fd8731']);
-  for(const z of [-124,-121,-118,-115])ji(-59.5,2.51,z,3.9,3.1,0xff7815,-half);
+  for(const z of [-124,-121,-118,-115])ji(-59.7,2.52,z,2.6,2.1,0x3acfff,-half);
   const limits=Array.from(Ia.values(),({geo})=>offsets.get(geo.uuid)||0);
   Kv();
   for(const batch of Nh.slice(batchStart)){
     for(const a of batch.items.slice(limits.shift())){
       const tag=batch.paint[a.i+3];
-      const big=a.r>12||tag>=804&&tag<=843;
+      const big=a.r>12||tag>=800&&tag<=843||tag>=900&&tag<=911;
       a.range=a.r>13?860:big?268:a.r>3?197:a.r>1?106:45;
     }
   }
@@ -5177,15 +5220,26 @@ function buildMarket(){
     const piece=(x,y,z,w,h,d,c,s=round)=>E(x,y,z,w,h,d,c,822,0,s);
     const box=(x,y,z,w,h,d,c)=>E(x,y,z,w,h,d,c,822);
     const beam=(a,b,w,c)=>rod(...a,...b,w,c,822);
-    box(202.46,1.56,49.85,.24,2.86,9.6,0x402420);
-    for(let j=0;j<14;j++)box(202.31,1.41,45.38+j*.69,.06,2.04,.679,0x533420);
+    box(202.46,1.56,49.85,.24,2.86,9.6,0x203439);
+    Ti(202.242,1.58,48.36,6.38,2.68,902,-half);
+    for(let z of [45.26,48.68,51.5]){
+      E(202.122,1.55,z,.106,2.72,.10,0xadc3bf,912);
+      E(201.64,2.62,z+1,.063,.061,1.92,0xaaf6ff,100)
+    }
+    E(201.74,1.016,48.38,1.08,.095,6.15,0xe0e3dd,912);
+    E(201.84,.563,48.38,.755,.81,6.06,0x677778,912);
+    for(let j=10;j<14;j++)box(202.31,1.41,45.38+j*.69,.06,2.04,.679,0x533420);
     for(let z of [45.25,48.5,51.4,54.45])box(199.67,1.54,z,.063,2.82,.062,0xbb906a);
     for(let j=0;j<28;j++){
-      const z=45.14+j*.348,c=j%4?0xb62f16:0xffc16a;
+      const z=45.14+j*.348,c=j%4?0x5c241b:0x845439;
       E(201.15,3.1,z,3.84,.085,.35,c,822,new An().setFromAxisAngle(Ie(0,0,1),.163));
       box(199.254,2.686,z,.054,.236,.35,c)
     }
     box(199.57,3.43,49.84,.22,1.33,5.47,0x4d2518);
+    for(let z of [45.76,49.13,52.62]){
+      E(199.81,2.66,z,.22,.056,2.57,0x8befff,100);
+      E(199.8,2.75,z,.31,.084,2.62,0x839598,912)
+    }
     Ti(199.446,3.43,49.84,5.33,1.25,820,-half);
     // Cap the fascia and hang lanterns under the scalloped edge.
     for(let z of [47.13,52.55])box(199.54,3.43,z,.254,1.342,.08,0xc28a36);
@@ -5195,9 +5249,9 @@ function buildMarket(){
       for(let y of [2.141,2.511])piece(199.43,y,z,.184,.054,.184,0x62270f);
       for(let y of [2.24,2.32,2.4])piece(199.43,y,z,y===2.32?.319:.298,.019,y===2.32?.319:.298,0xffb145);
     }
-    Ti(202.26,2,52.9,2.55,1.15,821,-half);
+    Ti(202.232,2,52.9,2.55,1.15,821,-half);
     for(const z of [46,47,48,49,50,51]){
-      box(202.22,1.96,z,.06,1.12,.84,0x391918);
+
       box(202.17,2.54,z,.16,.065,.98,0xb66c2a);
       box(202.17,1.42,z,.16,.067,.98,0xb66c2a);
       for(let k=0;k<5;k++){
@@ -5277,25 +5331,76 @@ function buildMarket(){
     },
     tick(){kitchen.visible=steam.visible=Math.abs(rn.position.x+58)<40&&Math.abs(rn.position.z+120)<58},
     install(){
-      zf.uniforms.shop14={value:frontage14()};zf.uniforms.marketMap={value:marketArt()};zf.uniforms.marketTime=hd;
-      zf.fragmentShader='uniform sampler2D marketMap,shop14; uniform float marketTime;\n'+zf.fragmentShader.replace('if(ink.a>599.){',`
+      zf.uniforms.interiors15={value:null};zf.uniforms.open15={value:0};zf.uniforms.shop14={value:frontage14()};zf.uniforms.marketMap={value:marketArt()};zf.uniforms.marketTime=hd;
+      zf.fragmentShader='uniform sampler2D marketMap,shop14,interiors15; uniform float open15; uniform float marketTime;\n'+zf.fragmentShader.replace('if(ink.a>599.){',`
+      if(ink.a>=912.&&ink.a<913.){
+        vec3 N=normalize(norm),V=normalize(cameraPosition-wp);
+        vec3 reflected=reflect(-V,N);
+        vec2 uv15=vec2(atan(reflected.x,reflected.z)*.159155+.5,.54+reflected.y*.44);
+        vec3 env=texture2D(cityLight,uv15).rgb;
+        vec3 stain=texture2D(cement,vec2(wp.x+wp.z,wp.y)*.409).rgb;
+        float rim=pow(max(0.,1.-abs(dot(V,N))),3.);
+        vec3 lux=groundLight(wp)+.26*neonLight15(wp);
+        float ao=.49+.51*smoothstep(.1,.68,wp.y);
+        vec3 c=ink.rgb*(.19+lux*.49+stain*.22)+env*(.087+.16*rim);
+        c+=max(vec3(.0),N.y)*vec3(.053,.075,.1);
+        gl_FragColor=vec4(haze(c*ao,wp),1.);return;
+      }
+      if(ink.a>=900.&&ink.a<912.){
+        float tile=floor(ink.a+.1)-900.;
+        vec3 N=normalize(norm),V=normalize(cameraPosition-wp);
+        float view=max(.0,dot(N,V));
+        vec2 cell=vec2(mod(tile,3.),3.-floor(tile/3.));
+        vec2 uv=st;
+        float depth=smoothstep(.02,.46,min(st.x,1.-st.x));
+        float seeThrough=tile==9.?0.:1.;
+        uv.x+=dot(vec3(N.z,0.,-N.x),V)*depth*.052*seeThrough;
+        vec2 trim=vec2(.031,.028);
+        vec3 c;
+        if(open15>.5){
+         c=texture2D(interiors15,(cell+trim+uv*(1.-2.*trim))/vec2(3.,4.)).rgb;
+        }else{
+         c=texture2D(shop14,(vec2(mod(10.+mod(tile,4.),4.),7.-floor((10.+mod(tile,4.))/4.))+.017+.966*uv)/vec2(4.,8.)).rgb;
+         if(tile==9.)c=vec3(.28,.29,.31)*(.61+.26*sin(195.*uv.y));
+        }
+        vec3 reflected=reflect(-V,N);
+        vec2 panorama=vec2(.5+atan(reflected.x,reflected.z)*.159155,.52+reflected.y*.47);
+        vec3 env=texture2D(cityLight,panorama).rgb;
+        vec3 spill=neonLight15(wp);
+        vec3 stain=texture2D(cement,vec2(wp.x+wp.z,wp.y)*vec2(.38,.28)).rgb;
+        float glint=pow(1.-view,3.5);
+        float frame=min(st.x,1.-st.x)*2.;
+        float base=.63+.37*smoothstep(.0,.23,st.y);
+        float recess=(.41+.59*smoothstep(.0,.134,frame))*(.57+.43*smoothstep(.0,.095,1.-st.y));
+        float side15=tile==2.||tile==6.||tile==0.?.29:1.;
+        float glazing=side15*(.15+.67*glint);
+        float film=.16+.84*seeThrough;
+        c=pow(c,vec3(1.16))*film*mix(.98,1.23,step(.65,c.g));
+        c*=mix(vec3(1.046,.973,.886),vec3(.74,1.,1.11),step(.75,fract(tile*.41)));
+        c*=base*recess*(1.-.35*glazing)*(1.15+smoothstep(.43,.73,c.g)*.155);
+        c+=env*glazing*(.46+stain*.38)*film+(spill*(.077+.23*glint)+vec3(.016,.019,.026));
+        c+=vec3(.023,.034,.044)*smoothstep(.0,.38,view);
+        gl_FragColor=vec4(haze(c,wp),1.);return;
+      }
       if(ink.a>829.5){
  float id14=floor(ink.a+.5)-830.;
  vec2 uv14=(vec2(mod(id14,4.),7.-floor(id14/4.))+.007+.986*st)/vec2(4.,8.);
  vec3 c14=texture2D(shop14,uv14).rgb;
- gl_FragColor=vec4(haze(c14*(id14<10.?1.02:id14<14.?.90:id14<20.?1.02:1.12),wp),1.);return;}
+ gl_FragColor=vec4(haze(c14*(id14<10.?(.87+.134*sin(st.x*14.+2.3*id14)+.051*st.y):id14<14.?.90:id14<20.?1.02:1.12),wp),1.);return;}
  if(ink.a>821.5){
         vec3 n=normalize(norm);
         vec3 shade=ink.rgb*(.73+.26*n.y-.15*n.x+.19*n.z);
         shade+=vec3(.034,.22,.25)*max(0.,-n.x)*(.2+ink.r);
-        shade+=vec3(.38,.14,.024)*max(0.,n.y);
+        shade+=vec3(.12,.081,.043)*max(0.,n.y);
+        shade*=.58+.35*smoothstep(.1,2.4,wp.y);
+        shade+=groundLight(wp)*(.076+max(.0,n.y)*.12);
         gl_FragColor=vec4(haze(shade,wp),1.);return;
       }
       if(ink.a>=799.5){
         float tile=floor(ink.a+.5)-800.;
         vec2 tex=tile<8.?vec2((tile+.008+.984*st.x)/8.,.5+.5*st.y):vec2((mod(tile,4.)+.008+.984*st.x)/4.,(3.-floor((tile-8.)/4.)+.01+.98*st.y)/8.);
         vec3 art=texture2D(marketMap,tex).rgb;
-        float lamp=tile<4.?1.06:tile>19.?.95:1.04;
+        float lamp=tile<8.?1.19:tile>19.?.93:1.04;
         if(tile==5.||tile==11.||tile==16.)lamp*=1.-.49*step(.91,sin(2.19*marketTime+tile))*step(.48,sin(37.*marketTime));
         gl_FragColor=vec4(haze(art*lamp,wp),1.);return;
       }
@@ -5433,7 +5538,7 @@ const market=buildMarket();function coast(w,Q={}){const B={Vector3:Ie(0,0,0).con
   paint+=vec3(.98,.628,.142)*stripeMask;
   if(abs(p.z)<.16)paint+=vec3(.79);
  }
- 
+
  vec3 irradiance=groundLight(p);
  float light15=max(irradiance.r,max(irradiance.g,irradiance.b));
  vec3 base=(dry*(1.-.166*rut)*(1.-.37*pool)+paint*(.26+.64*wear)*(.86-.38*rut));
@@ -5451,7 +5556,7 @@ const market=buildMarket();function coast(w,Q={}){const B={Vector3:Ie(0,0,0).con
  vec3 micro=normalize(vec3(bump.x*.22,1.,bump.y*.27));
  vec3 sky=min(vec3(1.),textureCubeUV(env12,reflect(view,micro),.16+rough*.24).rgb);
  float fres=.36+.64*pow(1.-clamp(-view.y,0.,1.),3.);
- 
+
  vec3 spec=mix(refl*refl,refl,.34)*(.78+.18*light15);
  spec+=max(vec3(0.),refl-.5)*.69;
  spec*=fres*(.19+.61*wet+.11*rut)*(.88+.27*fine-.28*seam);
@@ -5624,7 +5729,12 @@ function nightBake15(floor){
   patch(floor,x,z,13,19,clr,.13);
   patch(wall,x,z,16,16,clr,.31)
  }
- for(const [x,z,w,h,tint] of market.lights){
+ for(const [x,z,w,h,tint,store] of market.lights){
+   if(store){
+    patch(floor,x,z,w,h,tint,store);patch(wall,x,z,w,h,tint,.24);
+    patch(floor,x,z,w*1.67,h*1.63,tint,.214);
+    continue
+   }
    const isShop=tint==='#af8562'||tint==='#977458';
    const isSign=w===9&&h===8;
    if(isSign){
@@ -6829,6 +6939,8 @@ const scans13=(()=>{
    const env=set.env||original;
    for(const slot of envSlots)slot.value=env;
    coatMaterial13.envMap=env;
+   zf.uniforms.interiors15.value=set.bays||null;
+   zf.uniforms.open15.value=+(!!set.bays);
  }
  async function fetchAsset(path){
    const response=await fetch('assets/'+path);
@@ -6857,6 +6969,17 @@ const scans13=(()=>{
    }
    return {base:map(base),detail:map(nr)}
  }
+ async function atlas15(name,w,h){
+   const blob=await (await fetchAsset(name+'.webp')).blob(),image=new Image();
+   const url=URL.createObjectURL(blob);
+   try{
+    image.src=url;await image.decode();
+    if(image.naturalWidth!==w||image.naturalHeight!==h)throw Error(name);
+    const texture=new vo(image);
+    texture.anisotropy=4;
+    return texture
+   }finally{URL.revokeObjectURL(url)}
+ }
  async function environment(){
    const bytes=new Uint8Array(await (await fetchAsset('modern_buildings_night.rgbe')).arrayBuffer());
    if(bytes.length!==524288)throw Error('RGBE size');
@@ -6876,7 +6999,7 @@ const scans13=(()=>{
  async function load(){
    if(!active||!permitted||started||quality12===2)return;
    started=true;
-   for(const [key,get] of [['asphalt',()=>material('clean_asphalt')],['wall',()=>material('concrete_block_wall')],['env',environment]]){
+   for(const [key,get] of [['bays',()=>atlas15('shop-bays',1536,1024)],['asphalt',()=>material('clean_asphalt')],['wall',()=>material('concrete_block_wall')],['env',environment]]){
      if(quality12===2)break;
      if(scanned[key])continue;
      try{scanned[key]=await get();apply()}catch(e){console.warn('Using local '+key,e)}

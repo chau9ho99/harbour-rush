@@ -33,3 +33,23 @@ The street now holds together beyond the first blocks. The shop interiors and th
 | [Portland Street](screenshots/iteration-15/r1-lane.jpg) | 46,457 | 47 | 1280 × 800 |
 | [Nathan Road](screenshots/iteration-15/r1-axis.jpg) | 87,346 | 53 | 1280 × 800 |
 | [Chase](screenshots/iteration-15/r1-drive.jpg) | 100,365 | 65 | 1280 × 800 |
+
+## 2 · Storefronts and kitchens
+
+| What stood out after round 1 | Change |
+|---|---|
+| Every shop displayed the same coloured bars | Mapped 12 new interior textures to individual businesses, including food, clothing and electronics. |
+| The street-facing glass looked opaque and flush | Recessed the windows behind actual rails, metal thresholds, door tracks and projecting lintels. Added angle-dependent reflection and edge occlusion. |
+| The ground signs stretched the lettering to fit | Set narrower lettering, original shop emblems, smaller English subtitles, varied fascia heights and occasional shuttered bays. |
+| The same three neon boards repeated at even heights | Used eight inscriptions, three accent colours, steel edge frames and diagonal stays. Moved lamp arms away from the lettering. |
+| The food stand had a flat brown back wall and an orange wash | Added a cooked-food bay behind a stainless counter, cooler work lights, lanterns and a darker awning. |
+
+The first photograph has irregular interiors, small specular highlights and dark gaps. The new windows bring some of that contrast to the street. The back of each shop is still a textured surface, so perspective at a shallow angle is approximate.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-15/r2-lane.jpg) | 59,241 | 47 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-15/r2-axis.jpg) | 98,172 | 53 | 1280 × 800 |
+| [Chase](screenshots/iteration-15/r2-drive.jpg) | 114,827 | 65 | 1280 × 800 |
+| [Kitchen](screenshots/iteration-15/r2-shops.jpg) | 75,103 | 53 | 1280 × 800 |
+| [Pavement](screenshots/iteration-15/r2-pavement.jpg) | 71,316 | 47 | 1280 × 800 |

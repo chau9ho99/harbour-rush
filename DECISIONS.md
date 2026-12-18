@@ -71,3 +71,4 @@
 
 ## Iteration 15
 - Round 1 matches the ground and wall light fields to individual emitters, retains distant buildings and uses a packed repair mask for the existing road shader.
+- Round 2 recesses original shop interiors behind structural frames, defers their compressed WebP until after first render and retains local canvas shops for Eco and offline use.

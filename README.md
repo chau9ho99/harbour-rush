@@ -28,6 +28,10 @@ Beat the rival through all checkpoints. The last checkpoint is the finish. A neg
 
 This is a procedural Three.js demo built iteratively with AI. Development started with the uploaded Iteration 7 HTML. This local history starts with that file. The [scene QA notes](Scene-QA.md) cover measurements, compromises and the [verification images](screenshots/iteration-8/). The game only needs index.html.
 
+## Rendering assets
+
+The original shop interior sheet in `assets/shop-bays.webp` was generated with AI for the fictional retailers in this build. It is a material for the recessed shop windows. The screenshots are direct WebGL captures. No supplied reference photo is bundled. This material loads after the first game frame, and the local procedural bays work without a network.
+
 ## Earlier builds
 
 ### Nathan Road at night
@@ -50,7 +54,7 @@ The HTML embeds two OFL font subsets, Blender vehicle meshes and all rendering c
 
 For the full build, serve index.html and assets/ together. The game schedules the optional files after rendering its first frame. Auto and High share the same scans. Eco and local file URLs use the original generated materials. Failed requests leave the corresponding procedural surface in place.
 
-All seven lazy files derive from [Poly Haven CC0](https://polyhaven.com/license) assets. Downloaded from the Poly Haven files API with a project User-Agent and verified against its MD5 values.
+The seven scan files derive from [Poly Haven CC0](https://polyhaven.com/license) assets. Downloaded from the Poly Haven files API with a project User-Agent and verified against its MD5 values.
 
 | Source | Processing | Lazy bytes |
 |---|---|---:|

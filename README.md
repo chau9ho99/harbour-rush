@@ -2,7 +2,7 @@
 
 Drive a Hong Kong red taxi against an open-wheel rival through a fictional city inspired by Nathan Road, Victoria Harbour and a cable-stayed bridge. The three-gate race shares its roads with taxis, buses, minibuses and trams.
 
-Save **index.html** and open it with a WebGL 2 browser. The game includes Three.js and its MIT licence, generates geometry and textures locally and synthesizes sound with Web Audio. It uses system fonts and needs no downloads. If iPhone Files shows a document preview, open the HTML as a web page in Safari. Turn the phone sideways for the driving controls.
+Save **index.html** and open it with a WebGL 2 browser. The game includes Three.js and its MIT licence, generates geometry and textures locally and synthesizes sound with Web Audio. The offline build includes two open-licence font subsets. Serve the folder over HTTP or HTTPS for the optional scanned surfaces and lighting. If iPhone Files shows a document preview, open the HTML as a web page in Safari. Turn the phone sideways for the driving controls.
 
 ## Driving
 
@@ -29,3 +29,19 @@ See the [night verification notes](Night-QA.md) for frame counts, scripted runs 
 Press **G** or open **Pause → FX** on a touchscreen to switch between Auto, High and Eco. Auto skips multi-scale bloom on phones. Eco skips the post-processing chain. The game retains the adaptive resolution limit in every mode.
 
 The HTML embeds two OFL font subsets, Blender vehicle meshes and all rendering code. No external font, model or image requests are needed. [See the typography comparison, build details and performance measurements](Realism-QA.md).
+
+## Iteration 13
+
+[Before](screenshots/iteration-13/before.jpg) · [After](screenshots/iteration-13/after.jpg) · [Chase](screenshots/iteration-13/chase.jpg) · [Mobile](screenshots/iteration-13/mobile.jpg)
+
+For the full build, serve index.html and assets/ together. The game schedules the optional files after rendering its first frame. Auto and High share the same scans. Eco and local file URLs use the original generated materials. Failed requests leave the corresponding procedural surface in place.
+
+All seven lazy files derive from [Poly Haven CC0](https://polyhaven.com/license) assets. Downloaded from the Poly Haven files API with a project User-Agent and verified against its MD5 values.
+
+| Source | Processing | Lazy bytes |
+|---|---|---:|
+| [Clean Asphalt](https://polyhaven.com/a/clean_asphalt) | 1K diffuse, OpenGL normal and roughness converted to WebP | 425,276 |
+| [Concrete Block Wall](https://polyhaven.com/a/concrete_block_wall) | 1K diffuse, OpenGL normal and roughness converted to WebP | 564,930 |
+| [Modern Buildings Night](https://polyhaven.com/a/modern_buildings_night) | 1K HDR reduced in linear light to 512 × 256, raw interleaved RGBE | 524,288 |
+
+The three maps per surface use two texture units after packing roughness into normal alpha. The environment is prefiltered once with PMREM. The existing wet-road mirror, local shop lights and reflection camera remain active. The static panorama approximates a city at night and does not precisely reproduce moving traffic or the local signs. The first texture upload and PMREM conversion may briefly affect frame time.

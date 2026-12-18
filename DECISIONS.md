@@ -52,3 +52,10 @@
 - Rework the previous taxi and double-decker meshes in Blender and keep the original suspension, wheels driven by distance, lighting and distant proxies.
 - Export the red minibus separately from the Blender light bus source and redraw both minibus atlases with the subset font.
 - Use a reduced-resolution UnrealBloomPass on High and FXAA on mobile Auto, with an Eco bypass and resolution-based fallback.
+
+## Iteration 13
+- Use b2b00e2 as the baseline and keep vehicle meshes, driving rules and street layout intact.
+- Retain 1024-pixel CC0 material scans and reduce the HDR panorama in linear space before RGBE encoding.
+- Schedule scan requests after a rendered frame and select procedural textures for Eco, file URLs and missing assets.
+- Reuse the two original surface samplers and PMREM dimensions to avoid extra per-frame draw calls.
+- Enlarge Han inscriptions and add deterministic letter variation, retaining both embedded OFL fonts.

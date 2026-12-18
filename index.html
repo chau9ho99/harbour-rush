@@ -5159,6 +5159,7 @@ function district14(lights){
     E(outer-side*.15,2.86,z,.52,5.72,span-.06,dark);
     for(const q of [-1,1]){
       const at=z+span*q*.247,w=span*.483,lot=(k+j+(q===1?1:0)+index*3+2*b)%10;
+      if(x===120&&side<0&&at< -385&&at> -422)continue;
       const label16=fronts16.findIndex(([road,dir,spot])=>x===road&&side===dir&&Math.abs(at-spot)<span*.248);
       const dry=x===120||x===179;
       let tile=[1,1,2,11,3,4,7,6,(k%2?0:10),8][lot];
@@ -6396,6 +6397,7 @@ function streetKit16(){
      for(let z=-424;z<82;z+=2.038){
        if(across.some(([a,b])=>Math.abs(z-a)<b+8.22)||curbCut15(px,z,1.153))continue;
        if(x===0&&stands16.some(([d,a])=>side===d&&Math.abs(z-a)<4.409))continue;
+       if(x===120&&side<0&&z< -385&&z> -422)continue;
        if((x===120||x===179)&&z>-183&&z<80)continue;
        if(x===-64&&side===1&&z<-99&&z>-144)continue;
        if(x===0&&Math.abs(z+(side>0?155:217))<5.55)continue;
@@ -7107,6 +7109,12 @@ function nightBake15(floor){
  }
  floor.restore();
  for(let z of [-169,-145,-118,-97])patch(floor,-132,z,6,9,'#ffa970',.427);
+
+ for(let z=-418.5;z< -387;z+=4.338){
+    patch(floor,111.89,z,5.699,6.079,'#3caaff',.446);
+    patch(floor,114.722,z,7.599,6.818,'#2d85f8',.312);
+    patch(wall,110.338,z,6.849,8.146,'#349afe',.591)
+ }
   projectShadows(floor);
  patch(wall,-55.5,-133.6,10,14,'#e61210',.67);
  patch(wall,-55.5,-119,8.7,8,'#02ccfc',.69);
@@ -7467,6 +7475,26 @@ function cast15(style){
     form(0,1.12,.172,.352,.535,.214,0x34363e,8);
     form(0,1.027,.259,.268,.261,.12,0x4b474a,8);
     E(0,1.091,.319,.202,.012,.009,0x999389,8)
+
+  }else if(style===3){
+    // The aquarium window is seen very close to the kerb. Give this
+    // visitor eyewear, a polo neck, ears and the strap of a shoulder bag.
+    for(let s of [-1,1]){
+       form(.105*s,1.556,-.014,.049,.071,.052,0xd89979,7,head);
+       E(.052*s,1.572,-.154,.093,.058,.007,0x273137,8);
+       E(.052*s,1.588,-.16,.081,.009,.006,0xd3decc,8);
+       band([.091*s,1.587,-.146],[.117*s,1.571,.012],.009,.01,0x19191c,8,4);
+       band([.108*s,1.397,-.037],[.039*s,1.33,-.137],.051,.035,0x9a7342,8);
+       form(.083*s,1.622,-.039,.073,.106,.155,0x1a1718,9);
+    }
+    E(0,1.579,-.152,.061,.008,.011,ink,8);
+    E(0,1.502,-.139,.062,.01,.01,0x864136,8);
+    form(.229,.834,-.039,.166,.298,.343,0x2d2928,8,head);
+    form(.24,.72,-.029,.168,.109,.358,0x474034,8,head);
+    band([-.152,1.37,-.129],[.171,.885,-.141],.034,.046,0x353131,8);
+    E(.063,1.057,-.15,.048,.057,.019,0x54504b,8);
+    E(-.114,1.273,-.133,.103,.013,.017,0xe1d198,8);
+
   }else{
     E(0,1.281,-.151,.013,.152,.014,0x413a36,8);
     band([-.107,1.391,-.072],[0,1.283,-.152],.037,.023,0xc1b9a2,8,4)
@@ -7490,7 +7518,7 @@ function cast15(style){
  },by);
  const batch=Ml(shell.geometry,by,96);batch.layers.set(1);batch.setColorAt(0,new ut());return batch
 }
-const br=cast15(0),walkers15=[br,cast15(1),cast15(2)];
+const br=cast15(0),walkers15=[br,cast15(1),cast15(2),cast15(3)];
 const feet15=Ml(new Yr,hm,148);
 feet15.layers.set(1);feet15.renderOrder=2;
 const hats8=Pr(new pn(),()=>{
@@ -7574,9 +7602,16 @@ for(let i=Um.length-1;i>=0;i--)if(market.obstructed(Um[i]))Um.splice(i,1);
  }
  for(let [x,z] of [[-123.97,-164.62],[-123.49,-163.47],[-122.05,-162.47],[-124.22,-160.05],[-122.43,-159.45]])shopper(x,z,rand()*le,true);
  for(let i=0;i<16;i++)shopper(-109.45+rand()*19.52,-181.13-rand()*.889,rand()*le)
-  for(let a of Um){
+
+ for(let i=Um.length-1;i>=0;i--){
+    let a=Um[i];
+    if(a.x>109.09&&a.x<115.32&&a.z< -385&&a.z> -422)Um.splice(i,1)
+ }
+ for(let [u,w,yaw] of [[113.53,-404.3,-1.334],[112.814,-402.36,-1.94],[112.728,-408.46,-1.222],[113.212,-409.43,-2.1],[112.863,-414.73,-1.883],[112.792,-397.65,-.71],[113.7,-395.687,-2.75]])shopper(u,w,yaw);
+ for(let a of Um)if(a.x===112.814){a.c=0xf3c679;a.pose=3;a.size=1.006;a.umbrella=false}
+ for(let a of Um){
    if(a.pose==null)a.pose=(a.id*17+Math.floor(rand()*3))%3;
-   if(a.wait&&Math.abs(a.x-120)<7&&Math.abs(a.x-120)>4.9)a.x=120+Math.sign(a.x-120)*5.96;
+   if(a.wait&&a.z>-184&&Math.abs(a.x-120)<7&&Math.abs(a.x-120)>4.9)a.x=120+Math.sign(a.x-120)*5.96;
    if(a.wait&&Math.abs(a.x-179)<6&&Math.abs(a.x-179)>3.6)a.x=179+Math.sign(a.x-179)*4.66;
    if(!a.wait&&[1,-1].some(s=>market.obstructed({x:a.x,z:a.z+s*1.86})))a.wait=true;
    a.col15=new ut().setRGB(...xl(a.c));if(a.wait)a.col15.r*=-1
@@ -8292,6 +8327,37 @@ function lettering17(){
    han('上海街',256,183,235,86,metal)
  });
 
+
+ band(16,'#124556','#a7f2ff','金魚街','GOLDFISH STREET');
+ band(17,'#fff6e6','#b33125','水族器材','AQUARIUM SUPPLIES');
+ // A no-network fallback for the two special retail windows.
+ function oval(x,y,w,h,col,a=0){
+    c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,a,0,le*2);c.fill()
+ }
+ function goldfish(x,y,size,dark=false){
+   c.save();c.translate(x,y);c.scale(size,size);
+   c.fillStyle=dark?'#a31c11':'#ffc892';
+   c.beginPath();c.moveTo(-9,0);c.lineTo(-33,-16);c.lineTo(-29,-3);
+   c.lineTo(-34,12);c.quadraticCurveTo(-25,3,-9,0);c.fill();
+   oval(0,0,18,13,dark?'#ff7311':'#ffcba2');
+   oval(6,-5,11,7,dark?'#f14413':'#f45229');oval(-2,6,9,3,'#fffad4',-.39);
+   oval(12,-2,2.3,2.6,'#341512');oval(13,-3,.7,.7,'#fff');c.restore()
+ }
+ tile(31,()=>{
+    const water=c.createLinearGradient(0,0,382,256);
+    water.addColorStop(0,'#0aa2ed');water.addColorStop(.47,'#045abd');water.addColorStop(1,'#032864');
+    rect(0,0,512,256,water);
+    for(let j=0;j<18;j++)goldfish(39+(j*137)%456,24+(j*71)%201,(j%3?-1:1)*(.67+.162*(j%6)),j%2);
+    for(let j=0;j<94;j++)oval(111+(j%2)*235+13*Math.sin(j*22),j*89%256,1.75,1.9,'#c6ffffba')
+ });
+ tile(30,()=>{
+    rect(0,0,512,256,'#152845');
+    for(let y=0;y<5;y++)for(let x=0;x<6;x++){
+       rect(x*85+8,y*51,69,44,'#5793af');goldfish(x*85+45,y*51+29,.77,x%2);
+       rect(x*85+8,y*51,3,44,'#bdeff3');rect(x*85+18,y*51,49,2,'#d1feff')
+    }
+ });
+
 /* SIGNART17 */
  return ss(c)
 }
@@ -8322,10 +8388,12 @@ function buildPlaces17(){
    vec3 a=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));
    a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);
  }
+ vec4 plate17(float id,vec2 st);
  vec3 interior17(float slot,vec2 st){
    // The additional sheet is asynchronous. In Eco use the offline stock.
    st=clamp(st,0.,1.);
    if(loaded17>.5)return texture2D(goods17,(vec2(mod(slot,3.),2.-floor(slot/3.))+.018+.964*st)/3.).rgb;
+   if(slot<3.)return plate17(slot<2.?31.:30.,st).rgb;
    float k=slot<3.?19.:slot<5.?17.:slot<6.?11.:slot<7.?14.:slot<8.?10.:16.;
    return texture2D(stockAlt17,(vec2(mod(k,4.),11.-floor(k/4.))+.029+.942*st)/vec2(4.,12.)).rgb;
  }
@@ -8500,6 +8568,61 @@ function buildPlaces17(){
       color+=vec3(.511,.344,.207)*pow(max(0.,1.-abs(p-.454)),21.);
       color+=vec3(.62,.716,.828)*pow(max(0.,dot(R,normalize(vec3(.75,.35,-.1)))),8.);
       color+=.061*spill;
+   }
+
+
+   else if(id>=64.&&id<68.){
+      // A different crop of the stock image for each tank. Moving
+      // perturbations are confined to the water, not its steel frame.
+      float which=id-64.;
+      float key=hash17(vec2(which+1.,floor((detail.w-id)*100.+.5)));
+      float wave=sin(uv.x*32.+t17*2.84+which)*.0018+sin(uv.x*69.-t17*1.61)*.0015;
+      vec2 flow=vec2(sin(uv.y*29.+t17*1.54+uv.x*16.)*.0023,wave);
+      vec2 q=uv+flow;
+      if(which>1.5)q.x=1.-q.x;
+      vec2 scale=vec2(.752+.245*key,.413+.262*key);
+      vec2 disp=vec2(fract(key*7.79),.071+.828*fract(which*.347+key*4.));
+      vec3 tank=interior17(mod(which,2.),q*scale+(1.-scale)*disp);
+      vec2 k=clamp(min(uv,1.-uv)*vec2(12.,7.),0.,1.);
+      float corner=.49+.50*k.x*k.y;
+      color*=tank*vec3(.92,1.023,1.091)*corner;
+      float motes=0.;
+      for(int i=0;i<3;i++){
+         float j=float(i);
+         vec2 col=vec2(uv.x-.15-.147*which-.024*sin(uv.y*14.+t17*1.764+j*.93),uv.y);
+         col.y=col.y*18.-t17*(3.87+j*1.253)-j;
+         float n=hash17(vec2(floor(col.y),j));
+         col.x=(col.x+.052*(n-.5))*42.;
+         float d=length(vec2(col.x,fract(col.y)-.5));
+         motes+=smoothstep(.05,.17,d)*(1.-smoothstep(.15,.32,d))*.45;
+      }
+      color+=vec3(.54,.847,1.)*(motes+1.07*exp(-abs(uv.y+wave-.948)*81.));
+      color+=env*(.15+.236*rim)+vec3(.112,.213,.382)*pow(uv.y,6.);
+      if(uv.y>.972+wave)color*=.38;
+   }else if(id==68.){
+      vec2 grid=vec2(6.,5.);
+      vec2 bag=vec2(.5-.41*N.z,uv.y);
+      float bagID=floor((detail.w-id)*100.+.5);vec2 offset=vec2(mod(bagID,6.),floor(bagID/6.));
+      vec3 item=interior17(2.,(bag+offset)/grid);
+      float crease=sin((uv.x*64.+sin(uv.y*9.)*2.))+sin(uv.x*38.+uv.y*3.);
+      color=item*vec3(1.06,1.06,1.124)*(.788+.06*crease);
+      color+=vec3(.15,.21,.294)*pow(.5+.25*crease,6.)+env*.28+rim*vec3(.44,.544,.687);
+      color+=vec3(.546,.704,.787)*(1.-smoothstep(.0,.036,abs(uv.y-.62)));
+   }else if(id==69.){
+      float p=.367+.372*hash17(floor(flat17*117.));
+      float corrosion=smoothstep(.493,.686,.126*p+.521*fine.g+.251*fine.r);
+      color=mix(color*(.197+.198*p),vec3(.314,.097,.026),corrosion);
+      color+=env*(.156+.173*rim)*(1.-corrosion)+light*.089;
+   }else if(id==70.){
+      // Broken, stretched aquarium light under the awning.
+      float water=smoothstep(.31,.71,fine.g+.10*sin(pt.z*3.73)+.063*sin(pt.x*4.17));
+      vec2 slab=pt.xz*vec2(1.71,1.82);
+      float join=max(abs(fract(slab.x)-.5),abs(fract(slab.y)-.5));
+      float streak=pow(abs(sin((pt.z+fine.r*.077)*3.687)),.41);
+      color*=.163+.217*fine.g+.111*hash17(floor(slab));
+      color+=light*(.172+.228*water)+env*rim*.15;
+      color+=vec3(.143,.282,.52)*streak*water*rim;
+      color*=1.-smoothstep(.474,.498,join)*.31;
    }
 
 /* SURFACE17 */
@@ -9086,6 +9209,136 @@ function buildPlaces17(){
    box(-19.743,1.74,1.035,.076,3.486,.076,chrome,2);
    quad(-19.723,3.191,.73,2.189,.703,35,0xe9eada,le);
    box(-19.684,3.179,.775,2.242,.767,.076,0x283846,2)
+ });
+
+
+ // The northern end of Tung Choi Street is condensed into the last
+ // playable block beyond Mong Kok Road. Tanks face the wet footpath.
+ const waterShop=at(109.09,-403.683,half);
+ batch('Tung Choi North • aquarium shop row',111,-404,112,false,()=>{
+   const {box,lit,quad,link,round}=waterShop;
+   const rust=0x6b665c;
+   box(0,2.498,.522,38.17,4.91,.765,0x16212a,0);
+   box(0,.138,3.001,37.98,.026,4.124,0xb1aaa2,70);
+   for(let side of [-1,1]){
+     box(side*17.41,1.963,1.21,3.271,3.716,.511,0x688484,52);
+     quad(side*13.234,1.625,1.111,4.758,2.811,12,0xc5c5c5);
+     for(let k=0;k<=3;k++)box(side*13.239,1.148+.498*k,1.87,4.38,.438,.227,0x17444f,64+k);
+     for(let z of [-1,1])box(side*13.238+z*2.177,1.818,1.881,.105,2.988,.378,iron,69);
+     box(side*13.238,.454,1.638,4.371,.631,1.142,0x777475,69)
+   }
+   for(let col=0;col<5;col++){
+      const u=(col-2)*6.16;
+      box(u,3.433,1.718,6.045,.187,2.363,0x48484a,69);
+      box(u,3.397,2.854,6.171,.277,.171,0x274743,2);
+      if(col===1||col===3){
+         box(u,4.123,1.373,6.068,1.17,.538,iron,69);
+         quad(u,4.126,1.653,5.938,1.092,col===1?36:37)
+      }
+      lit(u,3.32,2.51,4.131,.066,.107,col===3?0xffebc2:0xa4dcff);
+      if(col%2===1)link([u-1.94,4.664,.83],[u-1.94,3.447,2.833],.052,chrome,69)
+   }
+   for(let u of [-9.265,4.258,9.361]){
+      box(u,1.67,1.583,2.746,3.148,.54,0x373838,69);
+      quad(u,1.732,1.875,2.68,2.898,12);
+      box(u,.419,1.623,2.925,.502,1.034,0x5d7572,69);
+      lit(u,3.237,1.953,2.73,.054,.143,0xe7f5ff)
+   }
+   for(let u of [-6.87,7.07]){
+      quad(u,1.775,1.056,1.862,3.186,11,0x649296);
+      for(let i=0;i<3;i++){
+         box(u,.381+i*.289,1.675,1.531,.274,.995,i%2===0?0x929987:0x4b7876,1);
+         box(u,.501+i*.289,1.684,1.587,.054,1.034,0xa8ae9c,2)
+      }
+      round(u+.519,2.029,1.688,.117,2.963,0x818485,69)
+   }
+   for(let u of [-5.127,-3.527,-1.927,-.327,1.273]){
+     const i=Math.round((u+5.127)/1.6);
+     box(u,1.609,1.337,1.593,2.901,.707,0x242a30,0);
+     box(u,.26,1.715,1.612,.21,.962,0x847c64,69);
+     for(let row=0;row<3;row++){
+        const y=.788+.867*row,w=2.189-(i%2)*.079;
+        box(u,y,w-.433,1.535,.721,.784,0x0d365b,3);
+        quad(u,y,w-.028,1.514,.706,64+((row+3*i)%4)+i*.05+row*.01);
+        box(u,y-.392,w-.348,1.607,.064,.894,rust,69);
+        box(u,y+.397,w-.278,1.602,.044,.773,0x7b8486,69);
+        for(let side of [-1,1])box(u+side*.754,y,w,.026,.749,.035,0x1b3645,2);
+        lit(u,y+.328,w+.046,1.458,.029,.138,row===2?0xc2f5ff:0xb8edff);
+        box(u-.768,y,w+.1,.083,.876,.107,i%2?0x777669:0x51412e,69);
+        if(i===4)box(u+.785,y,w+.112,.072,.874,.109,0x807b6b,69)
+     }
+     box(u,3.039,1.793,1.631,.139,.867,0x716359,69)
+   }
+   box(2.438,1.823,1.362,.635,3.324,.866,0x6e878b,52);
+   box(-6.113,2.672,1.344,.431,1.102,.667,0x6c7477,52)
+ });
+
+
+ batch('Tung Choi • individual bags and tank hardware',111,-403,37,true,()=>{
+    const {box,lit,link,quad,round}=waterShop;
+    const brass=0x816649,pvc=0x838677;
+    const bag=new qi(.354,.499,1,7),cone=new qi(.061,.362,1,7);
+    for(let x of [3.038,8.298,-10.285]){
+      for(let y of [1.088,1.593,2.109,2.677]){
+         box(x+.983,y+.335,2.18,2.209,.03,.026,brass,69);
+         for(let i=0;i<8;i++){
+            const u=x+.268*i,v=y+.059*rand(),w=2.152+.042*rand();
+            box(u,v,w,.243,.295,.215,0x3dafff,68+.01*((i+Math.floor(y*9)*3)%30),0,0,0,bag);
+            box(u,v+.219,w,.241,.144,.211,0xb2e5f6,54,0,0,0,cone);
+            box(u,v+.288,w,.04,.048,.045,i%3?0xfede95:0xd13f23,8);
+            link([u,v+.29,w],[u,y+.335,2.18],.012,0x938975)
+         }
+      }
+    }
+    for(let [j,u] of [-4.21,-2.689,-1.083,.479,2.091].entries()){
+       round(u+.022,1.67,2.203,.088,2.977,pvc,69);
+       for(let k=0;k<4;k++)round(u+.022,.543+.793*k,2.203,.115,.062,0xc3c7b9,2);
+       sweep17(waterShop,[[u-.802,3.22,1.683],[u-.906,3.02,2.208],[u-.364,2.958,2.308],[u-.104,2.49,2.233]],.018,0x19313b,0,4,5);
+       const level=j%3===0?1.874:2.718;
+       sweep17(waterShop,[[u-.642,level+.341,1.768],[u-.691,level+.16,2.383],[u-.384,level+.116,2.311],[u-.522,level-.296,2.244]],.011,0x181517,0,4,5);
+       box(u-.732,level+.096,2.277,.296,.087,.156,0xeee2d3,1);
+       for(let k=0;k<3;k++)box(u-.825+k*.091,level+.115,2.377,.047,.046,.086,k===1?0xbe1e10:0x211f1b,8)
+    }
+    // Pump baskets, filter hoses, and a small angled standing fan.
+    for(let [j,u] of [-2.513,-.827,1.36].entries()){
+       const y=j===2?1.788:.946;
+       box(u,y,2.238,.316,.186,.192,0xafd5e1,2);
+       for(let k=0;k<8;k++){
+          box(u-.121+k*.036,y,2.341,.013,.143,.012,0x343b47,0)
+       }
+       for(let k of [-.05,0,.05])box(u,y+k,2.349,.295,.013,.009,0xbcdada,2)
+    }
+    for(let j=0;j<3;j++){
+       let path=[];
+       for(let k=0;k<13;k++){
+          let a=le*k/6;
+          path.push([.571+.35*ne(a),.176+j*.048,2.84+.293*fe(a)])
+       }
+       if(!j)path.push([.68,.243,2.528],[.813,.452,2.332],[.823,1.133,2.262]);
+       sweep17(waterShop,path,.025,0xbaac8e,2,2,5)
+    }
+    for(let k of [2.813,5.927,-6.546]){
+       round(k,.323,2.36,.405,.309,0x597984,2);
+       round(k,.485,2.36,.422,.045,ivory,2);
+       round(k,.509,2.36,.376,.008,0x365963,54)
+    }
+    const p=1.308;
+    round(p,.191,2.86,.454,.062,iron,2);
+    round(p,.433,2.882,.059,.481,iron,2);
+    round(p,.686,2.885,.171,.223,0x776b53,2,half);
+    for(let j=0;j<3;j++){
+       let f=(j*2/3+.116)*le;
+       box(p+.17*ne(f),.687+.17*fe(f),2.886,.142,.271,.049,0x524f47,2,0,0,-f,orb17)
+    }
+    for(let n=0;n<2;n++){
+       let r=n?.327:.183,points=[];
+       for(let k=0;k<=18;k++)points.push([p+r*ne(k*le/9),.686+r*fe(k*le/9),3.018-n*.043]);
+       sweep17(waterShop,points,.011,0x494842,2,1,5)
+    }
+    for(let k=0;k<8;k++){
+       const f=k*le*.125;
+       link([p-.326*ne(f),.686-.326*fe(f),2.998],[p+.326*ne(f),.686+.326*fe(f),2.998],.01,0x3b3838,2)
+    }
  });
 
 /* VENUES17 */

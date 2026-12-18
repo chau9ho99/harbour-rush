@@ -277,3 +277,26 @@ The Shanghai Street photo camera stands beyond the western limit of free driving
 | [朗豪坊](screenshots/iteration-17/r11-langham.jpg) | 111,684 | 55 | 806 × 1075 |
 | [Glass tower](screenshots/iteration-17/r11-langham2.jpg) | 112,636 | 59 | 1280 × 800 |
 | [上海街](screenshots/iteration-17/r11-shanghai.jpg) | 57,616 | 50 | 1280 × 800 |
+
+## 12 · Goldfish Street
+
+| Comparison with the aquarium photo | Change and check |
+|---|---|
+| The ordinary flower display could have belonged anywhere | Gave northern Tung Choi Street a row of aqua-lit metal racks with physical side rails and fluorescent tubes. |
+| Generic windows had nothing in front of the panes | Added suspended transparent-looking bags, valves, baskets, filter lines, hose coils, buckets and a small fan in the close distance group. |
+| There was no sign of water | Confined ripple distortion, bubble streams and a bright waterline to the tanks. Broke up their blue reflection over wet paving. |
+| The first shader split several fish down the middle and the uprights looked powdered | Stored crop variation per tank and bag instead of sampling a world-space index. Reduced the metal noise and the brightness below the racks. |
+| An idle pedestrian obscured the closest details and the fallback needed to communicate the same trade | Repositioned shoppers and fitted glasses, a collared shirt and a shoulder bag to the closest visitor. Checked the painted fallback fish and bags in Eco with downloads off. |
+
+**金魚街** [Before](screenshots/iteration-17/before-fish.jpg) · [After](screenshots/iteration-17/r12-fish.jpg)
+
+The actual shops are farther north than the end of this map. This row is on Tung Choi Street north of Mong Kok Road, compressed into the last playable block. The water moves, but individual fish are part of the stock illustration. The clear bags approximate a reflection rather than tracing rays through water.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-17/r12-lane.jpg) | 148,606 | 70 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-17/r12-axis.jpg) | 130,265 | 67 | 1280 × 800 |
+| [Chase](screenshots/iteration-17/r12-drive.jpg) | 153,708 | 81 | 1280 × 800 |
+| [金魚街](screenshots/iteration-17/r12-fish.jpg) | 60,686 | 51 | 1203 × 800 |
+| [Fish bags](screenshots/iteration-17/r12-bags.jpg) | 61,568 | 51 | 1280 × 800 |
+| [Aquarium row](screenshots/iteration-17/r12-tanks.jpg) | 58,866 | 50 | 1280 × 800 |

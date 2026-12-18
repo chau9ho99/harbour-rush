@@ -25,3 +25,11 @@
 - Batch distant bus bodies and omit distant vehicle reflections and high facade trim from the road reflection budget.
 - Retain the original route, driving, rival, type stacks, adaptive resolution and input. Test desktop keyboard and emulated multitouch separately.
 - Commit only to local history and keep the game playable from one HTML file.
+
+# Iteration 10 decisions
+
+- Build the 16-seat 63V green minibus in Blender 4.3 with bpy, rounded panels, a raked cabin and original canvas artwork for the fictional Bayleaf Transit service to Jade Tide Bay.
+- Embed the complete 430,788-byte GLB in index.html, using quantized normals and removing unused UV channels to reduce transfer size.
+- Share one body batch and one glass batch across nearby minibuses and use the existing traffic proxy for reflections and distances over 54 m on desktop or 33 m on touch and reduced resolution.
+- Reuse the existing lane logic, collision footprint and travel distance. Rotate the wheel vertices by distance divided by tyre radius.
+- Compare matched inspection and chase cameras with iteration 9 including both WebGL passes. The visible model adds 11,628 triangles to each of the three tested frames.

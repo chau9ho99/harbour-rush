@@ -4963,6 +4963,11 @@ for(const x of [60,120,179]){
   layby15(x,1,-319,1,4);
 }
 stops15.push([11.873,203.16,le-.036,2,.012]);
+// The forecourts leave the entire 8.6 m street clear.
+layby15(179,1,-41.74,-1,1,0,4);
+layby15(179,-1,-46.34,2);
+stops15.at(-1)[2]=le-.024;
+layby15(179,1,-22.1,1);
 function curbCut15(x,z,pad=0){
  return bays15.some(b=>b.a-pad<z&&b.b+pad>z&&(x-b.edge)*b.dir>-.34&&(x-b.edge)*b.dir<b.w+.31)
 }
@@ -5160,6 +5165,7 @@ function district14(lights){
     for(const q of [-1,1]){
       const at=z+span*q*.247,w=span*.483,lot=(k+j+(q===1?1:0)+index*3+2*b)%10;
       if(x===120&&side<0&&at< -385&&at> -422)continue;
+      if(x===179&&b===3)continue;
       const label16=fronts16.findIndex(([road,dir,spot])=>x===road&&side===dir&&Math.abs(at-spot)<span*.248);
       const dry=x===120||x===179;
       let tile=[1,1,2,11,3,4,7,6,(k%2?0:10),8][lot];
@@ -5230,7 +5236,7 @@ function district14(lights){
     // One framed sign per frontage. Alternate widths and mounting heights
     // within the red, cyan and amber palette.
     const pin=blades16.findIndex(([road,dir,spot])=>x===road&&side===dir&&Math.abs(z-spot)<span*.5);
-    if((pin>=0||x===0||(j+(side===1?0:1))%2===0) && !((x===0||x===-64)&&Math.abs(z+353)<19)){
+    if(!(x===179&&b===3&&pin<0)&&(pin>=0||x===0||(j+(side===1?0:1))%2===0) && !((x===0||x===-64)&&Math.abs(z+353)<19)){
       const pos=z-side*(x===0?5.6:3.3),id=pin>=0?blades16[pin][5]:(j+b+index+(side<0?2:0)+(x===-64&&j===1?1:0))%3;
       const variant=pin>=0?pin+8:id+3*((j+2*b+index+(side>0?2:0))%(id===2?2:3));
       const wx=(x===0?2.23:1.71)+.157*(k%4),h=wx*(pin>=0?(.58+.854*blades16[pin][3].length):3.55+.24*(k%3));
@@ -5364,6 +5370,7 @@ function district14(lights){
    const width=x===120?5.6:4.3;
    for(let z=-172,j=0;z<75;z+=4.18,j++){
      if(Math.abs(z+85)<8||Math.abs(z-14)<11)continue;
+     if(x===179&&z> -85&&z<14)continue;
      const cx=x+s*(width+2.25+.19*Math.sin(j*3.72)),clr=[0x943328,0x155451,0x284463,0x95512c,0x832234][(j+(s<0?2:0))%5];
      const yaw=-s*half,at=u=>cx-s*u;
      const cap=2.77+.037*((j+4*s+6)%6),fall=.124+.022*(j%5);
@@ -7115,6 +7122,12 @@ function nightBake15(floor){
     patch(floor,114.722,z,7.599,6.818,'#2d85f8',.312);
     patch(wall,110.338,z,6.849,8.146,'#349afe',.591)
  }
+
+ for(let x of [172.56,185.74])for(let j=0;j<8;j++){
+   let z=-71.583+10.018*j,shade=(j+(x<180?0:2))%3===1?'#98c2ff':'#ffb974';
+   patch(floor,x,z,6.72,7.417,shade,.623);patch(wall,x,z,7.23,8.072,shade,.357);
+   patch(floor,x+(x<180?2:-2),z,8.19,6.413,shade,.288)
+ }
   projectShadows(floor);
  patch(wall,-55.5,-133.6,10,14,'#e61210',.67);
  patch(wall,-55.5,-119,8.7,8,'#02ccfc',.69);
@@ -7609,7 +7622,19 @@ for(let i=Um.length-1;i>=0;i--)if(market.obstructed(Um[i]))Um.splice(i,1);
  }
  for(let [u,w,yaw] of [[113.53,-404.3,-1.334],[112.814,-402.36,-1.94],[112.728,-408.46,-1.222],[113.212,-409.43,-2.1],[112.863,-414.73,-1.883],[112.792,-397.65,-.71],[113.7,-395.687,-2.75]])shopper(u,w,yaw);
  for(let a of Um)if(a.x===112.814){a.c=0xf3c679;a.pose=3;a.size=1.006;a.umbrella=false}
+
+ for(let i=0;i<21;i++){
+   let x=(i%4===0?185.495:172.614)+rand()*1.101,z=-75.671+rand()*67.19;
+   if(x>179&&z>-70&&z< -41||x<179&&z>-53&&z< -46)continue;
+   shopper(x,z,i%2?0:le,i%3===0)
+ }
  for(let a of Um){
+   if(Math.abs(a.x-179)<8.6&&a.z<1&&a.z>-77){
+      if(a.x<179&&a.z> -66&&a.z< -59.75){a.z=-66.17-.61*(a.id%6);a.wait=true}
+      if(a.wait&&a.x<179&&a.z> -43&&a.z< -32.2){a.h=le*.605;a.pose=a.id%4}
+      if(!a.wait)a.h=(a.id%2)?0:le;
+      if(a.wait&&a.x>179)a.h=-le*.5;
+   }
    if(a.pose==null)a.pose=(a.id*17+Math.floor(rand()*3))%3;
    if(a.wait&&a.z>-184&&Math.abs(a.x-120)<7&&Math.abs(a.x-120)>4.9)a.x=120+Math.sign(a.x-120)*5.96;
    if(a.wait&&Math.abs(a.x-179)<6&&Math.abs(a.x-179)>3.6)a.x=179+Math.sign(a.x-179)*4.66;
@@ -7650,6 +7675,12 @@ function wy(){
       x=60+(x<60?-1:1)*(5.074+(a.id%5)*.161);
       if(across.some(([q,w])=>Math.abs(q-z)<w+1.26))continue;
       if(flare16.some(([cx,cz,dx,dz])=>(x-cx)*dx>0&&(z-cz)*dz>0&&(x-cx)*dx+(z-cz)*dz<6.5))continue;
+   }
+
+   if(Math.abs(x-179)<9.628&&z> -76.8&&z<3.51){
+      const side=x>179?1:-1;
+      if(curbCut15(179+side*4.3,z,.326))continue;
+      x=179+side*Math.min(6.718,Math.max(4.798,Math.abs(x-179)));
    }
    if(nearFixture16(x,z)){
      const road=avenues.reduce((a,b)=>Math.abs(x-a[0])<Math.abs(x-b[0])?a:b);
@@ -8358,6 +8389,78 @@ function lettering17(){
     }
  });
 
+
+ // Lettering and original shoe studies. No sports brand trade dress.
+ function trainer(x,y,s,angle,colour,reversed=false){
+   c.save();c.translate(x,y);c.rotate(angle);c.scale(reversed?-s:s,s);
+   oval(3,21,79,7,'#03081373');
+   function curve(pts,ink,weight=1.4){
+     c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);
+     c.strokeStyle=ink;c.lineWidth=weight;c.stroke()
+   }
+   c.beginPath();c.moveTo(-67,2);c.lineTo(-61,-29);c.quadraticCurveTo(-58,-34,-50,-29);
+   c.quadraticCurveTo(-31,-13,-17,-41);c.lineTo(-7,-38);
+   c.quadraticCurveTo(12,-16,39,-10);c.bezierCurveTo(69,-9,80,-5,76,11);
+   c.quadraticCurveTo(44,22,-63,16);c.lineTo(-67,2);c.closePath();c.fillStyle=colour;c.fill();
+   c.lineWidth=1.34;c.strokeStyle='#171921b8';c.stroke();
+   c.beginPath();c.moveTo(-68,2);c.quadraticCurveTo(-29,7,-5,4);c.quadraticCurveTo(51,11,76,1);
+   c.lineTo(76,11);c.quadraticCurveTo(45,22,-18,16);c.lineTo(-64,17);c.closePath();
+   c.fillStyle='#ebe9d8';c.fill();
+   curve([[-65,16],[29,18],[56,17],[76,11]],'#393839',3.3);
+   curve([[-60,-13],[-32,-12],[-21,-4],[39,1],[54,-7]],'#0812226b',2.6);
+   curve([[-48,-24],[-31,-21],[-20,-33],[-12,-33]],'#fffffeaa',2.9);
+   for(let i=0;i<5;i++){
+      const dx=-14+i*8,dy=-30+4.68*i;
+      curve([[dx+5,dy-2],[dx-5,dy+7]],'#15151c',4);
+      curve([[dx+5,dy-4],[dx-6,dy+6]],'#f2eeea',2)
+   }
+   for(let i=0;i<9;i++)curve([[18+i*4,13],[19+i*4,18]],'#4d4f5055',1.6);
+   c.restore()
+ }
+ tile(18,()=>{
+    const g=c.createLinearGradient(0,0,512,210);
+    g.addColorStop(0,'#3b2432');g.addColorStop(1,'#070b1b');rect(0,0,512,256,g);
+    txt('RUN',125,84,128,212,'#edd9a8',ri,900);
+    txt('街頭運動',125,188,49,205,'#f29f36',Er);
+    trainer(372,79,1.431,.258,'#d74d28',true);
+    trainer(358,194,1.51,-.356,'#7e8bad')
+ });
+ tile(19,()=>{
+    rect(0,0,512,256,'#ffc945');
+    rect(10,12,492,231,'#952013');rect(15,18,482,218,'#f6c239');
+    han('波鞋街',258,99,337,125,'#a61615',Bf);
+    txt('SNEAKER STREET',255,201,49,405,'#1b1820',ri,800);
+ });
+ tile(20,()=>{
+    rect(0,0,512,256,'#15232e');
+    for(let i=0;i<12;i++)rect(i*42,12,1.6,231,'#182e40');
+    trainer(122,140,1.481,-.28,'#ffd64d');
+    txt('COURT',372,88,86,218,'#ffefd9',ri,900);
+    han('籃球用品',375,174,201,57,'#ff7148');
+ });
+ tile(21,()=>{
+    rect(0,0,512,256,'#fff4e5');
+    rect(0,0,38,256,'#c51b13');rect(475,0,37,256,'#c51b13');
+    han('運動用品',255,94,370,117,'#2d2822');
+    txt('SPORTS SUPPLY',258,199,47,376,'#a51310',ri,800)
+ });
+ tile(29,()=>{
+    rect(0,0,512,256,'#937059');
+    for(let j=0;j<6;j++){
+       for(let i=0;i<4;i++)trainer(59+129*i,27+42*j,.525,.006,['#392d28','#dbdcd1','#86261d','#4565a7','#fbe67e'][(2*j+i)%5]);
+       rect(0,38+j*42,512,3,'#f9e8bf')
+    }
+ });
+
+
+ tile(28,()=>{
+   const g=c.createLinearGradient(0,0,390,268);
+   g.addColorStop(0,'#eddfbf');g.addColorStop(1,'#fcc78e');rect(0,0,512,256,g);
+   rect(5,12,499,4,'#64342d');rect(5,242,499,3,'#64342d');
+   han('跑鞋',134,122,197,136,'#4e2623',Bf);
+   trainer(360,134,1.502,-.128,'#275875')
+ });
+
 /* SIGNART17 */
  return ss(c)
 }
@@ -8394,6 +8497,7 @@ function buildPlaces17(){
    st=clamp(st,0.,1.);
    if(loaded17>.5)return texture2D(goods17,(vec2(mod(slot,3.),2.-floor(slot/3.))+.018+.964*st)/3.).rgb;
    if(slot<3.)return plate17(slot<2.?31.:30.,st).rgb;
+   if(slot<5.)return plate17(29.,st).rgb;
    float k=slot<3.?19.:slot<5.?17.:slot<6.?11.:slot<7.?14.:slot<8.?10.:16.;
    return texture2D(stockAlt17,(vec2(mod(k,4.),11.-floor(k/4.))+.029+.942*st)/vec2(4.,12.)).rgb;
  }
@@ -9340,6 +9444,133 @@ function buildPlaces17(){
        link([p-.326*ne(f),.686-.326*fe(f),2.998],[p+.326*ne(f),.686+.326*fe(f),2.998],.01,0x3b3838,2)
     }
  });
+
+
+ // Fa Yuen. The narrow frontage of each shoe shop sits in front
+ // of the original tenement. The market north of Nelson stays open.
+ const sportsWest=at(169.43,-36.545,half),sportsEast=at(188.57,-36.545,-half);
+ const signTrade=[[0,21,18,19,28,20,21,0],[6,0,19,28,20,0,18,21]];
+ const shoeWall=[];
+ for(const s of [-1,1]){
+   const site=s<0?sportsWest:sportsEast;
+   batch('Sneakers Street • '+(s<0?'west':'east'),179+s*8,-36.545,109,false,()=>{
+     const {box,link,lit,quad}=site;
+     const face=[0x23212a,0xddddca,0x7b2f23,0x1e3f4d,0x261f23,0x65605c,0xe59c36,0x8e3325];
+     for(let k=0;k<8;k++){
+        const j=s<0?k:7-k,u=(k-3.5)*10.0375,isDark=(j+(s===1?2:0))%5===0;
+        const tint=face[(j+(s>0?3:0))%face.length];
+        const cool=s>0?(k%3===0):(k%3===1),lamp=cool?0xc7ecff:0xffe1a3;
+        box(u,2.529,.633,9.898,4.901,.313,tint,0);
+        box(u,1.61,1.196,9.943,2.955,.556,black,7);
+        for(let h of [-1,1]){
+          box(u+h*4.863,2.29,1.346,.283,4.37,1.641,0xb9ac92,2);
+          box(u+h*4.835,1.66,2.175,.202,3.076,.141,chrome,2)
+        }
+        if(isDark){
+          box(u+1.439,1.801,1.49,6.367,3.331,.3,0x635e59,52);quad(u+1.487,2.14,1.672,1.501,.931,22,0xb3a69c);
+          quad(u-3.31,1.619,1.53,2.68,2.765,18,0xae977b);
+          box(u,3.799,1.412,9.715,.861,1.27,0x2a2c32,2);
+          quad(u,3.783,2.126,5.293,.83,32,0xbaada2);
+          continue
+        }
+        const side=(s>0?-1:1)*(j%2?1:-1);
+        const sneakers=u+1.937*side,entrance=u-2.88*side;
+        shoeWall.push([site,sneakers,j,s,cool]);
+        // The stacks are recessed behind the metal tracks and door jamb.
+        box(sneakers,.273,1.653,5.625,.217,.786,0x79736c,2);
+        quad(sneakers,1.698,1.527,5.501,2.643,(j+(s===1?1:0))%2?13:14,cool?0xd0e8f6:0xffd492);
+        quad(entrance,1.635,1.52,3.493,2.874,j%3===2?17:j%3===0?14:18,cool?0xc1c8d6:0xc8aa87);
+        for(let d of [-1,1]){
+          let a=entrance+d*1.791;
+          box(a,1.642,1.737,.087,2.97,.586,chrome,2);
+          box(entrance+d*.058,1.192,1.846,.04,.519,.128,chrome,2)
+        }
+        box(sneakers,1.648,1.966,.074,2.66,.106,iron,2);
+        box(sneakers-2.772*side,1.625,1.992,.16,2.901,.186,chrome,2);
+        box(u,3.169,1.705,9.69,.194,1.621,0x383634,2);
+        lit(u,3.077,2.106,9.427,.043,.115,lamp);
+        for(let k=-1;k<=1;k++){
+           box(u+2.923*k,3.069,2.432,.228,.137,.238,black,2);
+           lit(u+2.923*k,3.002,2.42,.131,.028,.119,lamp);
+        }
+        const fascia=signTrade[s<0?0:1][j];
+        box(u,3.868,1.276,9.763,1.202,1.476,tint,2);
+        quad(u,3.843,2.05,fascia===19?4.976:6.01,1.126,20+fascia,cool?0xf1f7fa:0xf7ecd8);
+        if(j%2===1){
+          box(u,4.561,1.784,9.637,.127,2.317,0x534d46,69,0,.111);
+          box(u,4.32,2.971,9.705,.184,.075,tint,8)
+        }
+     }
+     // Independently bracketed signs, one large blade per frontage.
+     for(let [z,h,length,high,art] of s<0?
+       [[-42.64,6.746,5.32,1.793,20],[-54.28,6.872,7.092,2.043,18],[-67.13,5.684,4.374,1.245,28]]:
+       [[-49.81,6.082,4.393,1.51,21],[-71.971,7.493,4.81,2.102,0]]){
+        const u=s*(z+36.545),mid=length*.5+1.11;
+        box(u,h,mid,.416,high+.123,length+.139,0x524f4c,69);
+        for(let r of [-1,1]){
+          quad(u+r*.218,h,mid,length,high,art+20,r===s?0xfff3df:0xcbccc4,r*half);
+          for(let k of [-1,1]){
+             const v=h+k*(high*.5+.097);
+             link([u+r*.24,v,.28],[u+r*.24,v,1.39+length],.066,chrome,69);
+             link([u+r*.22,v-1.02*k,.29],[u+r*.22,v,1.63],.072,iron,69)
+          }
+          link([u+r*2.273,h+high,.26],[u+r*.19,h+high*.501,length+.869],.038,chrome,69);
+          box(u+r*.546,h+high*.46,mid,.773,.068,.118,iron,69);
+          lit(u+r*.827,h+high*.397,mid,.273,.106,.878,0xfff6c9)
+        }
+     }
+   })
+ }
+
+
+ function shoeForm17(profile,sides=6){
+   let v=[],uv=[],f=[];
+   for(let i=0;i<profile.length;i++){
+      let [x,y,w,h]=profile[i];
+      for(let k=0;k<sides;k++){
+        let a=k*2*le/sides;
+        v.push(x,y+h*fe(a),w*ne(a));uv.push(i/(profile.length-1),k/sides);
+        if(i){
+           let n=i*sides+k,m=i*sides+(k+1)%sides;
+           f.push(n-sides,m-sides,n,n,m-sides,m)
+        }
+      }
+   }
+   const result=new kt();
+   result.setAttribute('position',new je(v,3));result.setAttribute('uv',new je(uv,2));
+   result.setIndex(f);result.computeVertexNormals();return result
+ }
+ const upper17=shoeForm17([[-.156,.063,0,0],[-.149,.072,.053,.059],[-.091,.061,.058,.044],[-.029,.087,.057,.068],[.024,.069,.057,.046],[.127,.051,.063,.029],[.184,.041,.033,.021],[.193,.041,0,0]]);
+ const sole17=shoeForm17([[-.162,.028,0,0],[-.159,.024,.052,.023],[-.024,.024,.067,.023],[.112,.024,.072,.023],[.188,.031,.047,.019],[.201,.038,0,0]]);
+ const choices17=[0xe5d9c7,0x2b3443,0xc94825,0x4482b0,0xa89677,0xeee6d8,0xe8a735];
+ for(let m=0;m<2;m++){
+   let from=m?-76.96:-36.53;
+   batch('Fa Yuen • individual shoe ledges',179,from+20.08,41,true,()=>{
+     for(let [site,u,j,s,cool] of shoeWall){
+       const {box,quad,lit}=site;
+       const z=site.P(u,0,0).z;
+       if(z<from||z>from+40.29)continue;
+       box(u,.436,2.275,4.35,.55,.608,0x574b41,69);
+       box(u,.717,2.298,4.464,.058,.67,0xb3a58b,2);
+       for(let row=0;row<2;row++){
+          for(let i=0;i<9;i++){
+            let x=u+(i-4)*.464;
+            box(x,.311+row*.216,2.563,.439,.206,.124,[0x893327,0xce8d54,0x223448,0x6c6a5e][Math.floor(rand()*4)],8);
+            box(x+.072,.31+row*.216,2.629,.108,.059,.009,0xc7bda6,1)
+          }
+       }
+       for(let i=-2;i<=2;i++){
+         const x=u+.755*i,angle=(s<0?le:0)+.42*(rand()-.45);
+         let w=2.382+.092*rand();
+         box(x,.746,w,1,1,1,choices17[(j+3*i+8)%7],8,angle,0,0,upper17);
+         box(x,.746,w,1,1,1,0xece9de,8,angle,0,0,sole17);
+         for(let k=0;k<3;k++)box(x+fe(angle)*(.036-.027*k),.857+.014*k,w-ne(angle)*(.036-.027*k),.011,.018,.086,0xd7d4cb,8,angle);
+         box(x-.172,.799,2.599,.15,.093,.024,0xffbe34,8)
+       }
+       for(let k=0;k<5;k++)box(u,.419+k*.433,1.589,5.512,.021,.229,chrome,2)
+     }
+   })
+ }
 
 /* VENUES17 */
  return function display17(){

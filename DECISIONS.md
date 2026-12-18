@@ -86,3 +86,4 @@
 - Round 10 locates the CTMA tower on the Sai Yeung Choi Street South block and turns its illuminated entrance toward the playable Nathan Road return, with the kerb following the existing radius.
 - Round 11 places a curved glass tower and illuminated doors at the Shanghai Street block, returning onto Argyle so the landmark can be seen from the unchanged road grid.
 - Round 12 compresses the Goldfish Street shop row into the northern Tung Choi block, with per-tank crops, physical bags, filter equipment and an offline aquarium drawing.
+- Round 13 converts the south Fa Yuen block to sports retail, with unbranded sneaker illustrations and individually modelled front rows above the boxed stock.

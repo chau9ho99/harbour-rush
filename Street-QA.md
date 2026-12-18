@@ -300,3 +300,26 @@ The actual shops are farther north than the end of this map. This row is on Tung
 | [金魚街](screenshots/iteration-17/r12-fish.jpg) | 60,686 | 51 | 1203 × 800 |
 | [Fish bags](screenshots/iteration-17/r12-bags.jpg) | 61,568 | 51 | 1280 × 800 |
 | [Aquarium row](screenshots/iteration-17/r12-tanks.jpg) | 58,866 | 50 | 1280 × 800 |
+
+## 13 · Fa Yuen Street
+
+| Compared with the daytime shoe-shopping street | Change and check |
+|---|---|
+| Produce stalls obscured every shop | Converted the block south of Nelson Street into shoe shops and kept the market further north. |
+| There was little sense of a shopping street receding in perspective | Set five illustrated projecting boards at different heights and angles. Kept their supports above vehicle clearance. |
+| The display read flat from the kerb | Recessed two styles of shoe wall and added individually shaped uppers, soles, lace bars, small tags, shelves and coloured boxes in the front row. |
+| The central gap was wider and emptier than in the photograph | Added a minibus, van, taxi and cars to side bays. Their parking pockets take space from the footway, leaving all 8.6 m of road intact. |
+| Adjacent shops repeated the same words and the first sign was clipped | Changed the sequence of signs, removed an extra blade, separated foot traffic from the displays and reframed the comparison pair. |
+
+**波鞋街** [Before](screenshots/iteration-17/before-shoes.jpg) · [After](screenshots/iteration-17/r13-shoes.jpg)
+
+The game keeps the existing night setting and sign limit. There are fewer projecting adverts than in the daylight reference. The shoe illustrations are original and unbranded. Only the first row of stock is individually modelled.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-17/r13-lane.jpg) | 148,612 | 70 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-17/r13-axis.jpg) | 130,195 | 67 | 1280 × 800 |
+| [Chase](screenshots/iteration-17/r13-drive.jpg) | 153,562 | 81 | 1280 × 800 |
+| [波鞋街](screenshots/iteration-17/r13-shoes.jpg) | 105,210 | 65 | 1203 × 708 |
+| [Shoe displays](screenshots/iteration-17/r13-kicks.jpg) | 129,706 | 59 | 1280 × 800 |
+| [Fa Yuen Street](screenshots/iteration-17/r13-fa.jpg) | 91,924 | 52 | 1280 × 800 |

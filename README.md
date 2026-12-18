@@ -1,6 +1,16 @@
 # Harbour Rush
 
-Drive a Hong Kong red taxi against an open-wheel rival through a fictional city inspired by Nathan Road, Victoria Harbour and a cable-stayed bridge. The three-gate race shares its roads with taxis, buses, minibuses and trams.
+[Play Harbour Rush](https://chau9ho99.github.io/harbour-rush/) · [Nathan Road](screenshots/iteration-14/nathan.jpg) · [Sai Yeung Choi Street South](screenshots/iteration-14/sai-yeung-choi.jpg) · [Tung Choi Street](screenshots/iteration-14/tung-choi.jpg) · [Mobile](screenshots/iteration-14/mobile.jpg)
+
+Race a red taxi north on Nathan Road, turn right onto Argyle Street, then right onto Tung Choi Street. Turn right at Shantung Street and return to Nathan Road. The yellow route is about 626 metres long. The first two checkpoints are at the Argyle turns. The finish is just north of Shantung Street. Free roam opens the roads beyond the race, including Portland Street and Fa Yuen Street.
+
+## Mong Kok course
+
+Street order and approximate centreline offsets are based on [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), used under the Open Database License. The simplified grid in index.html is available under the same licence. The grid is rotated to align Nathan Road with the screen. Street widths, turn radii, station exits and building lots are approximations. The model covers selected blocks and omits minor roads. [Mong Kok street photographs](https://en.wikipedia.org/wiki/Mong_Kok) informed the scene. The game contains no copied photographs.
+
+This is a closed course with fictional shops, historical pedestrianisation on Sai Yeung Choi Street South and race traffic through the market. Traffic directions and vehicle access differ from real streets. The earlier waterfront course is available in the [previous version](https://github.com/chau9ho99/harbour-rush/tree/ff297a9).
+
+[Previous chase camera](screenshots/iteration-14/before.jpg) · [Same camera in Mong Kok](screenshots/iteration-14/chase.jpg) · [Fa Yuen Street](screenshots/iteration-14/fa-yuen.jpg) · [Portland Street](screenshots/iteration-14/portland.jpg)
 
 Save **index.html** and open it with a WebGL 2 browser. The game includes Three.js and its MIT licence, generates geometry and textures locally and synthesizes sound with Web Audio. The offline build includes two open-licence font subsets. Serve the folder over HTTP or HTTPS for the optional scanned surfaces and lighting. If iPhone Files shows a document preview, open the HTML as a web page in Safari. Turn the phone sideways for the driving controls.
 
@@ -14,9 +24,11 @@ Beat the rival through all checkpoints. The last checkpoint is the finish. A neg
 
 ## About this build
 
-This is a procedural Three.js demo built iteratively with AI. The road layout, vehicles, driving and control logic come from the exact uploaded Iteration 7 HTML. This local history starts with that file. The [scene QA notes](Scene-QA.md) cover measurements, compromises and the [verification images](screenshots/iteration-8/). The game only needs index.html.
+This is a procedural Three.js demo built iteratively with AI. Development started with the uploaded Iteration 7 HTML. This local history starts with that file. The [scene QA notes](Scene-QA.md) cover measurements, compromises and the [verification images](screenshots/iteration-8/). The game only needs index.html.
 
-## Nathan Road at night
+## Earlier builds
+
+### Nathan Road at night
 
 Iteration 9 sets the race at night. Look for the red Skyloom Air billboard and seven lightboxes above the double-decker queue. The extra traffic leaves the inner outbound lane open at the start. The original traffic can still merge, so watch for indicators and brake lights.
 

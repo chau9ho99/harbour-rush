@@ -59,3 +59,12 @@
 - Schedule scan requests after a rendered frame and select procedural textures for Eco, file URLs and missing assets.
 - Reuse the two original surface samplers and PMREM dimensions to avoid extra per-frame draw calls.
 - Enlarge Han inscriptions and add deterministic letter variation, retaining both embedded OFL fonts.
+
+## Iteration 14
+- Align the simplified nine-street Mong Kok grid to Nathan Road using relative junction offsets from OpenStreetMap contributors under ODbL.
+- Run the closed race via Argyle, Tung Choi and Shantung, with fresh local timing records because the distance changed.
+- Keep taxis, minibuses and double-deckers in the race area and drop the tram for a Kowloon setting.
+- Recreate Sai Yeung Choi Street South during its pedestrian precinct era with bollards and a traffic exclusion zone.
+- Use at most one projecting board per frontage and reserve horizontal shop signs for ground level.
+- Use repeating window bays on towers and separate the race turn signs from free roam.
+- Keep the previous camera, keyboard and touch inputs, font families, graphics settings and lazy CC0 scans.

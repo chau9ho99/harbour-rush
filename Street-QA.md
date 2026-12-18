@@ -230,3 +230,27 @@ The racks have limited parallax beyond the doorway. The crowd has much simpler s
 | [Argyle frontage](screenshots/iteration-17/r9-malls.jpg) | 114,339 | 66 | 1280 × 800 |
 | [Phone arcade](screenshots/iteration-17/r9-phones.jpg) | 55,840 | 55 | 1280 × 800 |
 | [Argyle](screenshots/iteration-17/r9-arg.jpg) | 137,252 | 77 | 1280 × 800 |
+
+## 10 · CTMA Centre
+
+| What the night reference and the return bend exposed | Change and check |
+|---|---|
+| The return frontage was an empty service road | Placed the main block at the projected 1N Sai Yeung Choi Street South site. Gave it a western arcade facing the playable Nathan Road approach. |
+| The old direction sign gave no impression of the building | Set 兆萬飲食購物中心 as a warm red tube run on stone. Added the white 兆萬集團 banner across the glazed void, plus the low red CTMA CENTRE letters. |
+| The facade needed a visible interior and canopy | Recessed the upper galleries, stepped the escalators, fitted mullions and braced the metal canopy. Put a fine blue light fringe below the leading edge. |
+| The old light field stopped before the return | Extended the shared light field over the new pavement and set the lights for individual shop bays. Added the line of posts, a recessed parking strip and shoppers. |
+| The first street render showed the pier rail and a lighting pole across the shops. A dark wedge then appeared at the bend. | Opened the inside edge and joined the loading strip to the arc with a strip following the real turn radius. Rechecked the frontage, reverse view and race approach. |
+
+**兆萬中心** [Before](screenshots/iteration-17/before-ctma.jpg) · [After](screenshots/iteration-17/r10-ctma.jpg)
+
+The west-facing shop row, access and kerb are interpreted for the race. The commercial signage is sparser than in the original street scene. The signs and escalators are static.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-17/r10-lane.jpg) | 137,244 | 67 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-17/r10-axis.jpg) | 119,693 | 65 | 1280 × 800 |
+| [Chase](screenshots/iteration-17/r10-drive.jpg) | 143,352 | 79 | 1280 × 800 |
+| [兆萬中心](screenshots/iteration-17/r10-ctma.jpg) | 64,266 | 47 | 1121 × 1075 |
+| [Nathan Road south](screenshots/iteration-17/r10-nathan16.jpg) | 76,300 | 57 | 1280 × 800 |
+| [South Pier](screenshots/iteration-17/r10-return16.jpg) | 52,263 | 59 | 1280 × 800 |
+| [Nathan Road approach](screenshots/iteration-17/r10-home.jpg) | 110,260 | 73 | 1280 × 800 |

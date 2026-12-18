@@ -1,4 +1,4 @@
-# Mong Kok after dark · Iterations 15 and 16
+# Mong Kok after dark · Iterations 15–17
 
 [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/)
 
@@ -197,3 +197,36 @@ The static street atlas adds no network request. The new queues and rails give t
 | [Portland landmarks](screenshots/iteration-15/r8-names.jpg) | 129,060 | 62 | 1280 × 800 |
 | [Argyle Street](screenshots/iteration-15/r8-junction.jpg) | 87,961 | 66 | 1280 × 800 |
 | [Mobile](screenshots/iteration-15/r8-m-drive.jpg) | 140,435 | 61 | 1055 × 488 |
+
+# Iteration 17 · Shopfronts and streets
+
+The six new references guided the shot framing, form, materials, sign hierarchy and street activity. The game stays at night, including in the places photographed by day. Each **before** is a capture of round 8 at the same position, field of view, aspect ratio and time as its matching **after**. The cameras approximate the reference angles. They do not imply surveyed camera coordinates or exact architectural replicas. Only game captures are published.
+
+The new graphics use the existing embedded display fonts and sign faces generated from the OFL Noto CJK outlines. All names are set as text. The warm arcade, phone accessories and other interiors use an original, AI-generated material sheet. It adds 348,274 bytes to the optional downloads, bringing the total to 2,970,514 bytes. It contains none of the reference photos. Fallback surfaces work without it.
+
+## 9 · Two entrances on Argyle Street
+
+| Comparison with the two entrance photos | Change and check |
+|---|---|
+| The earlier Argyle board used one treatment for every character | Built separate raised red 旺角 and smaller gold 中心, with the English name in matching colours on a dark backing. |
+| The wall looked featureless beside the photograph | Added a white tiled wall, coloured cladding, a low illuminated canopy, metal entrance frames, handles and a recessed clothing arcade. Removed the duplicate name next door. |
+| The phone mall looked like another backlit box | Spaced four dark red dimensional characters between stone piers and continued the lit soffit over the footway. |
+| The earlier entrances lacked a distinct street life | Fitted a shutter, vacancy notice, air conditioners, case racks, kiosks and a larger group at the phone arcade. Kept the door centres clear. |
+| First captures cut off the first characters and exaggerated the granite grain | Reframed both pairs, reduced the stone contrast and checked the new characters in both font subsets. |
+
+**旺角中心** [Before](screenshots/iteration-17/before-argyle.jpg) · [After](screenshots/iteration-17/r9-argyle.jpg)
+
+**先達廣場** [Before](screenshots/iteration-17/before-sincere.jpg) · [After](screenshots/iteration-17/r9-sincere.jpg)
+
+The racks have limited parallax beyond the doorway. The crowd has much simpler silhouettes and faces than the people in the reference.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-17/r9-lane.jpg) | 150,266 | 70 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-17/r9-axis.jpg) | 132,849 | 67 | 1280 × 800 |
+| [Chase](screenshots/iteration-17/r9-drive.jpg) | 143,298 | 79 | 1280 × 800 |
+| [旺角中心](screenshots/iteration-17/r9-argyle.jpg) | 70,346 | 58 | 806 × 1075 |
+| [先達廣場](screenshots/iteration-17/r9-sincere.jpg) | 58,662 | 55 | 1203 × 902 |
+| [Argyle frontage](screenshots/iteration-17/r9-malls.jpg) | 114,339 | 66 | 1280 × 800 |
+| [Phone arcade](screenshots/iteration-17/r9-phones.jpg) | 55,840 | 55 | 1280 × 800 |
+| [Argyle](screenshots/iteration-17/r9-arg.jpg) | 137,252 | 77 | 1280 × 800 |

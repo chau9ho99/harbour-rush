@@ -1,6 +1,6 @@
 # Harbour Rush
 
-[Iterations 15–16 · Rendering comparisons and performance](Street-QA.md)
+[Iterations 15–17 · Rendering comparisons and performance](Street-QA.md)
 
 [Play Harbour Rush](https://chau9ho99.github.io/harbour-rush/) · [Route](screenshots/iteration-15/r7-map.jpg) · [Street](screenshots/iteration-15/r6-names.jpg) · [Harbour](screenshots/iteration-15/r7-quay.jpg) · [Bridge](screenshots/iteration-15/r7-span.jpg) · [Touch controls](screenshots/iteration-15/r7-m-drive.jpg)
 
@@ -10,7 +10,7 @@ Drive north on Nathan Road (彌敦道). Turn right onto Argyle Street (亞皆老
 
 ## Mong Kok course
 
-[Langham Place and Newport Theatre](screenshots/iteration-15/r6-names.jpg) · [Ladies’ Market](screenshots/iteration-15/r6-ladies.jpg) · [Argyle Centre](screenshots/iteration-15/r6-centre.jpg)
+[Argyle Centre 旺角中心](screenshots/iteration-17/r9-argyle.jpg) · [Sincere Podium 先達廣場](screenshots/iteration-17/r9-sincere.jpg) · [Ladies’ Market](screenshots/iteration-15/r6-ladies.jpg)
 
 The signage spans different years. These shop names are typeset in the game’s own fonts, with no copied logos or affiliation. Locations are approximate. The directions include places outside the playable grid.
 
@@ -36,7 +36,9 @@ This is a procedural Three.js demo built iteratively with AI. Development starte
 
 ## Rendering assets
 
-The original shop, residential and market texture sheets in `assets/shop-bays.webp`, `assets/windows.webp` and `assets/stock.webp` were generated with AI for this build. They are materials for the recessed windows. The screenshots are direct WebGL captures. No supplied reference photo is bundled. These materials load after the first game frame, and the local procedural bays work without a network.
+The original shop, residential, market and display texture sheets in `assets/shop-bays.webp`, `assets/windows.webp`, `assets/stock.webp` and `assets/places.webp` were generated with AI for this build. They are materials for the recessed windows. The screenshots are direct WebGL captures. No supplied reference photo is bundled. These materials load after the first game frame, and the local procedural bays work without a network.
+
+The four optional sheets and seven scan files total 2,970,514 bytes. The sculpted letters use [Noto Sans CJK HK and Noto Serif CJK HK](https://github.com/notofonts/noto-cjk) under the SIL Open Font License.
 
 ## Earlier builds
 

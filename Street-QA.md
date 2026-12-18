@@ -73,3 +73,25 @@ The first trial also exposed sparkling metal door frames. Fractional interpolati
 | [Chase](screenshots/iteration-15/r3-drive.jpg) | 113,729 | 66 | 1280 × 800 |
 | [Street level](screenshots/iteration-15/r3-arch.jpg) | 88,571 | 53 | 1280 × 800 |
 | [Pavement](screenshots/iteration-15/r3-pavement.jpg) | 70,562 | 48 | 1280 × 800 |
+
+## 4 · Vehicles and kerbs
+
+| What stood out after round 3 | Change |
+|---|---|
+| The Portland Street kerb was empty behind the food stand | Cut 25 loading bays outside the driving surface, with red minibuses, vans, steel-trimmed cars and taxis. Added 46 scooters, some carrying delivery boxes. |
+| Lower body panels had the same finish as the bonnet | Applied an object-space spray mask on the cab's physical finish and traffic materials. Added spill from the same lights as the pavement. |
+| Tyres were evenly black discs | Added a scuffed shoulder band, uneven rubber sheen and fine tread shading. |
+| Oncoming traffic gave every lane the same white streak | Split hot and cool pools, added brake-dependent rear spill, taxi lamp glow and small pools under waiting minibuses. |
+| Flat cabin windows gave little sense of depth | Added bus grab handles, seat backs and parallax. Added taxi display mounts, driver detail, cup, mirror charm and a high brake lamp. |
+
+A clearance check caught delivery scooters protruding into driveable space. Moving them inward and screening out junctions and loading cuts kept the lane free. The chase frame initially cost 141,873 triangles. Using simpler reflected silhouettes for the stationary fleet reduced it to 129,669. The reference still has many more people than this frame.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-15/r4-lane.jpg) | 122,955 | 58 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-15/r4-axis.jpg) | 108,546 | 58 | 1280 × 800 |
+| [Chase](screenshots/iteration-15/r4-drive.jpg) | 129,669 | 71 | 1280 × 800 |
+| [Taxi](screenshots/iteration-15/r4-taxi.jpg) | 46,486 | 48 | 1280 × 800 |
+| [Portland at the stall](screenshots/iteration-15/r4-food.jpg) | 116,781 | 57 | 1280 × 800 |
+| [Minibuses](screenshots/iteration-15/r4-rank.jpg) | 95,529 | 51 | 1280 × 800 |
+| [Mobile](screenshots/iteration-15/r4-m-drive.jpg) | 130,264 | 53 | 1055 × 488 |

@@ -33,3 +33,12 @@
 - Share one body batch and one glass batch across nearby minibuses and use the existing traffic proxy for reflections and distances over 54 m on desktop or 33 m on touch and reduced resolution.
 - Reuse the existing lane logic, collision footprint and travel distance. Rotate the wheel vertices by distance divided by tyre radius.
 - Compare matched inspection and chase cameras with iteration 9 including both WebGL passes. The visible model adds 11,628 triangles to each of the three tested frames.
+
+## Iteration 11
+- Put 榕香大排檔 on the east kerb of Jade Street between Ferry Street and Kowloon Lane, keeping the existing racing surface and vehicle physics.
+- Reuse the Blender light bus for a stationary red-roof variant and use the traffic batches for parked cars, keeping the moving fleet intact.
+- Draw the new fictional lightboxes, neon tubes and food menus into one canvas atlas and share the existing instanced street batches for both districts.
+- Add local spill to the baked light map and grade the existing night shaders without adding a full-screen render pass.
+- Merge the kitchen and diners, animate steam on a single quad and draw the stall details only near the player.
+- Keep pedestrians at the kerbs of the two marked crossings to preserve the race line.
+- Remove the detached fascia panel, clear street furniture from occupied kerb bays and light the crossings after the first camera review.

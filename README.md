@@ -23,3 +23,9 @@ Iteration 9 sets the race at night. Look for the red Skyloom Air billboard and s
 See the [night verification notes](Night-QA.md) for frame counts, scripted runs and limitations.
 
 [Street-level view](screenshots/iteration-9/street.jpg) · [Chase](screenshots/iteration-9/chase.jpg) · [Harbour](screenshots/iteration-9/harbour.jpg) · [Mobile](screenshots/iteration-9/mobile.jpg)
+
+## Iteration 12
+
+Press **G** or open **Pause → FX** on a touchscreen to switch between Auto, High and Eco. Auto skips multi-scale bloom on phones. Eco skips the post-processing chain. The game retains the adaptive resolution limit in every mode.
+
+The HTML embeds two OFL font subsets, Blender vehicle meshes and all rendering code. No external font, model or image requests are needed. [See the typography comparison, build details and performance measurements](Realism-QA.md).

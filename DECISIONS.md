@@ -42,3 +42,13 @@
 - Merge the kitchen and diners, animate steam on a single quad and draw the stall details only near the player.
 - Keep pedestrians at the kerbs of the two marked crossings to preserve the race line.
 - Remove the detached fascia panel, clear street furniture from occupied kerb bays and light the crossings after the first camera review.
+
+## Iteration 12
+- Embed only the 187 Han characters needed by the two sign families, with both SIL OFL 1.1 notices inside index.html.
+- Measure visible ink before sizing characters, remove intersecting font outlines before tracing neon and use the display faces on the destination artwork.
+- Generate a 512 × 256 linear HDR city panorama for PMREM and three 256 × 256 material sets locally.
+- Bake projected building shadows and shop contact shading into the irradiance texture and reuse a single contact texture for vehicles.
+- Use a physical clearcoat pass on the undamaged player body, switching to the custom paint shader for damage and low resolution.
+- Rework the previous taxi and double-decker meshes in Blender and keep the original suspension, wheels driven by distance, lighting and distant proxies.
+- Export the red minibus separately from the Blender light bus source and redraw both minibus atlases with the subset font.
+- Use a reduced-resolution UnrealBloomPass on High and FXAA on mobile Auto, with an Eco bypass and resolution-based fallback.

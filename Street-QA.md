@@ -323,3 +323,28 @@ The game keeps the existing night setting and sign limit. There are fewer projec
 | [波鞋街](screenshots/iteration-17/r13-shoes.jpg) | 105,210 | 65 | 1203 × 708 |
 | [Shoe displays](screenshots/iteration-17/r13-kicks.jpg) | 129,706 | 59 | 1280 × 800 |
 | [Fa Yuen Street](screenshots/iteration-17/r13-fa.jpg) | 91,924 | 52 | 1280 × 800 |
+
+## 14 · Period shop lettering
+
+| Street-level issue | Change and check |
+|---|---|
+| The two cinemas used the same shop fascia as general retail | Put an amber-bulb and burgundy marquee over Newport on Portland Street. Broadway has a cooler stepped blue frame and set-back ticket window. |
+| The two cinema locations were not distinct in the route | Aligned Broadway with the southern Sai Yeung Choi block and adjusted the vertical and street signs together. |
+| A generic electronics sign hung over the dessert shop | Removed the unrelated blade and used red lacquer, pale gold brush lettering and a lit fruit counter for 許留山. |
+| The first angle on 麥奀 showed the back of a bus over the sign | Kept the service in place and recaptured both versions from the same spot next to the stop. The new window has a black and brass lintel and a row of bowls. |
+| The dairy fascia clipped white and faced the wrong street | Moved 義順 to the northern Sai Yeung Choi section. Lowered the white enamel level and retained the narrow red lettering. |
+
+[Newport before](screenshots/iteration-17/before-cinema.jpg) · [Broadway before](screenshots/iteration-17/before-broadway.jpg) · [Desserts before](screenshots/iteration-17/before-dessert.jpg) · [Noodles before](screenshots/iteration-17/before-noodles.jpg) · [Dairy before](screenshots/iteration-17/before-milk.jpg)
+
+The five signs are period interpretations. The shops did not necessarily all operate at the same time or in these exact lots. Showtimes are decorative. There is no use of film artwork or corporate marks.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-17/r14-lane.jpg) | 155,836 | 72 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-17/r14-axis.jpg) | 133,919 | 69 | 1280 × 800 |
+| [Chase](screenshots/iteration-17/r14-drive.jpg) | 160,222 | 85 | 1280 × 800 |
+| [新寶戲院](screenshots/iteration-17/r14-cinema.jpg) | 154,188 | 70 | 1280 × 800 |
+| [百老匯戲院](screenshots/iteration-17/r14-broadway.jpg) | 91,424 | 52 | 1280 × 800 |
+| [許留山](screenshots/iteration-17/r14-dessert.jpg) | 102,005 | 66 | 1280 × 800 |
+| [麥奀雲吞麵](screenshots/iteration-17/r14-noodles.jpg) | 102,405 | 67 | 1280 × 800 |
+| [義順牛奶公司](screenshots/iteration-17/r14-milk.jpg) | 46,410 | 55 | 1280 × 800 |

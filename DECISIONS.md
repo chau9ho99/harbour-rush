@@ -87,3 +87,4 @@
 - Round 11 places a curved glass tower and illuminated doors at the Shanghai Street block, returning onto Argyle so the landmark can be seen from the unchanged road grid.
 - Round 12 compresses the Goldfish Street shop row into the northern Tung Choi block, with per-tank crops, physical bags, filter equipment and an offline aquarium drawing.
 - Round 13 converts the south Fa Yuen block to sports retail, with unbranded sneaker illustrations and individually modelled front rows above the boxed stock.
+- Round 14 gives the five period names individually painted text, the two cinemas their own lit marquees and counters, and the dairy a north Sai Yeung Choi location.

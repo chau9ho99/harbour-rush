@@ -5058,18 +5058,18 @@ const blades16=[
  [-64,-1,-122,'朗豪坊','LANGHAM',1],[-64,1,-135,'新寶戲院','CINEMA',0],
  [0,1,-248,'旺角中心','ARGYLE',0],[0,-1,-45,'雅蘭中心','GRAND',2],
  [120,1,-247,'先達廣場','SINCERE',1],[120,-1,-155,'女人街','MARKET',0],
- [179,1,-62,'波鞋街','SPORTS',2],[120,1,61,'百老匯戲院','BROADWAY',2]
+ [179,1,-62,'波鞋街','SPORTS',2],[60,1,66.46,'百老匯戲院','BROADWAY',2]
 ];
 const fronts16=[
  [-64,-1,-32,'朗豪坊','LANGHAM PLACE',0,0],[-64,1,-135,'新寶戲院','NEWPORT THEATRE',1,10],
  [0,1,-253,'旺角中心','ARGYLE CENTRE',0,11],[0,-1,-45,'雅蘭中心','GRAND PLAZA',8,10],
  [120,1,-244,'先達廣場','SINCERE PODIUM',1,1],[120,-1,-136,'女人街','LADIES’ MARKET',3,11],
- [179,1,-63,'波鞋街','SNEAKER STREET',6,7],[120,1,61,'百老匯戲院','BROADWAY CINEMA',1,10],
+ [179,1,-63,'波鞋街','SNEAKER STREET',6,7],[60,1,66.46,'百老匯戲院','BROADWAY CINEMA',1,10],
  [0,1,-32,'許留山','HUI LAU SHAN',7,3],[0,-1,-67,'麥奀雲吞麵','MAK’S NOODLE',2,6],
- [0,-1,-383,'義順牛奶公司','YEE SHUN MILK COMPANY',7,3],[0,1,-60,'潮庭','CHIUCHOW GARDEN',2,2],
+ [60,1,-398.793,'義順牛奶公司','YEE SHUN MILK COMPANY',7,3],[0,1,-60,'潮庭','CHIUCHOW GARDEN',2,2],
  [179,-1,-312,'金華冰廳','KAM WAH CAFÉ',4,3],[120,-1,-52,'富記粥品','FUK KEE CONGEE',2,6],
  [179,1,-132,'奇趣餅家','KEE TSUI CAKE SHOP',4,3],[0,1,46,'倫敦大酒樓','LONDON RESTAURANT',2,2],
- [60,-1,-132,'許留山','HUI LAU SHAN',7,3],[60,1,72,'信和中心','SINO CENTRE',1,10],
+ [60,-1,-132,'港式糖水','DESSERTS',7,3],[60,1,72,'信和中心','SINO CENTRE',1,10],
  [-64,-1,-106,'朗豪坊','LANGHAM PLACE',0,0],[60,-1,-231,'旺角中心','ARGYLE CENTRE',8,11]
 ];
 const directions16=[
@@ -5167,6 +5167,8 @@ function district14(lights){
       if(x===120&&side<0&&at< -385&&at> -422)continue;
       if(x===179&&b===3)continue;
       const label16=fronts16.findIndex(([road,dir,spot])=>x===road&&side===dir&&Math.abs(at-spot)<span*.248);
+      // The following five bays have their own individually fitted entrances.
+      if([1,7,8,9,10].includes(label16))continue;
       const dry=x===120||x===179;
       let tile=[1,1,2,11,3,4,7,6,(k%2?0:10),8][lot];
       const food=x===-64&&side>0&&at>-128&&at<-112;
@@ -5236,7 +5238,7 @@ function district14(lights){
     // One framed sign per frontage. Alternate widths and mounting heights
     // within the red, cyan and amber palette.
     const pin=blades16.findIndex(([road,dir,spot])=>x===road&&side===dir&&Math.abs(z-spot)<span*.5);
-    if(!(x===179&&b===3&&pin<0)&&(pin>=0||x===0||(j+(side===1?0:1))%2===0) && !((x===0||x===-64)&&Math.abs(z+353)<19)){
+    if(!(x===179&&b===3&&pin<0)&&!(x===0&&side===1&&b===3&&j===2||x===60&&side>0&&z< -386&&z> -419)&&(pin>=0||x===0||(j+(side===1?0:1))%2===0) && !((x===0||x===-64)&&Math.abs(z+353)<19)){
       const pos=z-side*(x===0?5.6:3.3),id=pin>=0?blades16[pin][5]:(j+b+index+(side<0?2:0)+(x===-64&&j===1?1:0))%3;
       const variant=pin>=0?pin+8:id+3*((j+2*b+index+(side>0?2:0))%(id===2?2:3));
       const wx=(x===0?2.23:1.71)+.157*(k%4),h=wx*(pin>=0?(.58+.854*blades16[pin][3].length):3.55+.24*(k%3));
@@ -7128,6 +7130,10 @@ function nightBake15(floor){
    patch(floor,x,z,6.72,7.417,shade,.623);patch(wall,x,z,7.23,8.072,shade,.357);
    patch(floor,x+(x<180?2:-2),z,8.19,6.413,shade,.288)
  }
+
+ for(let [x,z,shade] of [[12.761,-31.59,'#ff8c36'],[-12.83,-71.61,'#ffbd6a'],[66.04,-398.791,'#ffe3bd'],[-58.194,-130.424,'#ff7546'],[66.047,66.49,'#7fd3ff']]){
+    patch(floor,x,z,8.46,6.708,shade,.614);patch(wall,x,z,7.297,6.844,shade,.497)
+ }
   projectShadows(floor);
  patch(wall,-55.5,-133.6,10,14,'#e61210',.67);
  patch(wall,-55.5,-119,8.7,8,'#02ccfc',.69);
@@ -8461,6 +8467,55 @@ function lettering17(){
    trainer(360,134,1.502,-.128,'#275875')
  });
 
+
+ // Mixed-era plain type. Painted and illuminated lettering only.
+ function filet(x,y,w,h,ink,line=3){
+   c.save();c.strokeStyle=ink;c.lineWidth=line;c.strokeRect(x,y,w,h);c.restore()
+ }
+ tile(22,()=>{
+    const dark='#992117';
+    rect(0,0,512,256,dark);filet(6,6,500,244,'#edba65',5);
+    for(let y of [18,234])rect(20,y,472,3,'#f38d36');
+    han('許留山',259,105,325,146,'#5d1714',Bf);
+    han('許留山',255,101,325,146,'#ffdc83',Bf);
+    txt('HUI LAU SHAN',256,205,42,392,'#fffce3',ri,800)
+ });
+ tile(23,()=>{
+    rect(0,0,512,256,'#232622');filet(6,8,500,239,'#9d7840',5);filet(15,17,482,221,'#c89b57',2);
+    han('麥奀雲吞麵',258,110,437,129,'#5e3619',Bf);
+    han('麥奀雲吞麵',255,103,437,129,'#ffdb78',Bf);
+    txt('MAK’S NOODLE',256,207,39,357,'#eab97d','Georgia,serif')
+ });
+ tile(24,()=>{
+    rect(0,0,512,256,'#fffbe7');
+    han('義順牛奶公司',256,102,467,134,'#aa2018',Er);
+    rect(17,181,478,3,'#a92621');
+    txt('YEE SHUN MILK COMPANY',256,215,37,426,'#a41d16',ri,800)
+ });
+ tile(25,()=>{
+    rect(0,0,512,256,'#361927');
+    for(let y of [4,249])rect(0,y,512,4,'#dd9759');
+    han('新寶戲院',260,100,377,139,'#b6251f',Er);
+    han('新寶戲院',255,92,377,139,'#ffe6a9',Er);
+    txt('NEWPORT THEATRE',256,207,52,416,'#ffd594','Georgia,serif',800)
+ });
+ tile(26,()=>{
+    rect(0,0,512,256,'#12293c');filet(3,3,506,250,'#cbe3d8',5);
+    for(let i=0;i<3;i++){
+      rect(12,21+i*11,486,4,'#407a8e');rect(12,211+i*11,486,4,'#407a8e')
+    }
+    han('百老匯戲院',256,97,402,104,'#f9f4cf',Er);
+    txt('BROADWAY CINEMA',256,182,44,391,'#9fe5ff',ri,800)
+ });
+ tile(27,()=>{
+    rect(0,0,512,256,'#ffe9ae');
+    rect(0,0,512,8,'#875731');rect(0,249,512,7,'#875731');
+    rect(0,0,139,256,'#9c2920');
+    han('上映中',70,96,117,89,'#fff2c4');
+    txt('NOW SHOWING',71,183,38,113,'#fff1cd');
+    txt('18:30     20:15     22:00',322,128,111,346,'#242226','monospace',700)
+ });
+
 /* SIGNART17 */
  return ss(c)
 }
@@ -8729,6 +8784,16 @@ function buildPlaces17(){
       color*=1.-smoothstep(.474,.498,join)*.31;
    }
 
+
+   else if(id>=75.&&id<87.){
+      float tile=id-75.;
+      vec2 st=clamp(uv+vec2(dot(vec3(N.z,0.,-N.x),V)*.024,0.),.013,.983);
+      vec2 p=vec2(mod(tile,3.),3.-floor(tile/3.));
+      vec3 inside=oldReady17>.5?texture2D(oldBay17,(p+.034+st*.932)/vec2(3.,4.)).rgb:interior17(7.,st);
+      color*=inside*(.581+.31*smoothstep(0.,.19,min(uv.x,1.-uv.x)));
+      color+=env*(.14+.36*rim);
+      color+=light*.079;
+   }
 /* SURFACE17 */
    if(id<4.||id==6.)color*=.54+.46*a;
    gl_FragColor=vec4(haze(color,pt),1.);
@@ -9570,6 +9635,103 @@ function buildPlaces17(){
        for(let k=0;k<5;k++)box(u,.419+k*.433,1.589,5.512,.021,.229,chrome,2)
      }
    })
+ }
+
+
+ // Food and cinema names belong to different eras. Keep the treatment
+ // to type, metal surrounds and fixtures, without any branded emblems.
+ const historical=[
+    ['許留山',16.315,-31.59,-half,42,4.57,1.574,0x8a2215,0xffbd42,3],
+    ['麥奀雲吞麵',-16.321,-71.616,half,43,4.963,1.603,0x262522,0xe1aa51,2],
+    ['義順牛奶公司',69.469,-398.791,-half,44,5.567,1.593,0xcebea3,0xe7d8be,6],
+    ['新寶戲院',-55.158,-130.424,-half,45,5.144,1.633,0x4e1923,0xffbb6a,2],
+    ['百老匯戲院',69.46,66.49,-half,46,4.949,1.709,0x132f44,0xb6e9ff,6]
+ ];
+ for(let [i,[name,x,z,yaw,t,w,h,surface,edge,slot]] of historical.entries()){
+   const {box,quad,sign,lit,round,link}=at(x,z,yaw),cinema=i>2;
+   batch(name,x,z,cinema?105:82,false,()=>{
+     const mid=i===3?3.485:i===4?3.372:3.069;
+     const width=i===3?10.192:i===4?8.973:i===2?9.34:9.734;
+     const span=width*.5,depth=cinema?2.326:1.721;
+     box(0,2.721,.721,width,5.235,.588,surface,0);
+     for(let s of [-1,1]){
+        const u=s*(span-.263);
+        box(u,2.49,1.185,.512,4.762,.922,i===2?0xe3dfd6:chrome,i===2?5:2);
+        box(u,1.491,1.711,.181,2.573,.151,surface,8);
+        box(s*1.473,1.562,1.57,.075,2.818,.314,iron,2);
+        const gap=(span-1.971)*.5;
+        quad(s*(gap+1.476),1.57,1.04,gap*2-.124,2.743,cinema?17:75+slot,s===1?0xc5c4bd:Ct);
+        box(s*(gap+1.489),.29,1.321,gap*2,.302,.731,surface,8)
+     }
+     quad(0,1.602,1.103,2.906,2.852,cinema?17:75+(i===2?2:6),i===3?0xffc794:i===4?0xd1edff:Ct);
+     for(let s of [-1,1]){
+       box(s*.704,1.597,1.479,.041,2.777,.092,chrome,2);
+       box(s*.103,1.313,1.677,.036,.651,.058,chrome,2);
+     }
+     box(0,2.737,1.372,2.904,.062,.113,chrome,2);
+     box(0,mid-.089,depth-.558,width+.046,.215,1.369,0x453632,2);
+     box(0,mid+h*.5,depth-.408,width,h+.124,.773,surface,i===2?4:8);
+     quad(0,mid+h*.5,depth+.013,w,h,t,i===2?0xeddcca:Ct);
+     for(let y of [mid+.019,mid+h-.018]){
+        box(0,y,depth+.021,width-.024,.071,.092,edge,cinema?4:8);
+     }
+     if(cinema){
+        for(let s of [-1,1]){
+           for(let k=0;k<3;k++)box(s*(w/2+.311),mid+.23+.524*k,depth+.059,.078,.172,.086,edge,8);
+           for(let j=1;j<=3;j++)lit(s*(span*.5+w*.264),mid+.515+.153*j,depth+.024,(width-w)*.335,.031,.065,edge);
+           for(let k=0;k<7;k++){
+              const u=s*(.379+k*.618);
+              round(u,mid-.304,1.551,.203,.041,0x443632,2);
+              round(u,mid-.341,1.551,.138,.033,edge,4)
+           }
+        }
+        for(let k=0;k<30;k++){
+           let u=width*(k/30-.484);
+           box(u,mid-.144,depth+.174,.104,.099,.09,edge,4,0,0,0,orb17)
+        }
+        box(0,2.816,1.851,width-.764,.812,.71,0x271f19,2);
+        quad(0,2.806,2.229,width-.961,.704,47,i===4?0xd7ebff:Ct);
+        // The box office has a counter, an inset pane and a brass grille.
+        box(-2.897,.593,1.641,1.728,.939,.803,surface,8);
+        box(-2.897,1.082,1.76,1.824,.083,.914,edge,2);
+        box(-2.913,1.686,1.766,1.487,1.103,.051,0x141f2a,7);
+        for(let k=0;k<9;k++)box(-3.531+.155*k,1.714,1.824,.014,1.206,.041,0xa88352,2);
+        for(let y of [1.315,1.887,2.341])box(-2.91,y,1.822,1.579,.028,.063,chrome,2);
+        for(let k=0;k<2;k++){
+          const u=2.021+k*.829;
+          round(u,.599,1.961,.067,.811,edge);
+          round(u,.209,1.961,.278,.086,edge)
+        }
+        link([2.021,.978,1.961],[2.861,.978,1.961],.053,0x8b2022,8)
+     }else{
+        // Dark wood and brass at the noodle shop, an enamelled counter
+        // and pale tiles at the dairy, amber cases at the dessert window.
+        for(let s of [-1,1]){
+           for(let j=0;j<4;j++){
+              let u=s*(2.909+.441*j);
+              box(u,mid+h*.531,depth+.042,.047,h*.612,.074,i===2?0x9b2419:edge,8);
+           }
+           lit(s*2.185,mid-.211,1.838,3.888,.057,.144,edge);
+           box(s*3.28,.606,1.446,2.107,.919,.705,surface,i===2?5:8);
+           box(s*3.28,1.077,1.419,2.17,.072,.811,chrome,2);
+           for(let k=0;k<2;k++){
+              box(s*3.28,1.422+k*.423,1.469,2.071,.038,.678,chrome,2);
+              for(let j=0;j<5;j++){
+                 const u=s*(2.54+j*.354);
+                 if(i===0){
+                    box(u,1.536+k*.421,1.498,.233,.208,.22,j%3?0xffb633:0xff7935,8,0,0,0,orb17)
+                 }else{
+                    round(u,1.475+k*.421,1.551,.218,.088,0xdad5c4,8);
+                    round(u,1.546+k*.421,1.551,.249,.064,0xe8e3d3,8);
+                 }
+              }
+           }
+        }
+        if(i===1){
+          for(let j=0;j<7;j++)box(-1.155+j*.385,2.591,1.634,.373,.457,.052,0x293532,0)
+        }
+     }
+   });
  }
 
 /* VENUES17 */

@@ -172,3 +172,28 @@ The original three views stay close to round 6 to preserve the district. The wat
 | [Mobile](screenshots/iteration-15/r7-m-drive.jpg) | 135,563 | 56 | 1055 × 488 |
 | [Map on mobile](screenshots/iteration-15/r7-m-map.jpg) | 135,563 | 55 | 1055 × 488 |
 | [Finish on mobile](screenshots/iteration-15/r7-m-finish.jpg) | 90,830 | 46 | 1055 × 488 |
+
+## 8 · Nathan Road pavement and crossings
+
+| What the street and elevated cameras exposed | Change and check |
+|---|---|
+| No physical separation along the six lanes | Fitted steel rails in sections, gaps at kerb cuts and boarding points and blue keep-left discs on the median islands. |
+| Pedestrians waited beside empty kerbs | Added six lit bus shelters with posts, seating, numbered flags and timetable boards. Set the queues back. |
+| The crossings lacked pedestrian signals | Fitted signal heads and hoods, call boxes, pedestrian indicators and tactile patches. These are street details. They do not control the race. |
+| The pavement, gutters and road had too little texture | Applied worn paving, kerb joints, drain slots, manhole covers, bins, cones and small street litter. |
+| The first test showed advertisements stretched across the railings and red paving at the shelter | Removed a defunct billboard generator that overwrote the atlas. Checked the same views, dimmed bright timetable print and moved the stop camera back so the number is visible. |
+
+The static street atlas adds no network request. The new queues and rails give the overhead shot a better scale reference. At close range individual spindles are cutouts and some shopfronts are still interchangeable. The game clock truncates to hundredths. Its displayed **2:41.12** and the rounded simulation reading of **2:41.13** refer to the same run.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-15/r8-lane.jpg) | 137,094 | 68 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-15/r8-axis.jpg) | 119,761 | 65 | 1280 × 800 |
+| [Chase](screenshots/iteration-15/r8-drive.jpg) | 143,592 | 79 | 1280 × 800 |
+| [Bus shelter](screenshots/iteration-15/r8-stop.jpg) | 99,461 | 66 | 1280 × 800 |
+| [Nelson Street kerb](screenshots/iteration-15/r8-kerb.jpg) | 97,281 | 63 | 1280 × 800 |
+| [Crossing](screenshots/iteration-15/r8-signal.jpg) | 117,345 | 70 | 1280 × 800 |
+| [Dinner service](screenshots/iteration-15/r8-menu.jpg) | 137,160 | 66 | 1280 × 800 |
+| [Portland landmarks](screenshots/iteration-15/r8-names.jpg) | 129,060 | 62 | 1280 × 800 |
+| [Argyle Street](screenshots/iteration-15/r8-junction.jpg) | 87,961 | 66 | 1280 × 800 |
+| [Mobile](screenshots/iteration-15/r8-m-drive.jpg) | 140,435 | 61 | 1055 × 488 |

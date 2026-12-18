@@ -79,3 +79,4 @@
 ## Iteration 16
 - Round 6 places a mix of real and historical place names on original text-only boards, adds market stock to the deferred downloads and keeps procedural fallback art.
 - Round 7 joins the six-street Mong Kok course to the v9 waterfront on a continuous 4.166 km loop with eight splits, separate best times and yielding at the double passage through Argyle.
+- Round 8 uses dormant atlas cells for Nathan Road fittings, keeps boarding paths open and checks people against a spatial index of furniture.

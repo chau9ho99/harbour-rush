@@ -74,3 +74,4 @@
 - Round 2 recesses original shop interiors behind structural frames, defers their compressed WebP until after first render and retains local canvas shops for Eco and offline use.
 - Round 3 uses a second original atlas for residential glazing, keeps the Poly Haven concrete layers and culls bracket, pipe and runoff detail near the camera.
 - Round 4 uses separate silhouettes in reflections and cuts out parking bays beyond the race lane, so the moving fleet keeps its existing collision and steering model.
+- Round 5 keeps articulated walkers near the camera, renders distant queues with simple silhouettes and uses depth-based optics only on the higher post tier.

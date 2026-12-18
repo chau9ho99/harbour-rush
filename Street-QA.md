@@ -95,3 +95,25 @@ A clearance check caught delivery scooters protruding into driveable space. Movi
 | [Portland at the stall](screenshots/iteration-15/r4-food.jpg) | 116,781 | 57 | 1280 × 800 |
 | [Minibuses](screenshots/iteration-15/r4-rank.jpg) | 95,529 | 51 | 1280 × 800 |
 | [Mobile](screenshots/iteration-15/r4-m-drive.jpg) | 130,264 | 53 | 1055 × 488 |
+
+## 5 · People, food and lens
+
+| What stood out after round 4 | Change |
+|---|---|
+| The elevated view had nearly empty crossings | Added small groups at dropped kerbs and waiting passengers facing the street. Far people use a much simpler mesh. |
+| People shared one body shape and a stiff walk | Gave three instanced bodies different hair, clothes, accessories, proportions, sleeve lengths, knees, head movement and idle poses. |
+| The diners looked like chess pieces | Rebuilt seated and standing diners with bent arms, shoes, faces, chopsticks, cups, condiments and metal pots. |
+| Everything was equally sharp, including distant blocks | High uses a depth attachment for a slight foreground and distance blur. Very small colour displacement is confined to the periphery. |
+| Blue haze and lit shirts washed out shapes | Adjusted the contrast curve, cool blacks, warm highlights, edge shading and grain. Reduced shirt highlights again after the first elevated render. |
+
+The HUD stays in its own pass. Auto on smaller screens can omit the lens samples and bloom, and Eco bypasses the post pass. The photographs have more distinct faces, body language, crowds and physically complex exposure. The repeating clothes in the market remain particularly distracting.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-15/r5-lane.jpg) | 134,523 | 61 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-15/r5-axis.jpg) | 114,088 | 61 | 1280 × 800 |
+| [Chase](screenshots/iteration-15/r5-drive.jpg) | 137,717 | 75 | 1280 × 800 |
+| [Kitchen](screenshots/iteration-15/r5-shops.jpg) | 132,409 | 66 | 1280 × 800 |
+| [Pedestrian area](screenshots/iteration-15/r5-sai.jpg) | 94,539 | 50 | 1280 × 800 |
+| [Portland at the stall](screenshots/iteration-15/r5-food.jpg) | 125,917 | 61 | 1280 × 800 |
+| [Mobile](screenshots/iteration-15/r5-m-drive.jpg) | 132,322 | 56 | 1055 × 488 |

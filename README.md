@@ -2,9 +2,11 @@
 
 [Iterations 15–16 · Rendering comparisons and performance](Street-QA.md)
 
-[Play Harbour Rush](https://chau9ho99.github.io/harbour-rush/) · [Nathan Road](screenshots/iteration-14/nathan.jpg) · [Sai Yeung Choi Street South](screenshots/iteration-14/sai-yeung-choi.jpg) · [Tung Choi Street](screenshots/iteration-14/tung-choi.jpg) · [Mobile](screenshots/iteration-14/mobile.jpg)
+[Play Harbour Rush](https://chau9ho99.github.io/harbour-rush/) · [Route](screenshots/iteration-15/r7-map.jpg) · [Street](screenshots/iteration-15/r6-names.jpg) · [Harbour](screenshots/iteration-15/r7-quay.jpg) · [Bridge](screenshots/iteration-15/r7-span.jpg) · [Touch controls](screenshots/iteration-15/r7-m-drive.jpg)
 
-Race a red taxi north on Nathan Road, turn right onto Argyle Street, then right onto Tung Choi Street. Turn right at Shantung Street and return to Nathan Road. The yellow route is about 626 metres long. The first two checkpoints are at the Argyle turns. The finish is just north of Shantung Street. Free roam opens the roads beyond the race, including Portland Street and Fa Yuen Street.
+Race a red taxi against an open-wheel rival in the rain. One lap is **4.17 km**, with seven checkpoints and a timed finish on Nathan Road. Allow about two to three minutes for a competitive run. The lap and splits have their own save slot for this course.
+
+Drive north on Nathan Road (彌敦道). Turn right onto Argyle Street (亞皆老街), Tung Choi Street (通菜街) and Shantung Street (山東街), then right again onto Sai Yeung Choi Street South (西洋菜南街). Cross Argyle a second time and turn **left** onto Mong Kok Road (旺角道). Follow the waterfront past the ferry, cross the cable-stayed bridge and follow the south pier back to Nathan Road. Open the route map with **M** or tap the minimap. Free roam also opens Portland Street and Fa Yuen Street.
 
 ## Mong Kok course
 
@@ -12,9 +14,9 @@ Race a red taxi north on Nathan Road, turn right onto Argyle Street, then right 
 
 The signage spans different years. These shop names are typeset in the game’s own fonts, with no copied logos or affiliation. Locations are approximate. The directions include places outside the playable grid.
 
-Street order and approximate centreline offsets are based on [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), used under the Open Database License. The simplified grid in index.html is available under the same licence. The grid is rotated to align Nathan Road with the screen. Street widths, turn radii, station exits and building lots are approximations. The model covers selected blocks and omits minor roads. [Mong Kok street photographs](https://en.wikipedia.org/wiki/Mong_Kok) informed the scene. The game contains no copied photographs.
+Street order and approximate centreline offsets are based on [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), used under the Open Database License. The simplified grid in `index.html` is available under the same licence. The grid is rotated to align Nathan Road with the screen. Street widths, turn radii, station exits and building lots are approximations. The model covers selected blocks and omits minor roads. [Mong Kok street photographs](https://en.wikipedia.org/wiki/Mong_Kok) informed the scene. The game contains no copied photographs.
 
-This is a closed course with real and historical Mong Kok names, historical pedestrianisation on Sai Yeung Choi Street South and race traffic through the market. Traffic directions and vehicle access differ from real streets. The earlier waterfront course is available in the [previous version](https://github.com/chau9ho99/harbour-rush/tree/ff297a9).
+The closed course combines real and historical places. The timed route opens a lane through the shopping street. The block south of Shantung remains pedestrianised in free roam. The harbour links and return are imagined. They bring the [Iteration 9 waterfront](https://github.com/chau9ho99/harbour-rush/tree/0d7359f) into this course with its ferry, wake, skyline and twin cable towers. Street directions, vehicle access and bridge positions differ from real life.
 
 [Previous chase camera](screenshots/iteration-14/before.jpg) · [Same camera in Mong Kok](screenshots/iteration-14/chase.jpg) · [Fa Yuen Street](screenshots/iteration-14/fa-yuen.jpg) · [Portland Street](screenshots/iteration-14/portland.jpg)
 
@@ -30,7 +32,7 @@ Beat the rival through all checkpoints. The last checkpoint is the finish. A neg
 
 ## About this build
 
-This is a procedural Three.js demo built iteratively with AI. Development started with the uploaded Iteration 7 HTML. This local history starts with that file. The [scene QA notes](Scene-QA.md) cover measurements, compromises and the [verification images](screenshots/iteration-8/). The game only needs index.html.
+This is a procedural Three.js demo built iteratively with AI. Development started with the uploaded Iteration 7 HTML. This local history starts with that file. The [scene QA notes](Scene-QA.md) cover measurements, compromises and the [verification images](screenshots/iteration-8/). The game can run with `index.html` alone. It uses the optional `assets/` directory for the full appearance.
 
 ## Rendering assets
 

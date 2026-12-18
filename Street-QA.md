@@ -141,3 +141,34 @@ The first view now reads as Portland Street, with different sign lengths and few
 | [Argyle Centre](screenshots/iteration-15/r6-centre.jpg) | 66,371 | 56 | 1280 × 800 |
 | [Fruit Market sign](screenshots/iteration-15/r6-direction.jpg) | 23,595 | 39 | 1280 × 800 |
 | [Fa Yuen Street](screenshots/iteration-15/r6-fa.jpg) | 84,185 | 48 | 1280 × 800 |
+
+## 7 · From Mong Kok to the bridge
+
+| What the previous course and the first long-lap renders exposed | Change and check |
+|---|---|
+| The 626 m course cut back before Sai Yeung Choi Street and the map would not fit the waterfront | Rebuilt the signed arc-length route through Shantung, Sai Yeung Choi and Mong Kok Road. The new loop is 4,166.37 m. Its map and eight splits come from the same geometry. Moved the district label clear of the line. |
+| The old road and west link had a 14 m break. Two bus corners crossed the kerb. | Made the strips meet at the district boundary, splayed five inside corners, moved walkers back and tapered the bus paths into the shopping street. |
+| Traffic on different legs drove through each other where the course crosses Argyle Street | Added junction priority for vehicles in the crossing, then racers and approaching queues. A 201-second traffic-only repeat sampled 77 vehicles at 10 Hz. Overlapping pairs fell from nine to zero. The same corner probe found no remaining overhang beyond its tolerance. |
+| The harbour appeared to end in pieces of towers with glare below the lamp heads | Restored the v9 ferry, wake, skiffs, beacons, distant towers and water shader. Moved the ridgeline behind the towers, built the lower waterfront and aligned each lamp with its road pool and glare. |
+| The long straights lacked roadside detail. A return block accidentally displayed a huge old advertisement. | Reused v9's twin cable towers with 96 stays and their anchorages. Added cold bridge lights, joints, edge reflectors, departure chevrons, lit sheds and glazed podiums. The approach now leads into the street rather than the advertisement. |
+
+A simulated driver using the ordinary WASD input state at 120 Hz won in **2:41.13**. A slower pass reached seven gates before the rival finished at **2:45.96**. The driver does not place or steer the car directly. Its direction and braking targets use knowledge of the road ahead. A separate centreline sweep checked the self-crossing, eight splits and 11 reset positions. These are simulation times, independent of the computer's drawing speed. The phone finish capture uses the completed input run.
+
+The original three views stay close to round 6 to preserve the district. The waterfront is a fictional transfer, with far less close-up texture than Portland Street. The overhead photograph still shows significantly more guardrails, crossing hardware, pavement wear and street activity.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-15/r7-lane.jpg) | 136,898 | 63 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-15/r7-axis.jpg) | 115,041 | 59 | 1280 × 800 |
+| [Chase](screenshots/iteration-15/r7-drive.jpg) | 138,682 | 75 | 1280 × 800 |
+| [Full route](screenshots/iteration-15/r7-map.jpg) | 138,682 | 74 | 1280 × 800 |
+| [Cable stays](screenshots/iteration-15/r7-span.jpg) | 41,117 | 51 | 1280 × 800 |
+| [Bridge chase](screenshots/iteration-15/r7-crossing.jpg) | 43,303 | 52 | 1280 × 800 |
+| [Harbourfront](screenshots/iteration-15/r7-quay.jpg) | 52,085 | 64 | 1280 × 800 |
+| [West Kowloon](screenshots/iteration-15/r7-link16.jpg) | 44,888 | 52 | 1280 × 800 |
+| [Nathan Road approach](screenshots/iteration-15/r7-home.jpg) | 109,890 | 72 | 1280 × 800 |
+| [Sai Yeung Choi](screenshots/iteration-15/r7-saiLeg.jpg) | 122,899 | 59 | 1280 × 800 |
+| [Turn onto Mong Kok Road](screenshots/iteration-15/r7-bend.jpg) | 75,017 | 63 | 1280 × 800 |
+| [Mobile](screenshots/iteration-15/r7-m-drive.jpg) | 135,563 | 56 | 1055 × 488 |
+| [Map on mobile](screenshots/iteration-15/r7-m-map.jpg) | 135,563 | 55 | 1055 × 488 |
+| [Finish on mobile](screenshots/iteration-15/r7-m-finish.jpg) | 90,830 | 46 | 1055 × 488 |

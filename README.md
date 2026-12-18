@@ -10,7 +10,7 @@ Drive north on Nathan Road (彌敦道). Turn right onto Argyle Street (亞皆老
 
 ## Mong Kok course
 
-[Argyle Centre 旺角中心](screenshots/iteration-17/r9-argyle.jpg) · [Sincere Podium 先達廣場](screenshots/iteration-17/r9-sincere.jpg) · [CTMA Centre 兆萬中心](screenshots/iteration-17/r10-ctma.jpg) · [Ladies’ Market](screenshots/iteration-15/r6-ladies.jpg)
+[Langham Place 朗豪坊](screenshots/iteration-17/r11-langham.jpg) · [Argyle Centre 旺角中心](screenshots/iteration-17/r9-argyle.jpg) · [Sincere Podium 先達廣場](screenshots/iteration-17/r9-sincere.jpg) · [CTMA Centre 兆萬中心](screenshots/iteration-17/r10-ctma.jpg) · [Ladies’ Market](screenshots/iteration-15/r6-ladies.jpg)
 
 The signage spans different years. These shop names are typeset in the game’s own fonts, with no copied logos or affiliation. Locations are approximate. The directions include places outside the playable grid.
 

@@ -254,3 +254,26 @@ The west-facing shop row, access and kerb are interpreted for the race. The comm
 | [Nathan Road south](screenshots/iteration-17/r10-nathan16.jpg) | 76,300 | 57 | 1280 × 800 |
 | [South Pier](screenshots/iteration-17/r10-return16.jpg) | 52,263 | 59 | 1280 × 800 |
 | [Nathan Road approach](screenshots/iteration-17/r10-home.jpg) | 110,260 | 73 | 1280 × 800 |
+
+## 11 · Langham Place on Shanghai Street
+
+| Difference from the low-angle photo | Change and check |
+|---|---|
+| The west side of the block was the blank back of a tenement | Built a full-height curved glass tower, champagne floor edges and an adjoining podium over the Shanghai and Portland Street block. |
+| There was no visible lobby | Recessed the doors behind an illuminated soffit, added a rounded display window and set two lines of raised white English letters above the doors. |
+| The foreground had no scale cues | Added groups at the entrance and a new bronze-coloured sculpture made from tapered loops. It evokes the movement in the photo without copying the sculpture. |
+| The first frame cut behind the display and lost some lettering behind the sculpture | Widened the view, broke up the reflection, changed the angle of approach, separated the sculpture from the letters and reduced the glare on the paving. |
+| Turning toward Shanghai Street exposed empty ground and a blank wall | Continued the pavement, doors, lights and windows. Added a bilingual sign and a second frontage visible along Argyle Street. |
+
+**朗豪坊** [Before](screenshots/iteration-17/before-langham.jpg) · [After](screenshots/iteration-17/r11-langham.jpg)
+
+The Shanghai Street photo camera stands beyond the western limit of free driving. The Argyle Street return of the same building is visible from inside that limit. The tower reflects an approximation of neighbouring buildings, without a new real-time mirror camera.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-17/r11-lane.jpg) | 148,588 | 70 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-17/r11-axis.jpg) | 130,265 | 67 | 1280 × 800 |
+| [Chase](screenshots/iteration-17/r11-drive.jpg) | 153,708 | 81 | 1280 × 800 |
+| [朗豪坊](screenshots/iteration-17/r11-langham.jpg) | 111,684 | 55 | 806 × 1075 |
+| [Glass tower](screenshots/iteration-17/r11-langham2.jpg) | 112,636 | 59 | 1280 × 800 |
+| [上海街](screenshots/iteration-17/r11-shanghai.jpg) | 57,616 | 50 | 1280 × 800 |

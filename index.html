@@ -5091,6 +5091,17 @@ function district14(lights){
  }
  for(let [z,w] of across)for(let [x,d] of [[-118,-1],[238,1]]){
   if(z===-363&&d===-1)continue;
+  if(z===-191&&d===-1){
+     // End the competitive surface where it always ended. The public
+     // pavement and cross street continue in view beyond the bollards.
+     E(-121,-.133,-191,12.33,.21,16.68,0x2c3137);
+     E(-143.64,32,-161,14.38,64,95,Ct,672);
+     for(let t=-6.58;t<=7.01;t+=1.849){
+        E(-116.647,.456,z+t,.194,.983,.192,0x838379,912);
+        E(-116.647,.811,z+t,.197,.107,.199,0xffdd93,100)
+     }
+     continue
+  }
   E(x+d*34,41,z,26,82,45,0xffffff,673);
   for(let i=-w+.62;i<w;i+=1.25)E(x,.54,z+i,.68,1.08,1.16,Math.round((i+w)*.8)%2?0xe6532a:cream,100)
  }
@@ -5127,13 +5138,15 @@ function district14(lights){
  for(const [index,[x,w]] of avenues.entries())for(const side of [-1,1]){
   const depth=faceDist(x,w),outer=x+side*depth,neighbor=xGrid[index+1+side];
   const rear=neighbor[0]+(neighbor[1]?-side*faceDist(...neighbor):0);
-  const thick=Math.abs(rear-outer)/2+.1;
+  const defaultDepth=Math.abs(rear-outer)/2+.1;
   const axis={x:outer-side*14.5,z:0,h:0,l:700,r:0};
   for(let b=0;b<zGrid.length-1;b++){
    const [a,aw]=zGrid[b],[end,bw]=zGrid[b+1],first=a+aw+4.4,last=end-bw-4.4;
    const count=Math.max(1,Math.round((last-first)/20)),span=(last-first)/count;
    for(let j=0;j<count;j++){
     const z=first+span*(j+.5),k=index*7+j+b*11+(side>0?5:0);
+    const shopping=x===-64&&side<0&&b===2;
+    const thick=shopping?6.41:defaultDepth;
     const tower=(x!==-64&&k%7===0||x===0&&j===0&&side===-1);
     const H=tower?63+37*rnd():21+24*rnd(),age=(k*5+(side>0?3:0)+7)%8;
     lots8.push([axis,-z,side,span,tower,k,H,k%16]);
@@ -7080,6 +7093,20 @@ function nightBake15(floor){
    patch(wall,23.676,z,9.1,6.359,shade,.496)
  }
  patch(wall,23.703,202.97,4.678,6.717,'#fd3512',.584);
+
+ for(let [z,hue,w] of [[-167.841,'#ffd483',8.38],[-162.036,'#ffddae',8.1],[-155.163,'#568eff',6.39],[-151.12,'#afc6ff',5.24]]){
+   patch(floor,-122.165,z,7.89,w,hue,.544);
+   patch(floor,-125.708,z,5.46,w*.884,hue,.283);
+   patch(wall,-120.628,z,6.889,w,hue,.552)
+ }
+ patch(floor,-105.71,-182.,19,7,'#ffe1a0',.62);
+ floor.save();floor.globalCompositeOperation='source-over';
+ for(let [x,z] of [[-124.31,-161.012],[-125.693,-163.734]]){
+    patch(floor,x,z,1.347,1.083,'#090f19',.89);
+    patch(floor,x-.71,z+.18,1.942,.824,'#081026',.31);
+ }
+ floor.restore();
+ for(let z of [-169,-145,-118,-97])patch(floor,-132,z,6,9,'#ffa970',.427);
   projectShadows(floor);
  patch(wall,-55.5,-133.6,10,14,'#e61210',.67);
  patch(wall,-55.5,-119,8.7,8,'#02ccfc',.69);
@@ -7539,7 +7566,15 @@ for(let i=Um.length-1;i>=0;i--)if(market.obstructed(Um[i]))Um.splice(i,1);
    if(x<17&&z>215||Math.abs(z-207)<.73&&x>20.526)continue;
    shopper(x,z,rand()*le*1.87,i%4!==3||x<18||z<198||z>213)
  }
- for(let a of Um){
+
+ for(let i=0;i<29;i++){
+   let z=-174.14+rand()*27.2,x=-122.24-rand()*4.162;
+   if(z<-163.12&&z>-170.48||z>-162.7&&z<-161.05||z<-169&&x< -125.125)continue;
+   shopper(x,z,rand()*le*2,i%3!==0||x>-124.3)
+ }
+ for(let [x,z] of [[-123.97,-164.62],[-123.49,-163.47],[-122.05,-162.47],[-124.22,-160.05],[-122.43,-159.45]])shopper(x,z,rand()*le,true);
+ for(let i=0;i<16;i++)shopper(-109.45+rand()*19.52,-181.13-rand()*.889,rand()*le)
+  for(let a of Um){
    if(a.pose==null)a.pose=(a.id*17+Math.floor(rand()*3))%3;
    if(a.wait&&Math.abs(a.x-120)<7&&Math.abs(a.x-120)>4.9)a.x=120+Math.sign(a.x-120)*5.96;
    if(a.wait&&Math.abs(a.x-179)<6&&Math.abs(a.x-179)>3.6)a.x=179+Math.sign(a.x-179)*4.66;
@@ -8232,6 +8267,31 @@ function lettering17(){
  band(11,'#151826','#4eaeff','餐飲','DINING');
  band(12,'#34222c','#ffcd78','美食天地','FOOD COURT');
 
+
+ tile(13,()=>{
+   rect(0,0,512,256,'#141719');
+   han('朗豪坊',113,130,169,126,'#ffeab3');
+   txt('LANGHAM PLACE',351,132,94,273,'#fffce3')
+ });
+ tile(14,()=>{
+   const g=c.createLinearGradient(0,0,476,280);
+   g.addColorStop(0,'#b6eaff');g.addColorStop(.53,'#3594ce');g.addColorStop(1,'#5948bb');
+   rect(0,0,512,256,g);
+   c.fillStyle='#fefbde';c.beginPath();c.arc(328,109,48,0,Math.PI*2);c.fill();
+   for(let i=0;i<5;i++){
+      c.fillStyle=['#4963a7','#304585','#502b70','#1b174a','#231d31'][i];
+      c.beginPath();c.moveTo(0,256);
+      for(let t=0;t<=520;t+=4)c.lineTo(t,136+i*21-21*Math.sin(t*.023+i*1.7)+16*Math.cos(t*.047+i));
+      c.lineTo(512,258);c.fill()
+   }
+   han('夜香港',130,54,177,46,'#ffffff',Bf)
+ });
+ tile(15,()=>{
+   rect(0,0,512,256,'#1f262b');rect(4,9,504,236,'#fbf9e9');
+   txt('Shanghai St',256,77,95,440,metal,ri);
+   han('上海街',256,183,235,86,metal)
+ });
+
 /* SIGNART17 */
  return ss(c)
 }
@@ -8381,9 +8441,65 @@ function buildPlaces17(){
      vec2 edge=abs(fract(paving)-.5),aa=clamp(.6*fwidth(paving),.003,.37);
      vec2 seam=smoothstep(.473-aa,.473+aa,edge);
      vec3 l=texture2D(pool17,map+(fine.rg-.5)*.004).rgb;
+     if(pt.x< -110.)l*=.607;
      color*=(.265+.148*fine.g+.085*hash17(floor(paving))+.85*l)*vec3(1.,.978,1.);
      color*=1.-.21*max(seam.x,seam.y);
      color+=mix(l,env,.48)*rim*(.078+.32*fine.b);
+   }
+
+
+   else if(id==58.||id==59.||id==60.||id==61.){
+     // Laminated low-iron glass. Storeys share a curved distance UV.
+     vec2 facet=vec2(uv.x/(id==61.?1.24:1.62),pt.y/(id==58.?3.61:2.42));
+     vec2 f=fract(facet);
+     vec2 line=abs(f-.5);
+     vec2 aa=clamp(fwidth(facet)*.47,.002,.231);
+     vec2 joint=smoothstep(.486-aa,.486+aa,line);
+     float seam=max(joint.x,joint.y);
+     float pane=hash17(floor(facet)),room=hash17(floor(facet*vec2(.333,1.)));
+     float depthWindow=smoothstep(.025,.19,f.y)*(1.-smoothstep(.716,.965,f.y));
+     float lights=step(.726,room)*depthWindow;
+     vec3 glass=vec3(.019,.043,.067)+env*vec3(.15,.171,.189)*(.9+.31*pane+.81*rim);
+     // Curved windows catch an image of narrow high-rise bays, broken
+     // up by small changes in pane pitch and moulded sill returns.
+     vec2 refl=vec2(atan(R.z,R.x)*5.,R.y*9.83)+.052*(pane-.5);
+     vec2 q=fract(refl);
+     float back=hash17(floor(refl*.91));
+     float darkness=step(.118,q.x)*step(.191,q.y);
+     float neighbour=(.137+.196*step(.795,back))*(1.-.88*darkness)+.172*step(.925,back);
+     glass+=vec3(.71,.88,.914)*neighbour*(.76+.27*pane)*smoothstep(-.653,.25,-R.y);
+     if(id==58.){
+       glass+=mix(vec3(.247,.365,.392),vec3(.583,.409,.185),pane)*lights*(.2+.83*room);
+       float sill=smoothstep(.32,.47,line.y);
+       glass*=1.-sill*.51;
+       glass+=vec3(.36,.372,.37)*joint.y*(.56+.44*pane);
+       glass+=vec3(.42,.313,.136)*(1.-smoothstep(.0,1.9,abs(pt.x+116.32)))*.29;
+     }else if(id==59.){
+       glass+=vec3(.891,.682,.321)*(.49+.21*room+.19*depthWindow);
+       glass+=vec3(.10,.104,.07)*step(.929,f.y);
+       glass*=1.-.61*step(f.y,.091);
+     }else if(id==60.){
+       glass+=env*.026+vec3(.826,.623,.308)*lights*.17;
+     }else{
+       glass+=interior17(7.,vec2(fract(uv.x/6.13),fract(pt.y/5.36)))*.474;
+       glass+=env*.107+vec3(.106,.063,.029);
+     }
+     color=mix(glass,(id==59.?vec3(.175,.17,.157):vec3(.291,.328,.348)),seam*(1.-.58*aa.x)*.88);
+     color+=.032*fine.g;
+     if(id==60.||id==58.)color=mix(color,vec3(dot(color,vec3(.25,.56,.19))),.55);
+   }else if(id==62.){
+      // Champagne anodised aluminium on the projecting floor edges.
+      color*=.458+.163*fine.g+.081*sin(uv.x*.55)+.079*N.y;
+      color+=env*(.21+.24*rim)+.149*light;
+      color*=1.-.28*smoothstep(.463,.498,abs(fract(uv.x*.617)-.5));
+   }else if(id==63.){
+      // Dark polished bronze in the plaza.
+      float p=clamp(.5+.5*R.y,0.,1.);
+      color*=.092+.09*fine.b;
+      color+=env*vec3(.56,.482,.386)*(.71+.52*rim);
+      color+=vec3(.511,.344,.207)*pow(max(0.,1.-abs(p-.454)),21.);
+      color+=vec3(.62,.716,.828)*pow(max(0.,dot(R,normalize(vec3(.75,.35,-.1)))),8.);
+      color+=.061*spill;
    }
 
 /* SURFACE17 */
@@ -8736,6 +8852,240 @@ function buildPlaces17(){
      round(x,.944,10.397,.176,.062,0xfad591,4);
      round(x,1.06,10.397,.18,.061,0xdadecf,2);
    }
+ });
+
+
+ // Langham Place. The office block rises on rounded curtain-wall
+ // sections over the north end of the Shanghai / Portland podium.
+ const lp=at(-100.24,-158.17,-half),lobby=at(-117.88,-161.94,-half);
+ function wrap17(site,u0,w0,hx,hz,corner,segments=9){
+    const arc=[];
+    for(let j=0;j<4;j++){
+      const a=hx-corner,b=hz-corner;
+      let x=j<2?a:-a,z=j===0||j===3?b:-b;
+      for(let k=0;k<=segments;k++){
+        const angle=(j+k/segments)*half;
+        arc.push((y,r)=>site.P(u0+x+(corner+r)*ne(angle),y,w0+z+(corner+r)*fe(angle)))
+      }
+    }
+    function band(y1,r1,y2,r2,tint,id=62,open=false){
+       const strip=arc.map(p=>[p(y1,r1),p(y2,r2)]);
+       if(!open)strip.push(strip[0]);
+       E(0,0,0,1,1,1,tint,id,0,sheet17(strip))
+    }
+    return band
+ }
+ batch('Langham Place • office crown',-101,-158,329,false,()=>{
+    const {box,quad,lit,link,glass}=lp;
+    const upper=wrap17(lp,0,0,20.162,19.823,11.31,10);
+    upper(21.03,0,30.22,0,0x717171,58);
+    upper(30.22,0,214.21,-2.67,0x565656,58);
+    for(let k=0;k<18;k++){
+       let y=26.29+k*10.83,r=.161-2.67*(y-30.22)/183.9;
+       upper(y,r,y+.253,r,0xe6c693,62)
+    }
+    upper(214.19,-2.59,219.73,-5.43,0x949494,60);
+    upper(219.72,-5.41,220.36,-7.58,0xffd881,4);
+    box(0,219.76,0,23.21,.441,22.29,0x727876,2);
+    box(0,221.47,0,9.688,3.813,9.92,0x717273,2);
+    for(let u of [-3.81,3.81]){
+       box(u,226.95,.61,.16,8.113,.16,0x6a6873,2);
+       lit(u,231.09,.61,.331,.27,.31,0xff1c10)
+    }
+    // Keep the horizontal floor edges continuous around the corners.
+    const lower=wrap17(lp,0,0,21.359,21.127,11.031,10);
+    lower(.058,0,5.11,0,0x493a28,61,true);
+    lower(5.11,.021,6.051,.317,0xe1d4bc,62,true);
+    lower(6.043,.314,14.83,.314,0x495357,60,true);
+    lower(14.824,.321,15.046,.508,0xe7dcbf);
+    lower(15.042,.498,17.97,.417,0xb6814c,59);
+    lower(17.96,.42,18.09,1.301,0xd8d2c5);
+    lower(18.089,1.296,19.372,1.296,0xe1d6c4);
+    lower(19.363,1.295,19.453,1.302,0xffdd96,4);
+    lower(19.439,1.29,20.097,-.55,0xb1a794);
+    lower(20.096,-.55,21.069,-.948,0x787679,60);
+    lower(20.95,-.46,21.27,-2.57,0x323233);
+    for(let y of [6.1,8.229,10.474,12.794,14.64]){
+       lower(y,.365,y+.109,.424,0xdedcd7,62,true)
+    }
+    // The north return is visible directly along Argyle Street.
+    for(let k=0;k<5;k++){
+       const w=-8.278+k*4.14;
+       box(-21.418,2.37,w,.201,4.735,4.033,0x222126,7);
+       quad(-21.533,1.939,w,3.939,3.604,[15,17,18,16,15][k],k%2===0?0xf1dfc1:Ct,-half);
+       box(-21.546,3.827,w,.637,.198,4.11,chrome,2);
+       lit(-21.735,3.759,w,.34,.041,3.65,0xfff2ca)
+    }
+    box(-21.489,5.763,1.64,.524,2.48,11.97,0x15202a,7);
+    quad(-21.792,5.824,1.641,10.09,1.834,33,Ct,-half);
+    // Arcade extension above and south of the Nelson Street passage.
+    box(67.563,9.473,-.964,92.807,18.978,39.554,0x878887,53);
+    box(67.281,20.361,-1.55,93.21,3.26,36,0x495b69,3);
+    box(69.6,19.1,12.674,98.147,.352,12.324,0xe0d8bf,62);
+    for(let k=0;k<3;k++)box(74.68+24.4*k,22.82,-7.5,15,2.77,20.616,0x55554c,1);
+    box(114.6,9.584,-.771,7.42,19.39,41.42,0x5e685e,3);
+    // Retail lighting continues down Shanghai Street to the next entrance.
+    for(let i=0;i<12;i++){
+       let u=25.56+6.61*i;
+       box(u,2.43,18.898,6.343,4.714,.33,0x202426,7);
+       quad(u,1.951,19.171,6.24,3.416,[17,15,18,15][i%4],0xd6cdbc);
+       box(u,3.861,19.218,6.44,.251,1.14,chrome,2);
+       lit(u,3.759,19.741,5.98,.042,.112,0xffeec3);
+       if(i%3===0)quad(u,4.477,19.303,4.244,.838,33);
+    }
+    for(let k=0;k<4;k++){
+       glass(61.63,7.37+2.73*k,18.934,73.44,1.942,60,0x273a52);
+       box(59.162,6.295+2.73*k,19.157,74.041,.245,.478,0x9fa0a0,62)
+    }
+    // Tile the plaza and mark the Shanghai Street side without adding
+    // another driveable branch at the western race limit.
+    box(55.09,.02,21.5,161.715,.225,12.226,0xc4b6a1,57);
+    box(-32.728,-.079,22.352,14.67,.136,11.457,0x626469,57);
+    box(49.88,-.089,31.536,204.99,.165,7.95,0x444354,57);
+    box(54.98,.076,27.573,161.62,.166,.175,0xbea891,1);
+    box(51.68,.034,35.615,203.97,.224,1.53,0x9c9483,1);
+    for(let k=-24;k<138;k+=6.01){
+       box(k,.001,31.58,2.98,.013,.122,0x9e9a85,1)
+    }
+    for(let w of [27.934,28.146,34.284]){
+       box(53.73,-.001,w,157.73,.009,.091,0xc79e47,1)
+    }
+    for(let i=0;i<6;i++)box(-24.73,.003,28.731+i*1.04,2.832,.011,.534,0xcdba75,1);
+    // Several smaller shop bays face the tower across Shanghai Street.
+    for(let k=0;k<13;k++){
+       const u=-22.486+k*6.664;
+       box(u,2.05,35.961,6.255,4.206,.76,black,2);
+       quad(u,1.689,35.54,6.089,3.061,[16,18,15,17][k%4],0xa29b94,le);
+       quad(u,3.787,35.511,5.45,.926,[25,20,26,24][k%4],0xb3aaa3,le);
+       box(u,3.198,35.277,6.191,.087,.65,iron,2);
+       lit(u,3.16,35.144,4.96,.048,.081,0xdac5a5)
+    }
+    for(let i=0;i<3;i++){
+       let u=-15.12+i*25.8;
+       box(u,4.192,34.88,.148,8.26,.148,chrome,2);
+       link([u,8.312,34.88],[u,8.67,31.78],.125,chrome,2);
+       lit(u,8.647,31.49,.475,.213,1.14,0xffc280)
+    }
+ });
+
+
+ batch('Langham Place • illuminated lobby',-119,-162,154,false,()=>{
+    const {box,lit,glass,link,quad,sign,round}=lobby;
+    box(3.785,2.227,-.749,20.982,4.37,1.044,0x272626,0);
+    for(let i=0;i<3;i++){
+       let x=(i-1)*2.476-.163;
+       box(x,1.761,.744,2.43,3.212,1.611,0x5a503e,7);
+       quad(x,1.754,1.61,2.39,3.103,i===1?17:15,i===1?0xfff8cc:0xffdda3);
+       for(let j of [-1,1]){
+         box(x+j*1.203,1.82,1.923,.055,3.321,.639,0xb2a071,2);
+         box(x+j*.116,1.25,2.073,.047,.741,.054,chrome,2);
+       }
+       box(x,1.735,1.834,.037,3.11,.055,chrome,2);
+       box(x,2.99,1.852,2.438,.032,.051,chrome,2)
+    }
+    box(-.169,3.64,1.765,7.848,.506,.633,0x746e5f,2);
+    quad(-.169,3.63,2.108,3.21,.463,33);
+    box(-.14,7.945,.317,8.163,8.404,.523,0x11171c,7);
+    quad(-.17,10.39,.67,7.668,3.095,17,0xafb8b3);
+    for(let u=-4.116;u<=4;u+=1.583)box(u,7.909,.712,.056,8.417,.093,chrome,2);
+    for(let y of [4.117,5.57,8.78,11.96])box(-.13,y,.714,7.979,.058,.129,chrome,2);
+    box(-.246,7.02,1.116,4.731,2.45,.449,0x13181d,7);
+    sign('LANGHAM',-.229,7.444,1.579,4.206,.611,.143,0xeafaff,9,25);
+    sign('PLACE',.548,6.7,1.58,2.672,.566,.143,0xf0ffff,9,23);
+    // Softly lit amber glazing above the name. No corporate symbol.
+    for(let j=0;j<5;j++){
+       let x=-1.477+.627*j;
+       box(x,9.256,1.174,.591,2.021,.57,0xeab25d,59);
+       lit(x,10.213,1.412,.557,.042,.174,0xffcb72)
+    }
+    box(3.805,13.56,1.787,20.748,2.665,3.835,0x2c3846,60);
+    box(.068,12.047,2.344,9.084,.273,3.761,0x98927a,54);
+    for(let i=0;i<7;i++){
+       for(let w of [1.139,2.647,3.891]){
+         round(-3.746+1.219*i,11.893,w,.281,.076,0xffcf63,4);
+       }
+       box(-3.196+1.219*i,12.021,2.34,.045,.24,3.804,chrome,2)
+    }
+    for(let x of [-5.315,9.067]){
+       let width=x<0?2.86:10.29;
+       box(x,7.444,1.878,width,14.997,3.909,0x202a31,60);
+       for(let y of [4.226,6.066,8.216,10.414,12.754,14.774]){
+         box(x,y,3.856,width+.04,.071,.118,0xced1c0,2)
+       }
+       for(let i=0;i<=Math.ceil(width/1.646);i++)box(x-width*.5+i*width/Math.ceil(width/1.646),9.505,3.85,.068,9.948,.163,chrome,2)
+    }
+    // Light coloured plinth wrapping the retail return.
+    box(9.022,4.803,3.563,10.34,1.793,.933,0xd1c7ac,62);
+    box(4.357,2.651,3.861,.621,5.036,.326,0xbfb29c,62);
+    for(let [i,u] of [6.242,9.475,12.55].entries()){
+       quad(u,1.99,3.936,3.055,3.51,i===0?34:i===1?17:15,i===1?0x8eccff:Ct);
+       lit(u,3.812,3.979,3.044,.062,.187,i===0?0x9deaff:0xffe5c8);
+       box(u+1.503,1.998,3.995,.145,3.736,.193,chrome,2)
+    }
+    // Enclosed jewel bay under a rounded fluted crown.
+    const golden=wrap17(lobby,-5.654,3.634,2.448,1.904,1.377,6);
+    golden(.16,0,3.186,0,0xc7a364,61);
+    golden(3.184,.016,3.504,.236,0xbdad88,62);
+    golden(3.501,.227,4.428,.229,0x939892,2);
+    golden(4.421,.24,4.477,.279,0xfffcf4,4);
+    golden(4.47,.25,4.492,-.91,0x8a867c,62);
+    for(let i=0;i<=26;i++){
+       const t=(i/26-.5)*2.73;
+       const x=-5.65+1.053*Math.sign(t)+1.676*ne(t),w=4.09+1.72*fe(t);
+       box(x,3.998,w,.042,.978,.089,chrome,2,t);
+       if(i%6===0)round(x,1.866,w-.198,.059,3.268,0x988e6d,2)
+    }
+    for(let i=-4;i<=4;i++)box(-5.65+i*.215,4.017,5.808,.04,.896,.086,chrome,2);
+    quad(-5.674,1.812,5.584,2.18,3.149,15,0xffffc9);
+    for(let u of [-6.72,-4.633])box(u,1.737,5.607,.041,3.172,.086,chrome,2)
+ });
+
+
+ // Variable-radius sweeps for the curved plaza artwork and service hoses.
+ function sweep17(site,path,radius,col=iron,id=2,resolution=4,sides=8){
+    const pp=path.map(s=>site.P(...s)),idx=[],v=[],uv=[],b=[];
+    const len=(pp.length-1)*resolution;
+    const item=i=>pp[Math.max(0,Math.min(i,pp.length-1))];
+    for(let j=0;j<=len;j++){
+       const k=Math.floor(j/resolution),s=j/resolution-k,t=s*s,u=t*s;
+       b.push(item(k).clone().multiplyScalar(1-2.5*t+1.5*u).addScaledVector(item(k-1),t-.5*s-.5*u).addScaledVector(item(k+1),.5*s+2*t-1.5*u).addScaledVector(item(k+2),.5*u-.5*t))
+    }
+    let B=Ie(.177,.236,.956).normalize();
+    for(let j=0;j<=len;j++){
+       let d=b[Math.min(len,j+1)].clone().sub(b[Math.max(0,j-1)]).normalize();
+       let U=B.clone().cross(d).normalize();
+       B=d.clone().cross(U).normalize();
+       let k=Math.floor(j/resolution),a=path[k][3]??1,t=j/resolution-k;
+       const r=radius*(a+t*((path[k+1]?.[3]??1)-a));
+       for(let l=0;l<sides;l++){
+          let f=l*le*2/sides,n=j*sides+l,m=j*sides+(l+1)%sides;
+          v.push(...b[j].clone().addScaledVector(U,r*fe(f)).addScaledVector(B,r*ne(f)));
+          uv.push(j/len,l/sides);
+          if(j>0)idx.push(n-sides,m-sides,n,n,m-sides,m)
+       }
+    }
+    const body=new kt;
+    body.setAttribute('position',new je(v,3));body.setAttribute('uv',new je(uv,2));
+    body.setIndex(idx);body.computeVertexNormals();
+    E(0,0,0,1,1,1,col,id,0,body)
+ }
+ batch('Shanghai Street • bronze and forecourt',-123,-166,57,true,()=>{
+   const {box,round,link,quad,lit}=lobby;
+   const figure=at(-117.52,-159.186,-half);
+   const t=0x856547;
+   const root=(a,z)=>{figure.round(a,.181,z,.78,.134,t,63);figure.round(a,.243,z,.48,.063,t,63)};
+   // An original pair of looping, tapered ribbons in a running rhythm.
+   root(-1.826,6.79);root(-4.548,8.173);
+   sweep17(figure,[[-1.82,.222,6.79,.94],[-2.21,.743,6.729,1.09],[-3.42,1.67,7.303,1.37],[-4.188,2.32,7.724,.85],[-3.433,3.102,7.226,1.32],[-3.28,3.727,7.2,1.34],[-3.907,4.179,7.54,.789],[-4.562,4.584,7.356,.461],[-4.693,5.283,7.236,.21],[-4.68,5.447,7.22,.002]],.169,t,63,5,9);
+   sweep17(figure,[[-4.548,.241,8.173,1.325],[-4.221,.57,8.229,.76],[-3.467,.73,8.262,1.24],[-2.419,.871,7.984,1.31],[-2.913,1.453,7.63,.84],[-3.573,2.356,7.39,.904],[-3.351,3.203,7.277,1.233],[-3.06,3.605,7.391,.17]],.137,t,63,6,9);
+   const matte=0x847966;
+   for(let x of [-8.96,.146,3.064,6.827]){
+      round(x,.447,8.185,.132,.632,matte,2);round(x,.752,8.185,.143,.063,0xffd487,4)
+   }
+   // Street-name pole at the western edge of the drivable grid.
+   box(-19.743,1.74,1.035,.076,3.486,.076,chrome,2);
+   quad(-19.723,3.191,.73,2.189,.703,35,0xe9eada,le);
+   box(-19.684,3.179,.775,2.242,.767,.076,0x283846,2)
  });
 
 /* VENUES17 */

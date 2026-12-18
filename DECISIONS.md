@@ -84,3 +84,4 @@
 ## Iteration 17
 - Round 9 gives each Argyle Street mall its own recessed entrance and metal letters using OFL font contours, with a shared optional interior sheet and no reference photo data.
 - Round 10 locates the CTMA tower on the Sai Yeung Choi Street South block and turns its illuminated entrance toward the playable Nathan Road return, with the kerb following the existing radius.
+- Round 11 places a curved glass tower and illuminated doors at the Shanghai Street block, returning onto Argyle so the landmark can be seen from the unchanged road grid.

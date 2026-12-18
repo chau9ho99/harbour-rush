@@ -68,3 +68,6 @@
 - Use at most one projecting board per frontage and reserve horizontal shop signs for ground level.
 - Use repeating window bays on towers and separate the race turn signs from free roam.
 - Keep the previous camera, keyboard and touch inputs, font families, graphics settings and lazy CC0 scans.
+
+## Iteration 15
+- Round 1 matches the ground and wall light fields to individual emitters, retains distant buildings and uses a packed repair mask for the existing road shader.

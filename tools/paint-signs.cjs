@@ -197,37 +197,44 @@ async function paint({base,canopy,rect,brush}){
  front(67,()=>citic(false));blade(5,()=>citic(true));
  // Beauty and convenience shops. Draw continuous strokes for the rounded
  // monoline letters, and small lightbox-specific secondary information.
- function sasa(x,y,size){
+ function sasa(x,y,size,col=white){
    at(x-size*.48,y,size/254,()=>{
      c.lineCap='round';
      for(let l of [0,131])at(l,0,1,()=>{
-       poly('M47 -32 C38 -51 -8 -39 13 -12 C26 5 52 14 38 32 Q24 48 2 34',null,white,9);
-       ellipse(80,7,29,30,null,white,8);poly('M111 -23 V38',null,white,8)
+       poly('M47 -32 C38 -51 -8 -39 13 -12 C26 5 52 14 38 32 Q24 48 2 34',null,col,9);
+       ellipse(80,7,29,30,null,col,8);poly('M111 -23 V38',null,col,8)
      })
    })
  }
  function rose(v){
-   field('#b90061','#f72194','#cd0269');
-   glow('#ffa4e7',6,()=>sasa(v?204:260,v?83:54,v?290:238));
-   letter('莎莎',v?202:442,v?169:61,v?106:72,v?34:32,white,sans,400,{track:16});
-   for(let x of [24,W-22])rectFill(x,1,1,H-2,'#65003e72')
+   if(v){
+     field('#b90061','#f72194','#cd0269');
+     glow('#ffa4e7',5,()=>sasa(203,78,262));
+     letter('莎莎',202,166,107,34,white,sans,400,{track:16});
+   }else{
+     field('#b9c7d1','#e1e5e2','#acbac4');
+     rectFill(0,95,W,15,'#e5157a');
+     for(let x of [0,526]){rectFill(x,0,74,110,'#d90765');sasa(x+37,51,56)}
+     sasa(300,48,186,'#201a23')
+   }
  }
  front(4,()=>rose(false));blade(10,()=>rose(true));
  function watsons(v){
-   field('#053741','#005963','#01353a');
+   field('#211e22','#131619','#272727');
    let b=v?383:483;
-   c.beginPath();c.roundRect(v?9:19,13,b,H-26,[36,8,36,8]);c.fillStyle=grad('#00747e','#038990','#007579');c.fill();c.lineWidth=2.7;c.strokeStyle='#b8ffff';c.stroke();
-   rectFill(v?13:21,H-19,b-32,4.5,'#f52b36');
-   letter('watsons',v?200:171,v?66:53,v?282:218,v?47:39,white,geo,700,{halo:'#dafffe78',track:-6,fat:.34});
+   c.beginPath();c.roundRect(v?9:19,13,b,H-26,[37,3,37,3]);c.fillStyle=grad('#008594','#00b9c9','#0097a8');c.fill();c.lineWidth=2.7;c.strokeStyle='#b8ffff';c.stroke();
+   rectFill(v?13:21,H-19,b-32,6,'#f52b36');
+   letter('watsons',v?200:171,v?66:53,v?282:218,v?47:39,white,geo,500,{halo:'#dafffe78',track:-6,fat:.34});
    letter('屈臣氏',v?153:393,v?140:55,v?154:132,v?46:41,white,sans,500,{depth:1.6,halo:'#cceedd84'});
    rx(v?288:548,v?140:55,v?60:67)
  }
  front(6,()=>watsons(false));blade(36,()=>watsons(true));
  function abou(v){
-    field('#c33d0b','#ff941f','#e6530a');rectFill(8,9,W-16,H-18,'#20223e');stroke(14,13,W-28,H-26,'#4279cc',2);
-    const sign={outline:'#ffddbd',edge:2.1,halo:'#ff3559',blur:6,depth:3};
-    letter('759',v?200:197,v?64:55,v?197:173,v?65:58,'#fe582c',black,800,{...sign,slope:.13});
-    letter('阿信屋',v?200:399,v?151:55,v?214:189,v?67:55,'#fa5023',sans,700,sign)
+   field('#202739','#697282','#555e6c','#1b2636');
+   for(let x=70;x<W;x+=148)glow('#cfe7ff',24,()=>rectFill(x,H-8,14,2,'#edfcff'));
+   const sign={outline:'#e6faff',edge:2.45,halo:'#78c4ff',blur:6,depth:2};
+   letter('759',v?200:207,v?64:55,v?199:147,v?68:55,'#df0042',black,800,{...sign,slope:-.04});
+   letter('阿信屋',v?200:378,v?151:55,v?214:177,v?67:55,'#cf0044',pen,400,{...sign,edge:3.6,fat:1.8})
  }
  front(7,()=>abou(false));blade(37,()=>abou(true));
  function best(v){
@@ -275,16 +282,12 @@ async function paint({base,canopy,rect,brush}){
  });
  // Nathan Road. Polished letters on dark glass vs diffusing, pale bank fascias.
  function ctf(v){
-   field('#5d0416','#a40829','#96001b','#6f0218');inset('#c68d57',1.65);
-   const foil=grad('#d3a770','#ffedbd','#f2bf79','#f4d6a0');
-   if(v){
-     letter('周大福',200,79,282,77,foil,serif,800,{...raised,track:16,halo:'#e2a54066'});
-     rectFill(45,132,310,2,'#e3a550');
-     letter('CHOW TAI FOOK',200,166,286,24,'#ffeac5','Liberation Serif',700,{track:8,depth:2})
-   }else{
-     letter('周大福',162,55,173,60,foil,serif,800,{...raised,track:12,halo:'#ffe79d5f'});
-     letter('CHOW TAI FOOK',405,57,229,24,'#ffe3ad','Liberation Serif',700,{track:4,depth:2})
-   }
+   field('#521820','#8b3335','#a74344','#660e20');
+   for(let a=69;a<W;a+=144)rectFill(a,0,1,H,'#3306118a');
+   poly('M0 0 H'+W+' V12 L0 48Z','#ffffff13');
+   const light={halo:'#ffdad3b5',depth:2.4,blur:5,track:12};
+   letter('周大福',W/2,v?83:54,v?298:202,v?85:63,'#fff6ec',sans,500,light);
+   if(v)letter('CHOW TAI FOOK',200,165,276,22,white,latin,500,{track:9});
  }
  front(24,()=>ctf(false));blade(38,()=>ctf(true));
  function jade(x,y,size){
@@ -315,21 +318,23 @@ async function paint({base,canopy,rect,brush}){
    })
  }
  function hongkong(v){
-   field('#c6c5be','#e5e7e5','#d5d6cc');rectFill(0,H-4,W,4,'#bd1627');
-   hsbc(v?200:322,v?70:55,v?166:113);
-   letter('HSBC',v?129:169,v?154:54,v?142:164,v?44:48,'#100f17','Liberation Serif',700,{track:-4});
-   letter('滙豐',v?280:459,v?153:54,v?98:110,v?43:50,'#111217',serif,800,{track:6})
+   field('#abb5c7','#dadeea','#ced5e2','#b5c3da');
+   for(let x=14;x<W;x+=83)rectFill(x,0,1,H,'#14213939');
+   const x=v?116:232,y=H/2;
+   hsbc(x,y,v?129:117);
+   letter('滙豐',x+(v?150:117),y-(v?28:20),v?91:67,v?39:27,ink,sans,700,raised);
+   letter('HSBC',x+(v?150:117),y+(v?26:19),v?138:91,v?37:26,ink,latin,700,raised)
  }
  front(27,()=>hongkong(false));blade(40,()=>hongkong(true));
  function hangSeng(v){
-   field('#004e35','#06724a','#005838');
-   const y=v?70:55;
-   at(v?74:93,y,v?.94:.81,()=>{
-     ellipse(0,0,46,46,'#d51628',white,2.25);
-     poly('M-24 27 L-14 -19 H14 L24 27 M-12 -31 V22 H12 V-31 M-22 4 H22 M0 -24 V28',null,'#fffbe5',4.4)
+   field('#1c221c','#474732','#242a24','#16231a');
+   for(let x=32;x<W;x+=109)rectFill(x,0,1,H,'#070d10b3');
+   at(v?200:460,v?60:54,v?1:.97,()=>{
+     ellipse(0,0,46,46,'#d9071d',white,2.9);
+     poly('M-28 28 L-20 -22 H-7 V-32 H-3 V27 H-11 L-13 -7 L-18 28Z M28 28 L20 -22 H7 V-32 H3 V27 H11 L13 -7 L18 28Z',white);
+     poly('M-21 -3 H-3 M3 6 H21',null,white,3);
    });
-   letter('恒生銀行',v?244:242,y,v?207:169,v?57:44,'#fffbe7',serif,800,{halo:'#deeec376',depth:1.8,track:8});
-   letter('Hang Seng Bank',v?200:437,v?160:57,v?323:186,v?45:29,white,latin,700,{depth:2,track:-4})
+   letter('恒生銀行',v?200:258,v?157:55,v?282:244,v?58:55,'#16191a',pen,400,{edge:2.7,outline:'#fff7da',fat:.75,depth:3,halo:'#fffad7',blur:4,track:13})
  }
  front(28,()=>hangSeng(false));blade(41,()=>hangSeng(true));
  function bankOfChina(v){
@@ -370,6 +375,39 @@ async function paint({base,canopy,rect,brush}){
    letter('EMPEROR',400,39,186,28,white,'Liberation Serif',700,{track:18});
    letter('JEWELLERY',401,75,145,17,gold,'Liberation Serif',400,{track:22})
  });
+ // Aluminium cladding with raised, internally lit arches.
+ function arches(x,y,d){
+    at(x,y,d/120,()=>{
+     glow('#ffbc16b0',4,()=>poly('M-60 46 C-58 -69 -17 -79 0 -17 C18 -79 57 -69 60 46 L43 46 C42 -40 11 -55 8 38 H-8 C-11 -55 -42 -40 -43 46Z','#ffbe00','#ffda54',1.2))
+    })
+ }
+ front(16,()=>{
+   field('#555353','#8e8a82','#545254');
+   for(let x=33;x<W;x+=91)rectFill(x,0,1.2,H,'#14100d70');
+   arches(300,55,113);
+ });
+ blade(43,()=>{field('#990916','#d50f19','#a90713');arches(200,90,176);letter('麥當勞',200,181,116,30,white,sans,700)});
+ face(22,192,840,()=>{
+    field('#282225','#1a1718','#241a17');inset('#50412f',3);
+    arches(96,91,142);
+    for(let [i,t] of [...'麥當勞'].entries())letter(t,96,230+i*135,112,112,white,sans,700,lit);
+    rectFill(22,599,148,2,gold);letter('24',96,702,121,96,'#ffdb51',black,800,lit);
+    letter('HOURS',96,784,110,23,white,latin,700)
+ },true);
+ function coral(v){
+   field('#aa8554','#d5b378','#b69260');
+   for(let x=-H;x<W+H;x+=57){
+    poly('M'+x+' 0 l'+H+' '+H+' M'+x+' 0 l-'+H+' '+H,null,'#6c422e',1);
+    rectFill(x,0,1,H,'#7a452c70')
+   }
+   at(W/2,H/2,v?1.29:.86,()=>{
+     c.beginPath();c.roundRect(-119,-47,238,94,47);c.fillStyle='#6e3010';c.fill();
+     glow('#ffc213',6,()=>stroke(-117,-45,234,90,'#ffcc00',7,45));
+     letter('大家樂',0,-7,153,43,'#ffd51f',pen,400,{fat:1.3,halo:'#ff9800'});
+     letter('CAFÉ DE CORAL',0,24,132,12,'#ffd51f',latin,700)
+   })
+ }
+ front(18,()=>coral(false));blade(1,()=>coral(true),267);
  // MORE_FACES
  const image=ctx=>ctx.canvas.toDataURL('image/webp',.942).split(',')[1];
  return [image(g),image(p),rect];

@@ -112,3 +112,6 @@
 - Cull smaller Nathan Road branch signs in the near-detail pass and reuse the street batches for window trim.
 - Draw the result before constructing any driving HUD hitboxes and make hidden mobile driving controls inert.
 - Label the older comparison slider and lap records as Iteration 17 and provide current shop views and a 20.5 download.
+
+## Iteration 21
+- Use the eight supplied shop references as visual guides and bake independent canvas artwork into the existing sign atlases.

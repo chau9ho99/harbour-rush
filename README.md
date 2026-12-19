@@ -1,6 +1,14 @@
 # Harbour Rush
 
-**Iteration 17** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Compare the six landmarks](https://chau9ho99.github.io/harbour-rush/street-review.html) · [Race tests and rendering measurements](Street-QA.md#iteration-17-final-checks)
+**Iteration 18** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Game and assets](downloads/Harbour-Rush-18.zip) · [Screenshot pack](downloads/Harbour-Rush-18-screenshots.zip)
+
+Look up at the Nelson Street corner on Sai Yeung Choi Street South for the dim sum billboard, then drive north past the tourist signs, pawnshop and 新之城 tower. Tung Choi Street has another run of projecting lightboxes. Nathan Road keeps the open racing sightline. The shop names are typeset for atmosphere. The layouts, placements and food illustration are original and the shops do not represent a current directory.
+
+[Sign canyon](screenshots/iteration-18/canyon.jpg) · [Tower](screenshots/iteration-18/tower.jpg) · [Billboard](screenshots/iteration-18/billboard.jpg) · [Nathan Road](screenshots/iteration-18/nathan.jpg) · [All views](screenshots/iteration-18)
+
+Build `18.0.0-sign-canyon` uses one embedded 3072² WebP atlas and six spatially culled sign batches. The atlas is 732,392 bytes before base64 and takes about 48 MiB with mipmaps when decoded to RGBA8 on the GPU. Neon spill is baked. The signs share faces across blocks and some are partly obscured from street level.
+
+**Iteration 17 archive** · [Compare the six landmarks](https://chau9ho99.github.io/harbour-rush/street-review.html) · [Race tests and rendering measurements](Street-QA.md#iteration-17-final-checks)
 
 [Download the game and assets](https://chau9ho99.github.io/harbour-rush/downloads/Harbour-Rush-17.zip) · [Download the final screenshots](https://chau9ho99.github.io/harbour-rush/downloads/Harbour-Rush-17-screenshots.zip) · [File list and checksums](downloads/FILES.txt)
 

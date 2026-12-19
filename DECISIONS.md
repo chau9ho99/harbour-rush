@@ -91,3 +91,7 @@
 - Round 15 preserves the six locations and race physics, separates occluded frontage groups and updates only the changed static slots and occupied instance ranges.
 - Use the interpolated finish split in every clock and identify the embedded physical material to the renderer after damage and restart.
 - Keep the reference photographs private and publish matched WebGL views, a browser comparison page, reproducible input checks and independent game and screenshot downloads.
+
+## Iteration 18
+- Cluster layered two-sided lightboxes on Sai Yeung Choi and Tung Choi, sharing a single sign atlas across commercial blocks, the neon hangers and the Nelson Street corner.
+- Use text-only business names, an original shumai illustration, baked spill and separate direction arrows for the back of each tourist sign.

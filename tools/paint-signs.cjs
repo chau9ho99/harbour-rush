@@ -179,7 +179,10 @@ async function paint({base,canopy,rect,brush}){
     field('#01205c','#0b4892','#073376');rectFill(0,H-7,W,7,'#fdb71b');
     const yellow='#ffcb2f';
     letter('SUNING',v?200:213,v?62:53,v?316:244,v?58:46,white,black,800,{depth:2,track:-3,slope:.08,halo:'#c0e8ff79'});
-    if(!v)rectFill(363,26,2,55,'#f2edd7b6');
+    if(!v){
+      rectFill(363,26,2,55,'#f2edd7b6');
+      at(54,52,1,()=>{for(let i=0;i<9;i++){c.rotate(Math.PI*2/9);rectFill(-1,-29,2.5,8,yellow)}dot(0,0,16,yellow)});
+    }
     letter('蘇寧',v?200:445,v?145:52,v?166:117,v?70:55,yellow,sans,700,raised);
     poly(v?'M54 104 Q148 98 346 101 L346 106 Q187 100 54 108Z':'M99 82 Q205 75 334 80 L334 85 L99 87Z',yellow)
  }
@@ -249,6 +252,7 @@ async function paint({base,canopy,rect,brush}){
     field('#03493f','#197f69','#0c6652');inset('#82ab90',3);stroke(8,8,W-16,H-16,'#0c3b30',1.6);
     letter('學生書屋',v?200:167,v?51:52,v?280:222,v?54:53,'#fff3dc',sans,800,{...raised,track:16});
     letter('買賣舊課本',v?200:432,v?121:52,v?319:225,v?53:40,'#ffcdd4',sans,800,{...raised,track:9});
+    if(!v)poly('M17 53 L34 38 V46 H51 V60 H34 V68 Z','#ec263b',white,1.5);
     if(v){
       for(const x of [49,342]) at(x,180,.7,()=>poly('M-41 0 L-5 -22 V-11 H39 V11 H-5 V22 Z','#d12f43',white,2));
       letter('請上二樓',199,179,138,28,'#ffe5ce',sans,700)
@@ -306,6 +310,9 @@ async function paint({base,canopy,rect,brush}){
  front(25,()=>luk(false));blade(12,()=>luk(true));
  function tsl(v){
    field('#24212a','#080911','#16161c');
+   for(let x=3;x<W;x+=24)rectFill(x,0,1,H,'#ffffff11');
+   for(let x of [W*.1,W*.9])glow('#ffcf81',6,()=>dot(x,7,2.1,'#ffe3ae'));
+   if(!v)poly('M53 45 H83 L89 52 L68 71 L47 52Z M48 52 H88 M57 46 L68 71 L78 46',null,'#edca83',1.7);
    letter('TSL',v?200:190,v?71:55,v?244:164,v?60:41,white,black,800,{...raised,track:33});
    if(v)rectFill(52,117,296,1.5,'#e1b873');else rectFill(298,28,2,54,'#dda859');
    letter('謝瑞麟',v?200:409,v?156:56,v?185:160,v?48:42,'#ffefca',sans,700,{...raised,track:15})
@@ -504,6 +511,70 @@ async function paint({base,canopy,rect,brush}){
    letter('義順',217,49,136,66,'#231a18',pen,400,{...raised,fat:1.33});
    letter('牛奶公司',422,53,222,44,ink,pen,400,{...raised,track:9,fat:.81});
  });
+ // Sporting goods and cinemas. Use the existing 4 blade positions above Fa Yuen.
+ function sport(k,v){
+   field('#151519','#07080c','#1b1c21');
+   if(k===0){
+     const x=v?200:300,y=H*.5;
+     at(x,y,v?1.21:.93,()=>glow('#eefbff94',5,()=>poly('M-78 -31 C-115 27 -72 15 -50 10 L121 -37 L-50 34 Q-88 51 -103 30 Q-122 10 -78 -31Z',white)))
+   }else if(k===1){
+     at(v?97:199,H*.5,v?.94:.85,()=>{
+       for(let j=0;j<3;j++){
+         let x=-65+46*j,y=12-j*21;
+         poly('M'+x+' '+y+' l26 -15 L'+(x+26+(55-y)*.57)+' 40 h-35Z',white)
+       }
+     });
+     letter('adidas',v?279:383,H*.56,v?163:184,v?51:57,white,geo,700,{track:-7,fat:.58,halo:'#ffffff6a'})
+   }else if(k===2){
+     const x=v?200:174,y=v?57:55;
+     at(x,y,v?1.25:1,()=>{
+       letter('NB',0,0,144,70,'#ed193a',black,800,{slope:.31,fat:1.5,track:-7});
+       for(let j=0;j<7;j++){
+         let a=-87-j*3,b=-33+j*10;
+         poly('M'+a+' '+b+' h55 l-6 5 h-50 Z','#ed193a');
+         poly('M'+a+' '+(b+5)+' h'+(70-j*4)+' l-6 4 h-69 Z','#16161a')
+       }
+     });
+     letter('new balance',v?200:393,v?123:55,v?228:244,v?32:39,'#f6f6f6',geo,700,{track:-9})
+   }else if(k===3){
+     for(let x of [0,W-55])for(let j=0;j<3;j++)rectFill(x+8+j*16,0,8,H,'#f0eadc');
+     letter('Foot Locker',W/2,H/2,v?244:328,v?51:59,'#fe2636',black,800,{track:-8,depth:3,edge:1.45,outline:'#ffede6',halo:'#ff565b80'})
+   }else if(k===4){
+     for(let side of [0,543])rectFill(side,52,57,5,red);
+     letter('MARATHON',203,54,268,43,'#ff1825',narrow,700,{...raised,fat:.6,halo:'#ff441989'});
+     letter('SPORTS',414,54,140,42,white,narrow,700,lit);
+     for(let j=0;j<3;j++)letter('馬拉松'[j],513,33+21*j,24,19,white,sans,700)
+   }else if(k===5){
+     at(187,55,.93,()=>{
+       poly('M44 -22 A47 47 0 1 0 47 10 H-3',null,'#f67d16',10);
+       letter('WK',0,-8,81,24,white,'Liberation Serif',700,{fat:1.44,track:-6})
+     });
+     letter('允記體育',344,41,194,43,white,sans,700,lit);
+     letter('WAN KEE SPORTS',345,80,189,18,white,latin,700,{track:5});
+   }
+ }
+ for(let i=0;i<6;i++){
+   front(44+i,()=>sport(i,false));
+   if(i<4)blade(47+i,()=>sport(i,true),150);
+ }
+ function pictureHouse(kind,v){
+   const orange=kind===0;
+   if(orange)field('#80310c','#df712b','#ae4717');
+   else field('#082238','#0a344b','#021627');
+   const trim=orange?'#ffe3a2':'#72ceff';
+   for(let y of [6,H-6])for(let x=8;x<W;x+=12)dot(x,y,1.68,trim);
+   for(let x of [33,W-33])at(x,H*.5,.83,()=>{
+     if(orange){
+       ellipse(0,0,25,25,null,trim,2.6);
+       for(let i=0;i<5;i++){c.rotate(Math.PI*2/5);dot(14,0,5,trim)}
+     }else for(let i=0;i<3;i++)poly('M-18 '+(i*16-26)+' l35 -9 v11 l-35 9Z',trim)
+   });
+   letter(orange?'新寶戲院':'百老匯戲院',W/2,H*.389,W*.584,H*.407,orange?'#351915':white,orange?serif:sans,700,{depth:2.3,halo:orange?'#ffe4b6a3':'#00b3ffbc',track:13});
+   letter(orange?'NEWPORT THEATRE':'BROADWAY CINEMA',W/2,H*.755,W*.56,H*.151,trim,latin,700,{track:17})
+ }
+ for(let n=0;n<2;n++){
+   front(52+n,()=>pictureHouse(n,false));blade(51+n,()=>pictureHouse(n,true),132)
+ }
  // MORE_FACES
  const image=ctx=>ctx.canvas.toDataURL('image/webp',.942).split(',')[1];
  return [image(g),image(p),rect];

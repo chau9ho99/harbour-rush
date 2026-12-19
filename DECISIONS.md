@@ -116,3 +116,4 @@
 ## Iteration 21
 - Use the eight supplied shop references as visual guides and bake independent canvas artwork into the existing sign atlases.
 - Fit seven restaurant fascias, their projecting signs and the existing noodle and milk shop entrances with hand-drawn canvas panels.
+- Reuse Fa Yuen hanging boards and the cinema marquees for the sports and theatre designs. Keep the older theatre box-office geometry.

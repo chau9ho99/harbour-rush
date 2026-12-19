@@ -100,3 +100,8 @@
 - Use 1.20 × 0.327 m street faces at a 2.5 m centre height, with separate smaller-scale tourist fingers and perpendicular cross-street plates.
 - Choose names and stock together by street, preserving the route, branches and independently modelled landmark entrances.
 - Extend the existing shop texture to 2048 × 4096 so regular shop bays and landmark signs use the same texture binding in all quality modes.
+
+## Iteration 20
+- Bake the hand-drawn shop faces from offline canvas commands into two existing atlases so no logo files, requests or new runtime textures are needed.
+- Reuse the fascia texture for the sides of the Mannings prescription cube and the four angled TamJai entrance lanterns.
+- Keep both shop and blade compositions for the four supplied references, sized for the game's street bays.

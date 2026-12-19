@@ -1,8 +1,8 @@
 # Mong Kok after dark · Iterations 15–17
 
-[Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/)
+[Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Six landmark comparisons](https://chau9ho99.github.io/harbour-rush/street-review.html) · [Final checks](#iteration-17-final-checks)
 
-These are WebGL renders. A test harness selects the camera and steps the simulation in memory. It never replaces the scene with a photograph. The two supplied photographs remain private. The comparisons below refer to the warm and cyan light on the small street in the first photograph and the high view along the bus corridor in the second.
+These are WebGL renders. A test harness selects the camera and steps the simulation in memory. It never replaces the scene with a photograph. The reference photos stay private. For Iteration 15 the two street comparisons refer to the warm and cyan light on the small street in the first photograph and the high view along the bus corridor in the second.
 
 The same three cameras are used throughout at 1280 × 800. The first looks along Portland Street at 1.49 m, the second looks down Nathan Road at 9.56 m and the last is the in-game chase camera 2.13 seconds after the start. The player is outside the two observation shots, so its body and headlight pool are hidden together. Geometry counts include the reflection and post passes. Captures use Chromium with SwiftShader and HTTP textures on desktop Auto. These are workload counts, not hardware frame rates.
 
@@ -348,3 +348,45 @@ The five signs are period interpretations. The shops did not necessarily all ope
 | [許留山](screenshots/iteration-17/r14-dessert.jpg) | 102,005 | 66 | 1280 × 800 |
 | [麥奀雲吞麵](screenshots/iteration-17/r14-noodles.jpg) | 102,405 | 67 | 1280 × 800 |
 | [義順牛奶公司](screenshots/iteration-17/r14-milk.jpg) | 46,410 | 55 | 1280 × 800 |
+
+## Iteration 17 final checks
+
+[Same-camera comparison](https://chau9ho99.github.io/harbour-rush/street-review.html) · [Inputs and timings](tests/iteration-17.json) · [WebGL measurements](tests/profile-17.json)
+
+The baseline is 49e0d16. The desktop chase changed from 160,222 triangles and 85 calls to 143,744 and 85. Mobile changed from 157,369 and 67 to 133,365 and 66. Both include the road mirror and post passes. Tighter visibility checks, selective instance updates and a smaller active reflection region reduced work. In the separate 640 × 400 test, average bufferSubData bytes over eight moving frames fell from 631,984 to 141,242. Five synchronized frames on CPU SwiftShader measured 0.217 FPS desktop and 0.416 FPS mobile emulation. The 60 FPS target remains unverified on hardware.
+
+The scripted keyboard and touch-pointer laps both finished first in 02:41.12, with eight timing gates and five impacts. The test controller knows the course. The separate Chromium two-finger test used browser touch events in an 844 × 390 viewport. Both controls lit up and released. The JSON combines the desktop and touch test runs on the same HTML. No physical phone was available.
+
+The final checks corrected the Langham glass highlights, spacing of Argyle Centre, obscured Sincere Podium lettering, CTMA canopy mounts and exposure, aquarium glare and repetitive sneaker boards. The finish clock now agrees with the stored split and the clearcoat shader can compile on restart.
+
+Reflections remain approximate. Window interiors and fish reuse artwork. People have simple faces and repeated poses. The game retains night lighting even for daytime references. The Shanghai Street camera is outside the driving grid and the fish street is compressed. A previous HUD frame may remain faintly visible behind the simulated mobile results sheet.
+
+| Capture | Triangles | Draw calls | Buffer |
+|---|---:|---:|---:|
+| [Portland Street](screenshots/iteration-17/r15-lane.jpg) | 141,376 | 75 | 1280 × 800 |
+| [Nathan Road](screenshots/iteration-17/r15-axis.jpg) | 120,397 | 68 | 1280 × 800 |
+| [Chase](screenshots/iteration-17/r15-drive.jpg) | 143,744 | 85 | 1280 × 800 |
+| [朗豪坊](screenshots/iteration-17/r15-langham.jpg) | 87,190 | 55 | 806 × 1075 |
+| [旺角中心](screenshots/iteration-17/r15-argyle.jpg) | 59,128 | 58 | 806 × 1075 |
+| [先達廣場](screenshots/iteration-17/r15-sincere.jpg) | 57,560 | 54 | 1203 × 902 |
+| [兆萬中心](screenshots/iteration-17/r15-ctma.jpg) | 61,632 | 47 | 1121 × 1075 |
+| [金魚街](screenshots/iteration-17/r15-fish.jpg) | 48,186 | 49 | 1203 × 800 |
+| [波鞋街](screenshots/iteration-17/r15-shoes.jpg) | 98,956 | 65 | 1203 × 708 |
+| [Glass tower](screenshots/iteration-17/r15-langham2.jpg) | 106,756 | 62 | 1280 × 800 |
+| [Argyle frontage](screenshots/iteration-17/r15-malls.jpg) | 106,851 | 66 | 1280 × 800 |
+| [Phone arcade](screenshots/iteration-17/r15-phones.jpg) | 54,786 | 54 | 1280 × 800 |
+| [Nathan Road south](screenshots/iteration-17/r15-nathan16.jpg) | 71,438 | 57 | 1280 × 800 |
+| [Fish bags](screenshots/iteration-17/r15-bags.jpg) | 49,686 | 49 | 1280 × 800 |
+| [Shoe displays](screenshots/iteration-17/r15-kicks.jpg) | 83,252 | 58 | 1280 × 800 |
+| [許留山](screenshots/iteration-17/r15-dessert.jpg) | 76,089 | 64 | 1280 × 800 |
+| [麥奀雲吞麵](screenshots/iteration-17/r15-noodles.jpg) | 80,493 | 67 | 1280 × 800 |
+| [義順牛奶公司](screenshots/iteration-17/r15-milk.jpg) | 33,760 | 53 | 1280 × 800 |
+| [新寶戲院](screenshots/iteration-17/r15-cinema.jpg) | 137,858 | 71 | 1280 × 800 |
+| [百老匯戲院](screenshots/iteration-17/r15-broadway.jpg) | 82,752 | 50 | 1280 × 800 |
+| [Bus shelter](screenshots/iteration-17/r15-stop.jpg) | 111,473 | 73 | 1280 × 800 |
+| [Bridge chase](screenshots/iteration-17/r15-crossing.jpg) | 42,489 | 50 | 1280 × 800 |
+| [Harbourfront](screenshots/iteration-17/r15-quay.jpg) | 51,055 | 63 | 1280 × 800 |
+| [Full route](screenshots/iteration-17/r15-map.jpg) | 143,744 | 84 | 1280 × 800 |
+| [Mobile](screenshots/iteration-17/r15-m-drive.jpg) | 133,365 | 66 | 1055 × 488 |
+| [Map on mobile](screenshots/iteration-17/r15-m-map.jpg) | 133,365 | 65 | 1055 × 488 |
+| [Finish on mobile](screenshots/iteration-17/r15-m-finish.jpg) | 81,778 | 54 | 1055 × 488 |

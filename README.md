@@ -1,8 +1,10 @@
 # Harbour Rush
 
-[Iterations 15–17 · Rendering comparisons and performance](Street-QA.md)
+**Iteration 17** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Compare the six landmarks](https://chau9ho99.github.io/harbour-rush/street-review.html) · [Race tests and rendering measurements](Street-QA.md#iteration-17-final-checks)
 
-[Play Harbour Rush](https://chau9ho99.github.io/harbour-rush/) · [Route](screenshots/iteration-15/r7-map.jpg) · [Street](screenshots/iteration-15/r6-names.jpg) · [Harbour](screenshots/iteration-15/r7-quay.jpg) · [Bridge](screenshots/iteration-15/r7-span.jpg) · [Touch controls](screenshots/iteration-15/r7-m-drive.jpg)
+[Download the game and assets](https://chau9ho99.github.io/harbour-rush/downloads/Harbour-Rush-17.zip) · [Download the final screenshots](https://chau9ho99.github.io/harbour-rush/downloads/Harbour-Rush-17-screenshots.zip) · [File list and checksums](downloads/FILES.txt)
+
+[Route](screenshots/iteration-17/r15-map.jpg) · [Street](screenshots/iteration-17/r15-axis.jpg) · [Harbour](screenshots/iteration-17/r15-quay.jpg) · [Bridge](screenshots/iteration-17/r15-crossing.jpg) · [Two fingers](screenshots/iteration-17/r15-two-finger.jpg) · [Finish](screenshots/iteration-17/r15-finish.jpg)
 
 Race a red taxi against an open-wheel rival in the rain. One lap is **4.17 km**, with seven checkpoints and a timed finish on Nathan Road. Allow about two to three minutes for a competitive run. The lap and splits have their own save slot for this course.
 
@@ -10,7 +12,7 @@ Drive north on Nathan Road (彌敦道). Turn right onto Argyle Street (亞皆老
 
 ## Mong Kok course
 
-[Langham Place 朗豪坊](screenshots/iteration-17/r11-langham.jpg) · [Argyle Centre 旺角中心](screenshots/iteration-17/r9-argyle.jpg) · [Sincere Podium 先達廣場](screenshots/iteration-17/r9-sincere.jpg) · [CTMA Centre 兆萬中心](screenshots/iteration-17/r10-ctma.jpg) · [Goldfish Street 金魚街](screenshots/iteration-17/r12-fish.jpg) · [Sneaker Street 波鞋街](screenshots/iteration-17/r13-shoes.jpg) · [Ladies’ Market](screenshots/iteration-15/r6-ladies.jpg)
+[Langham Place 朗豪坊](screenshots/iteration-17/r15-langham.jpg) · [Argyle Centre 旺角中心](screenshots/iteration-17/r15-argyle.jpg) · [Sincere Podium 先達廣場](screenshots/iteration-17/r15-sincere.jpg) · [CTMA Centre 兆萬中心](screenshots/iteration-17/r15-ctma.jpg) · [Goldfish Street 金魚街](screenshots/iteration-17/r15-fish.jpg) · [Sneaker Street 波鞋街](screenshots/iteration-17/r15-shoes.jpg) · [Ladies’ Market](screenshots/iteration-15/r6-ladies.jpg)
 
 The signage spans different years. These shop names are typeset in the game’s own fonts, with no copied logos or affiliation. Locations are approximate. The directions include places outside the playable grid.
 
@@ -29,6 +31,20 @@ Hold **W** or **↑** through the countdown, steer with **A/D** or **←/→**, 
 On a touchscreen, tap **Tap to race**, then hold **Gas** with one thumb and steer with the other. **Brake / R** brakes and reverses. Hold **Drift** to slide. Pause to enable automatic throttle. Tap **Race again** at the finish.
 
 Beat the rival through all checkpoints. The last checkpoint is the finish. A negative split means you are ahead of your best single lap. Times persist in this browser when local storage is available.
+
+## Verifying this build
+
+The marker in `index.html` is `17.0.1-mongkok-final`. The checks in [tests/](tests/) run in Chromium and instrument an in-memory copy. The game itself never loads the tests.
+
+With Node 20 or later, a full Git checkout, Chromium and Playwright Core, run these from the repository root. Set `CHROMIUM_PATH` to the Chromium binary if it is outside `/usr/bin/chromium`. The measurements here used Node 24 and Playwright Core 1.62.1.
+
+```sh
+npm install --no-save --no-package-lock playwright-core@1.62.1
+BENCH=5 node tests/verify-17.cjs
+node tests/profile-17.cjs --landmarks
+```
+
+The [input check](tests/iteration-17.json) includes a keyboard-controlled lap, a browser multitouch event sequence and a second lap using synthetic touch pointers. The [WebGL comparison](tests/profile-17.json) records bytes passed to `bufferSubData` after warm-up. The test controller knows the centreline, uses digital inputs and can still hit traffic. Run times are simulation times. Software WebGL timings do not predict phone or laptop GPU performance.
 
 ## About this build
 
@@ -54,7 +70,7 @@ See the [night verification notes](Night-QA.md) for frame counts, scripted runs 
 
 Press **G** or open **Pause → FX** on a touchscreen to switch between Auto, High and Eco. Auto skips multi-scale bloom on phones. Eco skips the post-processing chain. The game retains the adaptive resolution limit in every mode.
 
-The HTML embeds two OFL font subsets, Blender vehicle meshes and all rendering code. No external font, model or image requests are needed. [See the typography comparison, build details and performance measurements](Realism-QA.md).
+The HTML embeds two OFL font subsets, Blender vehicle meshes and all rendering code. The offline build needs no external font, model or image requests. [See the typography comparison, build details and performance measurements](Realism-QA.md).
 
 ## Iteration 13
 

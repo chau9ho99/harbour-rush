@@ -88,3 +88,6 @@
 - Round 12 compresses the Goldfish Street shop row into the northern Tung Choi block, with per-tank crops, physical bags, filter equipment and an offline aquarium drawing.
 - Round 13 converts the south Fa Yuen block to sports retail, with unbranded sneaker illustrations and individually modelled front rows above the boxed stock.
 - Round 14 gives the five period names individually painted text, the two cinemas their own lit marquees and counters, and the dairy a north Sai Yeung Choi location.
+- Round 15 preserves the six locations and race physics, separates occluded frontage groups and updates only the changed static slots and occupied instance ranges.
+- Use the interpolated finish split in every clock and identify the embedded physical material to the renderer after damage and restart.
+- Keep the reference photographs private and publish matched WebGL views, a browser comparison page, reproducible input checks and independent game and screenshot downloads.

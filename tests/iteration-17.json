@@ -1,0 +1,702 @@
+{
+  "sha256": "42f488a1c0def11423615c0f40cc893daf9c3ad9c455703cde3484adab11f2f2",
+  "version": "17.0.1-mongkok-final",
+  "browser": "156.0.8078.79",
+  "desktop": {
+    "initial": {
+      "progress": 0,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 0,
+      "race": true,
+      "started": false,
+      "result": "",
+      "rivalMetres": 5.8,
+      "mobile": false,
+      "fx": 0,
+      "score": "00:00.00",
+      "splits": [],
+      "saved": []
+    },
+    "start": {
+      "progress": 0,
+      "metres": 4166.3699,
+      "countdown": 2.9917,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [],
+      "keys": [
+        "KeyW"
+      ],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 5.8,
+      "mobile": false,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:00.00",
+      "splits": [],
+      "saved": []
+    },
+    "go": {
+      "progress": 0,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [],
+      "keys": [
+        "KeyW"
+      ],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 5.8,
+      "mobile": false,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:00.00",
+      "splits": [],
+      "saved": []
+    },
+    "countdownFrame": {
+      "triangles": 121781,
+      "calls": 78,
+      "buffer": [
+        1280,
+        800
+      ],
+      "gl": 0
+    },
+    "finish": {
+      "progress": 4166.517,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 161.1333,
+      "speedKmh": 128.7474,
+      "heading": 12.598631,
+      "steer": 0.165611,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 8,
+      "race": true,
+      "started": true,
+      "result": "VICTORY",
+      "rivalMetres": 4131.2209,
+      "mobile": false,
+      "fx": 0,
+      "audio": "running",
+      "score": "02:41.12",
+      "splits": [
+        12.6954,
+        21.2771,
+        28.5891,
+        46.9545,
+        65.4311,
+        92.7454,
+        122.3503,
+        161.1292
+      ],
+      "saved": [
+        12.6954,
+        21.2771,
+        28.5891,
+        46.9545,
+        65.4311,
+        92.7454,
+        122.3503,
+        161.1292
+      ]
+    },
+    "course": [
+      [
+        1,
+        "Argyle Street",
+        231.1,
+        12.6954
+      ],
+      [
+        2,
+        "Tung Choi St",
+        391.18,
+        21.2771
+      ],
+      [
+        3,
+        "Shantung St",
+        526.65,
+        28.5891
+      ],
+      [
+        4,
+        "Sai Yeung Choi",
+        826.66,
+        46.9545
+      ],
+      [
+        5,
+        "Mong Kok Rd",
+        1078.09,
+        65.4311
+      ],
+      [
+        6,
+        "Harbourfront",
+        1924.24,
+        92.7454
+      ],
+      [
+        7,
+        "Bridge",
+        2915.46,
+        122.3503
+      ],
+      [
+        8,
+        "Finish",
+        4166.52,
+        161.1292
+      ]
+    ],
+    "timedTicks": 19336,
+    "traffic": 77,
+    "impacts": 5,
+    "maxSpeedKmh": 128.99,
+    "longestStep": 0.2986,
+    "splitTime": "02:41.12",
+    "frames": [
+      {
+        "triangles": 132147,
+        "calls": 79,
+        "buffer": [
+          1280,
+          800
+        ],
+        "gl": 0
+      },
+      {
+        "triangles": 104315,
+        "calls": 63,
+        "buffer": [
+          1280,
+          800
+        ],
+        "gl": 0
+      },
+      {
+        "triangles": 96261,
+        "calls": 71,
+        "buffer": [
+          1280,
+          800
+        ],
+        "gl": 0
+      },
+      {
+        "triangles": 109813,
+        "calls": 79,
+        "buffer": [
+          1280,
+          800
+        ],
+        "gl": 0
+      },
+      {
+        "triangles": 47561,
+        "calls": 51,
+        "buffer": [
+          1280,
+          800
+        ],
+        "gl": 0
+      },
+      {
+        "triangles": 69967,
+        "calls": 65,
+        "buffer": [
+          1280,
+          800
+        ],
+        "gl": 0
+      },
+      {
+        "triangles": 41340,
+        "calls": 46,
+        "buffer": [
+          1280,
+          800
+        ],
+        "gl": 0
+      }
+    ],
+    "finishFrame": {
+      "triangles": 89933,
+      "calls": 70,
+      "buffer": [
+        1280,
+        800
+      ],
+      "gl": 0
+    },
+    "restart": {
+      "progress": 0,
+      "metres": 4166.3699,
+      "countdown": 3,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 5.8,
+      "mobile": false,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:00.00",
+      "splits": [],
+      "saved": [
+        12.6954,
+        21.2771,
+        28.5891,
+        46.9545,
+        65.4311,
+        92.7454,
+        122.3503,
+        161.1292
+      ]
+    },
+    "restartFrame": {
+      "triangles": 122445,
+      "calls": 82,
+      "buffer": [
+        1280,
+        800
+      ],
+      "gl": 0
+    },
+    "benchmark": {
+      "frames": 5,
+      "milliseconds": 23017.3,
+      "synchronizedFps": 0.217,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "last": {
+        "triangles": 122445,
+        "calls": 82,
+        "buffer": [
+          1280,
+          800
+        ],
+        "gl": 0
+      }
+    }
+  },
+  "mobile": {
+    "initial": {
+      "progress": 0,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 0,
+      "race": true,
+      "started": false,
+      "result": "",
+      "rivalMetres": 5.8,
+      "mobile": true,
+      "fx": 0,
+      "score": "00:00.00",
+      "splits": [],
+      "saved": []
+    },
+    "points": [
+      {
+        "id": 1,
+        "x": 748.8046875,
+        "y": 315.046875
+      },
+      {
+        "id": 2,
+        "x": 179.6875,
+        "y": 319
+      }
+    ],
+    "start": {
+      "progress": 0,
+      "metres": 4166.3699,
+      "countdown": 3,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 5.8,
+      "mobile": true,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:00.00",
+      "splits": [],
+      "saved": []
+    },
+    "go": {
+      "progress": 0,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 5.8,
+      "mobile": true,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:00.00",
+      "splits": [],
+      "saved": []
+    },
+    "straight": {
+      "progress": 12.1811,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 1.8,
+      "speedKmh": 47.5598,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [
+        "KeyW"
+      ],
+      "keys": [
+        "KeyW"
+      ],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 20.2883,
+      "mobile": true,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:01.79",
+      "splits": [],
+      "saved": []
+    },
+    "turn": {
+      "progress": 17.4741,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 2.1667,
+      "speedKmh": 56.3698,
+      "heading": 0.194908,
+      "steer": 0.940519,
+      "pressed": [
+        "KeyD",
+        "KeyW"
+      ],
+      "keys": [
+        "KeyD",
+        "KeyW"
+      ],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 26.3578,
+      "mobile": true,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:02.16",
+      "splits": [],
+      "saved": []
+    },
+    "highlighted": [
+      "KeyD",
+      "KeyW"
+    ],
+    "turnFrame": {
+      "triangles": 134123,
+      "calls": 70,
+      "buffer": [
+        1055,
+        488
+      ],
+      "gl": 0
+    },
+    "release": {
+      "progress": 23.2691,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 2.5833,
+      "speedKmh": 39.0712,
+      "heading": 0.000518,
+      "steer": 0.014582,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 34.7849,
+      "mobile": true,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:02.58",
+      "splits": [],
+      "saved": []
+    },
+    "cancel": {
+      "progress": 23.2691,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 2.5833,
+      "speedKmh": 39.0712,
+      "heading": 0.000518,
+      "steer": 0.014582,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 34.7849,
+      "mobile": true,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:02.58",
+      "splits": [],
+      "saved": []
+    },
+    "benchmark": {
+      "frames": 5,
+      "milliseconds": 12009.7,
+      "synchronizedFps": 0.416,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "last": {
+        "triangles": 140911,
+        "calls": 70,
+        "buffer": [
+          1055,
+          488
+        ],
+        "gl": 0
+      }
+    }
+  },
+  "passed": true,
+  "errors": [],
+  "mobileLap": {
+    "countdown": {
+      "progress": 0,
+      "metres": 4166.3699,
+      "countdown": 3,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 5.8,
+      "mobile": true,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:00.00",
+      "splits": [],
+      "saved": []
+    },
+    "finish": {
+      "progress": 4166.517,
+      "metres": 4166.3699,
+      "countdown": 0,
+      "elapsed": 161.1333,
+      "speedKmh": 128.7474,
+      "heading": 12.598631,
+      "steer": 0.165611,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 8,
+      "race": true,
+      "started": true,
+      "result": "VICTORY",
+      "rivalMetres": 4131.2209,
+      "mobile": true,
+      "fx": 0,
+      "audio": "running",
+      "score": "02:41.12",
+      "splits": [
+        12.6954,
+        21.2771,
+        28.5891,
+        46.9545,
+        65.4311,
+        92.7454,
+        122.3503,
+        161.1292
+      ],
+      "saved": [
+        12.6954,
+        21.2771,
+        28.5891,
+        46.9545,
+        65.4311,
+        92.7454,
+        122.3503,
+        161.1292
+      ]
+    },
+    "course": [
+      [
+        1,
+        "Argyle Street",
+        231.1,
+        12.6954
+      ],
+      [
+        2,
+        "Tung Choi St",
+        391.18,
+        21.2771
+      ],
+      [
+        3,
+        "Shantung St",
+        526.65,
+        28.5891
+      ],
+      [
+        4,
+        "Sai Yeung Choi",
+        826.66,
+        46.9545
+      ],
+      [
+        5,
+        "Mong Kok Rd",
+        1078.09,
+        65.4311
+      ],
+      [
+        6,
+        "Harbourfront",
+        1924.24,
+        92.7454
+      ],
+      [
+        7,
+        "Bridge",
+        2915.46,
+        122.3503
+      ],
+      [
+        8,
+        "Finish",
+        4166.52,
+        161.1292
+      ]
+    ],
+    "timedTicks": 19336,
+    "traffic": 77,
+    "impacts": 5,
+    "touch": {
+      "eventCount": 9866,
+      "twoTicks": 7758,
+      "maxFingers": 2
+    },
+    "maxSpeedKmh": 128.99,
+    "longestStep": 0.2986,
+    "splitTime": "02:41.12",
+    "frames": [
+      {
+        "triangles": 103810,
+        "calls": 63,
+        "buffer": [
+          1055,
+          488
+        ],
+        "gl": 0
+      },
+      {
+        "triangles": 42443,
+        "calls": 34,
+        "buffer": [
+          1055,
+          488
+        ],
+        "gl": 0
+      }
+    ],
+    "frame": {
+      "triangles": 81012,
+      "calls": 55,
+      "buffer": [
+        1055,
+        488
+      ],
+      "gl": 0
+    },
+    "restart": {
+      "progress": 0,
+      "metres": 4166.3699,
+      "countdown": 3,
+      "elapsed": 0,
+      "speedKmh": 0,
+      "heading": 0,
+      "steer": 0,
+      "pressed": [],
+      "keys": [],
+      "checkpoint": 0,
+      "race": true,
+      "started": true,
+      "result": "",
+      "rivalMetres": 5.8,
+      "mobile": true,
+      "fx": 0,
+      "audio": "running",
+      "score": "00:00.00",
+      "splits": [],
+      "saved": [
+        12.6954,
+        21.2771,
+        28.5891,
+        46.9545,
+        65.4311,
+        92.7454,
+        122.3503,
+        161.1292
+      ]
+    }
+  }
+}

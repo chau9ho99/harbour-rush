@@ -1,0 +1,247 @@
+{
+  "browser": "156.0.8078.79",
+  "previous": {
+    "sha256": "1f50935db6eae5eb3fa698c955f96f8fd652829e5dd1a2f2e6e1dd68679c4345",
+    "initial": {
+      "triangles": 160204,
+      "calls": 84,
+      "width": 640,
+      "height": 400
+    },
+    "held": {
+      "triangles": 159498,
+      "calls": 83,
+      "width": 640,
+      "height": 400,
+      "bytes": 627856,
+      "updates": 69
+    },
+    "moving": [
+      {
+        "triangles": 160386,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 633344,
+        "updates": 76
+      },
+      {
+        "triangles": 160342,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 632784,
+        "updates": 76
+      },
+      {
+        "triangles": 160110,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 632224,
+        "updates": 76
+      },
+      {
+        "triangles": 160216,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 632064,
+        "updates": 76
+      },
+      {
+        "triangles": 160404,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 631904,
+        "updates": 76
+      },
+      {
+        "triangles": 160406,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 631984,
+        "updates": 76
+      },
+      {
+        "triangles": 160580,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 632384,
+        "updates": 76
+      },
+      {
+        "triangles": 160594,
+        "calls": 85,
+        "width": 640,
+        "height": 400,
+        "bytes": 629184,
+        "updates": 76
+      }
+    ],
+    "meanBytes": 631984,
+    "views": {
+      "langham": {
+        "triangles": 118694,
+        "calls": 57,
+        "width": 806,
+        "height": 1075
+      },
+      "argyle": {
+        "triangles": 75538,
+        "calls": 59,
+        "width": 806,
+        "height": 1075
+      },
+      "sincere": {
+        "triangles": 58584,
+        "calls": 54,
+        "width": 1203,
+        "height": 902
+      },
+      "ctma": {
+        "triangles": 64356,
+        "calls": 48,
+        "width": 1121,
+        "height": 1075
+      },
+      "fish": {
+        "triangles": 60512,
+        "calls": 51,
+        "width": 1203,
+        "height": 800
+      },
+      "shoes": {
+        "triangles": 105210,
+        "calls": 65,
+        "width": 1203,
+        "height": 708
+      }
+    }
+  },
+  "final": {
+    "sha256": "42f488a1c0def11423615c0f40cc893daf9c3ad9c455703cde3484adab11f2f2",
+    "initial": {
+      "triangles": 143726,
+      "calls": 84,
+      "width": 640,
+      "height": 400
+    },
+    "held": {
+      "triangles": 143020,
+      "calls": 83,
+      "width": 640,
+      "height": 400,
+      "bytes": 14512,
+      "updates": 29
+    },
+    "moving": [
+      {
+        "triangles": 143982,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 147788,
+        "updates": 44
+      },
+      {
+        "triangles": 144082,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 125560,
+        "updates": 46
+      },
+      {
+        "triangles": 143984,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 132844,
+        "updates": 44
+      },
+      {
+        "triangles": 144108,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 147176,
+        "updates": 46
+      },
+      {
+        "triangles": 144364,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 147588,
+        "updates": 42
+      },
+      {
+        "triangles": 144402,
+        "calls": 83,
+        "width": 640,
+        "height": 400,
+        "bytes": 147604,
+        "updates": 44
+      },
+      {
+        "triangles": 144536,
+        "calls": 83,
+        "width": 640,
+        "height": 400,
+        "bytes": 145680,
+        "updates": 46
+      },
+      {
+        "triangles": 144494,
+        "calls": 84,
+        "width": 640,
+        "height": 400,
+        "bytes": 135696,
+        "updates": 48
+      }
+    ],
+    "meanBytes": 141242,
+    "views": {
+      "langham": {
+        "triangles": 87190,
+        "calls": 55,
+        "width": 806,
+        "height": 1075
+      },
+      "argyle": {
+        "triangles": 59128,
+        "calls": 58,
+        "width": 806,
+        "height": 1075
+      },
+      "sincere": {
+        "triangles": 57560,
+        "calls": 54,
+        "width": 1203,
+        "height": 902
+      },
+      "ctma": {
+        "triangles": 61632,
+        "calls": 47,
+        "width": 1121,
+        "height": 1075
+      },
+      "fish": {
+        "triangles": 48186,
+        "calls": 49,
+        "width": 1203,
+        "height": 800
+      },
+      "shoes": {
+        "triangles": 98956,
+        "calls": 65,
+        "width": 1203,
+        "height": 708
+      }
+    }
+  }
+}

@@ -408,6 +408,102 @@ async function paint({base,canopy,rect,brush}){
    })
  }
  front(18,()=>coral(false));blade(1,()=>coral(true),267);
+ // Branch signs on the two restaurant streets, with separate compact artwork.
+ function rice(v){
+   field('#f2680b','#ff9d19','#fb7912');inset('#322113',5);
+   rectFill(6,H*.685,W-12,H*.315-6,'#fbf1d1');
+   letter('吉野家',W/2,H*.37,W*(v?.59:.389),H*.475,'#151217',serif,900,{fat:1.1,depth:1.5});
+   letter('YOSHINOYA',W/2,H*.825,v?244:168,H*.164,ink,black,800,{track:4});
+   for(let x of [W*.108,W*.892])at(x,H*.36,v?1:.78,()=>{
+     poly('M-28 -5 Q-20 14 -6 14 V20 H6 V14 Q20 14 28 -5 Z M-24 -9 Q-16 -30 0 -21 Q17 -30 24 -9Z',ink)
+   })
+ }
+ front(11,()=>rice(false));blade(44,()=>rice(true));
+ function fair(v){
+   field('#c92f0d','#fc6211','#ec3e0c');
+   at(v?87:143,H*.49,v?1.16:.87,()=>{
+     dot(8,-37,12,white);
+     poly('M-66 3 Q9 6 50 -54 L62 -54 Q30 -6 -1 0 Q-1 18 23 57 L10 57 L-31 9 L-66 11Z',white);
+     poly('M-46 -37 Q-36 -3 -7 0 L-20 8 Q-41 0 -61 -32Z',white)
+   });
+   letter('大快活',v?264:352,v?83:42,v?196:228,v?61:44,white,sans,500,{...raised,track:12});
+   letter('Fairwood',v?265:352,v?146:82,v?198:227,v?36:24,white,geo,700,{track:-8})
+ }
+ front(12,()=>fair(false));blade(15,()=>fair(true));
+ function tea(v){
+   field(v?'#140f21':'#d6cab3',v?'#15211b':'#f2e8d2');
+   const green='#08663a',neon=v?'#ffd690':'#c62127';
+   for(let x=10;x<W;x+=16)dot(x,H-6,1.9,neon);
+   at(v?200:104,v?49:51,v?.81:.93,()=>{
+     ellipse(0,0,40,40,'#172954','#edc54b',3);
+     poly('M-36 -4 Q-12 -6 0 24 Q12 -6 36 -4 Q8 4 0 35 Q-9 4 -36 -4 M-32 -16 L-21 -25 L-11 -5 L0 -32 L11 -5 L21 -25 L32 -16 Q9 -20 0 9 Q-9 -20 -32 -16','#f6c519')
+   });
+   letter('翠華餐廳',v?200:350,v?120:42,v?277:329,v?61:53,v?'#f4221b':green,pen,400,v?{halo:'#ff230c',edge:2.5,outline:'#ffcc88',fat:1}:{...raised,track:18,fat:1.05});
+   letter('TSUI WAH RESTAURANT',v?200:350,v?180:84,v?276:310,v?21:16,v?gold:green,black,800,{track:8})
+ }
+ front(13,()=>tea(false));blade(17,()=>tea(true));
+ function men(v){
+   field('#ccc3a5','#f0e7ce','#d8c6a5');
+   for(let x=0;x<W;x+=32)rectFill(x,0,1,H,'#44362331');
+   for(let y=22;y<H;y+=32)rectFill(0,y,W,1,'#44362331');
+   inset('#b8873e',3);stroke(10,9,W-20,H-18,'#173556',1.5);
+   for(const x of [44,W-44])for(const j of [-1,0,1])rectFill(x-19,H/2+j*6,38,2.2,'#ad3133');
+   letter('敏華冰廳',W/2,H*.425,v?266:298,H*.45,'#0b3157',serif,800,{...raised,track:15});
+   letter('MEN WAH BING TENG',W/2,H*.777,v?229:243,H*.14,'#9f1517',latin,700,{track:14})
+ }
+ front(14,()=>men(false));blade(45,()=>men(true));
+ function mango(v){
+   field('#911324','#b8121b','#8c131a');inset('#ffa920',3);
+   for(let x=10;x<W-10;x+=13)rectFill(x,7,8,3,'#ed9128');
+   at(v?75:148,H*.49,v?.94:.83,()=>{
+     poly('M-16 -34 C14 -61 50 -32 35 -6 C19 26 0 41 -30 33 Q-48 -6 -16 -34','#ffc425','#ffde5b',3);
+     poly('M10 -33 Q-21 -35 -27 -57 Q11 -61 10 -33','#77bb30');
+     poly('M-12 -29 Q-26 -18 -27 4',null,'#fff9b7',6)
+   });
+   letter('許留山',v?247:343,H*.411,v?206:224,H*.458,'#ffda55',pen,400,{halo:'#f27b04',depth:3,track:7,fat:1.55});
+   letter('HUI LAU SHAN',v?246:345,H*.775,v?184:193,H*.151,'#ffdb86',latin,700,{track:12})
+ }
+ front(15,()=>mango(false));blade(13,()=>mango(true));
+ function fried(v){
+    field('#131318','#302126','#141419');
+    for(let x of [0,W-72])for(let j=0;j<4;j++)rectFill(x+j*18,0,18,H,j%2?'#e41628':'#f9f3ea');
+    letter('KFC',W/2,v?83:55,v?184:189,v?80:67,'#ed1525','Liberation Serif',700,{italic:true,fat:1.3,edge:2.64,outline:white,depth:3,halo:'#e63f35'});
+    if(v)letter('肯德基',200,165,150,39,white,sans,600,lit)
+ }
+ front(17,()=>fried(false));blade(46,()=>fried(true));
+ function mx(v){
+    field('#a50018','#e4001e','#ce001c');
+    at(v?281:403,H/2,v?1.2:.98,()=>{
+      for(let i=0;i<14;i++){
+        c.rotate(Math.PI/7);
+        const r=i%2?61:89;
+        poly('M6 0 Q'+r+' -22 '+r+' -7 Q'+r+' 9 6 0',white)
+      }
+    });
+    const x=v?100:211;
+    letter('美心',x,H*.295,v?141:111,H*.335,white,sans,500,{depth:1});
+    letter('MX',x,H*.708,v?143:111,H*.34,white,geo,500,{track:-5})
+ }
+ front(19,()=>mx(false));blade(0,()=>mx(true),204);
+ function wonton(){
+    field('#b9ad92','#e1d6b4','#bab399');rectFill(0,H-7,W,7,'#045b38');
+    for(let x=0;x<W;x+=61)rectFill(x,0,1,H,'#534a333d');
+    stroke(44,26,55,54,'#a51d16',4,4);
+    letter('麥',72,53,39,39,'#aa1715',pen,400,{fat:1.18});
+    letter('麥奀雲吞麵世家',332,48,382,49,'#064933',pen,400,{...raised,fat:1.04,track:14});
+    letter("MAK'S NOODLE",333,85,178,13,'#453e23','Liberation Serif',700,{track:8})
+ }
+ front(38,wonton);front(66,wonton);
+ front(39,()=>{
+   field('#c7c5b8','#f3f0e3','#cacac1');rectFill(0,101,W,9,'#0c6768');
+   at(80,51,.85,()=>{
+     ellipse(0,0,48,48,'#e5d1ac','#8f4119',5);
+     poly('M-20 -12 Q-39 -19 -37 -33 Q-30 -20 -14 -22 L0 -26 L14 -22 Q30 -20 37 -33 Q39 -19 20 -12 L14 12 Q0 34 -14 12 Z','#79341b');
+     ellipse(0,15,15,9,'#bf8860');for(let x of [-8,8]){dot(x,-7,3,white);dot(x,14,2,ink)}
+   });
+   letter('義順',217,49,136,66,'#231a18',pen,400,{...raised,fat:1.33});
+   letter('牛奶公司',422,53,222,44,ink,pen,400,{...raised,track:9,fat:.81});
+ });
  // MORE_FACES
  const image=ctx=>ctx.canvas.toDataURL('image/webp',.942).split(',')[1];
  return [image(g),image(p),rect];

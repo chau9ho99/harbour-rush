@@ -95,3 +95,8 @@
 ## Iteration 18
 - Cluster layered two-sided lightboxes on Sai Yeung Choi and Tung Choi, sharing a single sign atlas across commercial blocks, the neon hangers and the Nelson Street corner.
 - Use text-only business names, an original shumai illustration, baked spill and separate direction arrows for the back of each tourist sign.
+
+## Iteration 19
+- Use 1.20 × 0.327 m street faces at a 2.5 m centre height, with separate smaller-scale tourist fingers and perpendicular cross-street plates.
+- Choose names and stock together by street, preserving the route, branches and independently modelled landmark entrances.
+- Extend the existing shop texture to 2048 × 4096 so regular shop bays and landmark signs use the same texture binding in all quality modes.

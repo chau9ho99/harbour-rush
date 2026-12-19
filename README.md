@@ -1,6 +1,14 @@
 # Harbour Rush
 
-**Iteration 18** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Game and assets](downloads/Harbour-Rush-18.zip) · [Screenshot pack](downloads/Harbour-Rush-18-screenshots.zip)
+**Iteration 19** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Game and assets](downloads/Harbour-Rush-19.zip) · [Screenshot pack](downloads/Harbour-Rush-19-screenshots.zip)
+
+Build `19.0.0-shopfronts` pairs named businesses with their window displays. Look for the jewellery cases and bank counters along Nathan Road, pharmacy shelves on Sai Yeung Choi Street South, illuminated aquariums on Tung Choi Street and trainer displays on Fa Yuen Street. Street name plates have a 1.2 m face centred at 2.5 m above the road. The tourist arms use separate bilingual panels.
+
+[Ground shops](screenshots/iteration-19/sai-yeung-choi.jpg) · [Jewellery and banks](screenshots/iteration-19/nathan.jpg) · [Sneaker Street](screenshots/iteration-19/sneakers.jpg) · [Plate scale](screenshots/iteration-19/street-plate.jpg) · [More views](screenshots/iteration-19)
+
+The storefronts mix eras and use text-only names. Their placement follows the game's street themes. Shops recur, some window displays use flat images, and locations are approximate. Soy and Dundas are signed destinations on this course.
+
+**Iteration 18 archive** · [Game and assets](downloads/Harbour-Rush-18.zip) · [Screenshot pack](downloads/Harbour-Rush-18-screenshots.zip)
 
 Look up at the Nelson Street corner on Sai Yeung Choi Street South for the dim sum billboard, then drive north past the tourist signs, pawnshop and 新之城 tower. Tung Choi Street has another run of projecting lightboxes. Nathan Road keeps the open racing sightline. The shop names are typeset for atmosphere. The layouts, placements and food illustration are original and the shops do not represent a current directory.
 

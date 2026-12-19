@@ -1,6 +1,12 @@
 # Harbour Rush
 
-**Iteration 19** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Game and assets](downloads/Harbour-Rush-19.zip) · [Screenshot pack](downloads/Harbour-Rush-19-screenshots.zip)
+**Iteration 20.5** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Street review](street-review.html) · [Game and assets](downloads/Harbour-Rush-20.5.zip)
+
+Build `20.5.0-street-fixes` separates the finish screen from driving controls and adds depth to shop windows and corner signs. The sign work from Iteration 20 is partial. Painted faces are canvas approximations. Some storefronts still share flat interiors, and the mix of branches and periods is illustrative.
+
+[Sai Yeung Choi Street South](screenshots/iteration-20.5/shops.jpg) · [Nathan Road](screenshots/iteration-20.5/banks.jpg) · [Fa Yuen Street](screenshots/iteration-20.5/shoes.jpg)
+
+**Iteration 19 archive** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Game and assets](downloads/Harbour-Rush-19.zip) · [Screenshot pack](downloads/Harbour-Rush-19-screenshots.zip)
 
 Build `19.0.0-shopfronts` pairs named businesses with their window displays. Look for the jewellery cases and bank counters along Nathan Road, pharmacy shelves on Sai Yeung Choi Street South, illuminated aquariums on Tung Choi Street and trainer displays on Fa Yuen Street. Street name plates have a 1.2 m face centred at 2.5 m above the road. The tourist arms use separate bilingual panels.
 
@@ -50,7 +56,7 @@ Beat the rival through all checkpoints. The last checkpoint is the finish. A neg
 
 ## Verifying this build
 
-The marker in `index.html` is `17.0.1-mongkok-final`. The checks in [tests/](tests/) run in Chromium and instrument an in-memory copy. The game itself never loads the tests.
+The current marker in `index.html` is `20.5.0-street-fixes`. Archived measurements below are from Iteration 17. The checks in [tests/](tests/) run in Chromium and instrument an in-memory copy. The game itself never loads the tests.
 
 With Node 20 or later, a full Git checkout, Chromium and Playwright Core, run these from the repository root. Set `CHROMIUM_PATH` to the Chromium binary if it is outside `/usr/bin/chromium`. The measurements here used Node 24 and Playwright Core 1.62.1.
 

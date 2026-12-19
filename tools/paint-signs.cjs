@@ -153,6 +153,223 @@ async function paint({base,canopy,rect,brush}){
    letter('mannings',200,151,331,78,white,geo,700,{...lit,track:-7})
  });
  front(9,()=>tam(false),120);blade(34,()=>tam(true),218);
+ // Electronics. The two-line blades use the same emblems as the storefronts.
+ function initialB(x,y,r) {
+   at(x,y,r/100,()=>{
+     c.beginPath();c.roundRect(0,0,100,100,11);c.fillStyle='#cffdff';c.fill();
+     poly('M19 12 H55 Q96 12 81 44 L74 48 C104 69 77 90 55 88 H19 V54 H36 V74 H57 Q75 64 57 57 H44 V42 H56 Q75 33 56 26 H36 V48 H19Z','#063477');
+   })
+ }
+ function broadway(v){
+    field('#040f1e','#092d71','#082054','#060f29');
+    rectFill(0,H-4,W,2,'#84e6ff');
+    const lamp={depth:2,halo:'#61e4ffb0',blur:3};
+    if(v){
+      initialB(45,34,85);
+      letter('百老匯',254,78,203,65,'#ccfaff',sans,700,lamp);
+      letter('BROADWAY',201,162,329,46,'#bdf8fb',latin,700,lamp);
+    }else{
+      letter('百老匯',138,55,157,51,'#cffcff',sans,700,lamp);
+      initialB(231,23,62);
+      letter('BROADWAY',425,56,240,46,'#c7ffff',narrow,700,{...lamp,track:3});
+    }
+ }
+ front(1,()=>broadway(false));blade(14,()=>broadway(true));
+ function suning(v){
+    field('#01205c','#0b4892','#073376');rectFill(0,H-7,W,7,'#fdb71b');
+    const yellow='#ffcb2f';
+    letter('SUNING',v?200:213,v?62:53,v?316:244,v?58:46,white,black,800,{depth:2,track:-3,slope:.08,halo:'#c0e8ff79'});
+    if(!v)rectFill(363,26,2,55,'#f2edd7b6');
+    letter('蘇寧',v?200:445,v?145:52,v?166:117,v?70:55,yellow,sans,700,raised);
+    poly(v?'M54 104 Q148 98 346 101 L346 106 Q187 100 54 108Z':'M99 82 Q205 75 334 80 L334 85 L99 87Z',yellow)
+ }
+ front(2,()=>suning(false));blade(35,()=>suning(true));
+ function citic(v){
+   field('#191635','#33356a','#111a35');inset('#686796');
+   const y=v?78:54;
+   letter('鐳射',v?150:126,y,v?174:115,v?72:53,'#fae8ec',serif,800,{...raised,track:8});
+   at(v?299:238,y,v?.8:.62,()=>{
+     ellipse(0,0,48,48,null,'#c8c8ef',6);
+     poly('M0 -39 L-36 2 L-14 11 L-26 37 L32 -7 L11 -10 L26 -37 Z','#aea9dc')
+   });
+   letter('CITICALL',v?200:412,v?158:54,v?290:217,v?39:37,white,black,800,{...raised,track:6,slope:.08});
+ }
+ front(67,()=>citic(false));blade(5,()=>citic(true));
+ // Beauty and convenience shops. Draw continuous strokes for the rounded
+ // monoline letters, and small lightbox-specific secondary information.
+ function sasa(x,y,size){
+   at(x-size*.48,y,size/254,()=>{
+     c.lineCap='round';
+     for(let l of [0,131])at(l,0,1,()=>{
+       poly('M47 -32 C38 -51 -8 -39 13 -12 C26 5 52 14 38 32 Q24 48 2 34',null,white,9);
+       ellipse(80,7,29,30,null,white,8);poly('M111 -23 V38',null,white,8)
+     })
+   })
+ }
+ function rose(v){
+   field('#b90061','#f72194','#cd0269');
+   glow('#ffa4e7',6,()=>sasa(v?204:260,v?83:54,v?290:238));
+   letter('莎莎',v?202:442,v?169:61,v?106:72,v?34:32,white,sans,400,{track:16});
+   for(let x of [24,W-22])rectFill(x,1,1,H-2,'#65003e72')
+ }
+ front(4,()=>rose(false));blade(10,()=>rose(true));
+ function watsons(v){
+   field('#053741','#005963','#01353a');
+   let b=v?383:483;
+   c.beginPath();c.roundRect(v?9:19,13,b,H-26,[36,8,36,8]);c.fillStyle=grad('#00747e','#038990','#007579');c.fill();c.lineWidth=2.7;c.strokeStyle='#b8ffff';c.stroke();
+   rectFill(v?13:21,H-19,b-32,4.5,'#f52b36');
+   letter('watsons',v?200:171,v?66:53,v?282:218,v?47:39,white,geo,700,{halo:'#dafffe78',track:-6,fat:.34});
+   letter('屈臣氏',v?153:393,v?140:55,v?154:132,v?46:41,white,sans,500,{depth:1.6,halo:'#cceedd84'});
+   rx(v?288:548,v?140:55,v?60:67)
+ }
+ front(6,()=>watsons(false));blade(36,()=>watsons(true));
+ function abou(v){
+    field('#c33d0b','#ff941f','#e6530a');rectFill(8,9,W-16,H-18,'#20223e');stroke(14,13,W-28,H-26,'#4279cc',2);
+    const sign={outline:'#ffddbd',edge:2.1,halo:'#ff3559',blur:6,depth:3};
+    letter('759',v?200:197,v?64:55,v?197:173,v?65:58,'#fe582c',black,800,{...sign,slope:.13});
+    letter('阿信屋',v?200:399,v?151:55,v?214:189,v?67:55,'#fa5023',sans,700,sign)
+ }
+ front(7,()=>abou(false));blade(37,()=>abou(true));
+ function best(v){
+   field('#125934','#148345','#09653e');
+   poly(v?'M0 130 Q155 106 400 145 V216 H0Z':'M397 0 H600 V110 H449 Q510 39 397 0Z','#fbd330');
+   letter('優品',v?104:159,v?69:56,v?111:135,v?55:57,white,sans,700,{depth:2});
+   letter('360°',v?265:337,v?67:55,v?169:192,v?63:66,'#ffde34',black,800,{...raised,track:-8,slope:.063});
+   letter('Best Mart',v?200:530,v?171:56,v?245:111,v?40:23,'#176035',latin,700,{slope:.09})
+ }
+ front(8,()=>best(false));blade(11,()=>best(true));
+ function books(v){
+    field('#03493f','#197f69','#0c6652');inset('#82ab90',3);stroke(8,8,W-16,H-16,'#0c3b30',1.6);
+    letter('學生書屋',v?200:167,v?51:52,v?280:222,v?54:53,'#fff3dc',sans,800,{...raised,track:16});
+    letter('買賣舊課本',v?200:432,v?121:52,v?319:225,v?53:40,'#ffcdd4',sans,800,{...raised,track:9});
+    if(v){
+      for(const x of [49,342]) at(x,180,.7,()=>poly('M-41 0 L-5 -22 V-11 H39 V11 H-5 V22 Z','#d12f43',white,2));
+      letter('請上二樓',199,179,138,28,'#ffe5ce',sans,700)
+    }
+ }
+ front(20,()=>books(false));blade(4,()=>books(true));
+ function lenses(v){
+   field('#ad1026','#f2203e','#ce1432');inset('#ff905e',2);
+   letter('Love Lens',v?200:169,v?48:53,v?285:228,v?43:42,white,geo,700,{...raised,track:-6});
+   letter('韓國隱形眼鏡',v?200:430,v?111:54,v?305:218,v?42:34,white,sans,700,lit);
+   if(v){
+     letter('專門店',198,159,126,33,'#ffecd2',sans,700);
+     letter('Korea Contact Lens     3/F',204,194,262,14,'#ffe5d9',latin,700)
+   }
+ }
+ front(21,()=>lenses(false));blade(6,()=>lenses(true));
+ function optical(v){
+   field('#161217','#462925','#161419');rectFill(0,3,W,2,'#a27052');
+   letter('OPTICAL',v?154:232,v?81:55,v?226:263,v?51:54,white,geo,400,{halo:'#ffddc6',blur:3,fat:.56});
+   for(let k=0;k<2;k++)at((v?299:397)+k*36,v?81:56,1,()=>{
+     for(let d of [-1,1])ellipse(0,d*13.2,13,13,null,white,4);
+   });
+   if(v)letter('眼鏡88',200,158,184,39,'#edaa7b',sans,500,{depth:2})
+ }
+ front(22,()=>optical(false));blade(9,()=>optical(true));
+ front(23,()=>{
+    field('#262324','#151819','#262224');
+    letter('PUYI',201,55,174,48,'#ffe6b4','Times New Roman',400,{track:26,depth:2});
+    rectFill(315,23,1.5,64,'#eac08b');
+    letter('溥儀眼鏡',417,55,161,34,'#f8e3be',serif,600,{track:10,depth:2})
+ });
+ // Nathan Road. Polished letters on dark glass vs diffusing, pale bank fascias.
+ function ctf(v){
+   field('#5d0416','#a40829','#96001b','#6f0218');inset('#c68d57',1.65);
+   const foil=grad('#d3a770','#ffedbd','#f2bf79','#f4d6a0');
+   if(v){
+     letter('周大福',200,79,282,77,foil,serif,800,{...raised,track:16,halo:'#e2a54066'});
+     rectFill(45,132,310,2,'#e3a550');
+     letter('CHOW TAI FOOK',200,166,286,24,'#ffeac5','Liberation Serif',700,{track:8,depth:2})
+   }else{
+     letter('周大福',162,55,173,60,foil,serif,800,{...raised,track:12,halo:'#ffe79d5f'});
+     letter('CHOW TAI FOOK',405,57,229,24,'#ffe3ad','Liberation Serif',700,{track:4,depth:2})
+   }
+ }
+ front(24,()=>ctf(false));blade(38,()=>ctf(true));
+ function jade(x,y,size){
+   at(x,y,size/86,()=>{
+     for(let i=0;i<6;i++){
+       c.rotate(Math.PI/3);poly('M0 -7 L-12 -26 L0 -43 L12 -26 Z',null,'#eedfbf',4.1)
+     }
+   })
+ }
+ function luk(v){
+   field('#181315','#452e27','#351e17','#1d1718');rectFill(0,H-5,W,2,'#ac8352');
+   jade(v?76:77,v?76:52,v?80:66);
+   letter('六福珠寶',v?243:219,v?76:54,v?215:168,v?60:47,'#fff5ec',serif,800,{halo:'#ffedbf99',depth:2});
+   letter('LUKFOOK JEWELLERY',v?200:443,v?160:54,v?314:218,v?36:25,'#f6e6d0',narrow,700,{track:4,depth:2})
+ }
+ front(25,()=>luk(false));blade(12,()=>luk(true));
+ function tsl(v){
+   field('#24212a','#080911','#16161c');
+   letter('TSL',v?200:190,v?71:55,v?244:164,v?60:41,white,black,800,{...raised,track:33});
+   if(v)rectFill(52,117,296,1.5,'#e1b873');else rectFill(298,28,2,54,'#dda859');
+   letter('謝瑞麟',v?200:409,v?156:56,v?185:160,v?48:42,'#ffefca',sans,700,{...raised,track:15})
+ }
+ front(26,()=>tsl(false));blade(39,()=>tsl(true));
+ function hsbc(x,y,size){
+   at(x,y,size/140,()=>{
+     rectFill(-70,-35,140,70,'#fffef9');
+     poly('M-70 0 L-35 -35 V35 Z M-35 -35 H35 L0 0 Z M-35 35 H35 L0 0 Z M35 -35 V35 L70 0 Z','#d30821')
+   })
+ }
+ function hongkong(v){
+   field('#c6c5be','#e5e7e5','#d5d6cc');rectFill(0,H-4,W,4,'#bd1627');
+   hsbc(v?200:322,v?70:55,v?166:113);
+   letter('HSBC',v?129:169,v?154:54,v?142:164,v?44:48,'#100f17','Liberation Serif',700,{track:-4});
+   letter('滙豐',v?280:459,v?153:54,v?98:110,v?43:50,'#111217',serif,800,{track:6})
+ }
+ front(27,()=>hongkong(false));blade(40,()=>hongkong(true));
+ function hangSeng(v){
+   field('#004e35','#06724a','#005838');
+   const y=v?70:55;
+   at(v?74:93,y,v?.94:.81,()=>{
+     ellipse(0,0,46,46,'#d51628',white,2.25);
+     poly('M-24 27 L-14 -19 H14 L24 27 M-12 -31 V22 H12 V-31 M-22 4 H22 M0 -24 V28',null,'#fffbe5',4.4)
+   });
+   letter('恒生銀行',v?244:242,y,v?207:169,v?57:44,'#fffbe7',serif,800,{halo:'#deeec376',depth:1.8,track:8});
+   letter('Hang Seng Bank',v?200:437,v?160:57,v?323:186,v?45:29,white,latin,700,{depth:2,track:-4})
+ }
+ front(28,()=>hangSeng(false));blade(41,()=>hangSeng(true));
+ function bankOfChina(v){
+   field('#d3cebe','#e9e6dc','#d2d0c7');
+   rectFill(0,H-8,W,8,'#a40a22');
+   const y=v?75:52;
+   at(v?86:74,y,v?1.07:.86,()=>{
+      ellipse(0,0,37,37,null,'#bd0023',8);
+      poly('M0 -37 V-14 M0 14 V37 M-22 0 H-15 M15 0 H22',null,'#bd0023',7.5);stroke(-14,-14,28,28,'#bd0023',6)
+   });
+   letter('中國銀行',v?245:233,y,v?199:191,v?54:49,ink,pen,400,{slope:.1,fat:1.15,track:4});
+   if(!v)rectFill(350,29,1.6,49,'#b31021');
+   letter('BANK OF CHINA',v?200:461,v?155:52,v?300:179,v?32:20,ink,'Liberation Serif',700,{track:4})
+ }
+ front(29,()=>bankOfChina(false));blade(42,()=>bankOfChina(true));
+ front(30,()=>{
+   field('#00316c','#075aa7','#013b83');
+   at(116,55,.54,()=>{
+     poly('M-17 -69 C-110 -29 72 -12 19 28',null,'#8cde48',20);
+     poly('M11 -34 C-63 13 102 26 2 69',null,'#94ebff',21);
+   });
+   for(let i=0;i<2;i++)letter(['Standard','Chartered'][i],228,39+i*33,149+i*8,26,white,latin,700,{track:0});
+   letter('渣打銀行',416,54,171,43,white,sans,600,lit)
+ });
+ front(31,()=>{
+   field('#f2ede1','#dedfdc');rectFill(0,100,W,10,'#c51a22');
+   poly('M41 80 L84 21 L127 80 H102 L84 52 L66 80Z M79 80 L85 66 L94 80Z','#d40c23');
+   letter('東亞銀行',245,52,175,44,'#ad0e1f',pen,400,{fat:1.1});
+   letter('The Bank of East Asia',457,53,191,21,ink,latin,700)
+ });
+ front(69,()=>{
+   field('#200c11','#5b1a27','#380f1b');
+   letter('周生生',161,51,139,46,gold,pen,400,{depth:2,track:9,fat:.78});
+   letter('Chow Sang Sang',391,56,239,46,'#ffe5ab',script,400,{depth:2,fat:.46})
+ });
+ front(70,()=>{
+   field('#0e1118','#302429','#150d12');letter('英皇珠寶',180,54,167,45,'#ffe4b5',serif,700,raised);
+   letter('EMPEROR',400,39,186,28,white,'Liberation Serif',700,{track:18});
+   letter('JEWELLERY',401,75,145,17,gold,'Liberation Serif',400,{track:22})
+ });
  // MORE_FACES
  const image=ctx=>ctx.canvas.toDataURL('image/webp',.942).split(',')[1];
  return [image(g),image(p),rect];

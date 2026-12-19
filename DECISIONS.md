@@ -105,3 +105,10 @@
 - Bake the hand-drawn shop faces from offline canvas commands into two existing atlases so no logo files, requests or new runtime textures are needed.
 - Reuse the fascia texture for the sides of the Mannings prescription cube and the four angled TamJai entrance lanterns.
 - Keep both shop and blade compositions for the four supplied references, sized for the game's street bays.
+
+## Iteration 20.5
+- Retain the partial storefront artwork already drawn before the fixes-only cutoff and defer the remaining brands.
+- Keep merchandise in front of the facade backing and give it depth with the surrounding metal returns, thresholds and light strips.
+- Cull smaller Nathan Road branch signs in the near-detail pass and reuse the street batches for window trim.
+- Draw the result before constructing any driving HUD hitboxes and make hidden mobile driving controls inert.
+- Label the older comparison slider and lap records as Iteration 17 and provide current shop views and a 20.5 download.

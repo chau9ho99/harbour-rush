@@ -190,6 +190,14 @@ function paint(){
      rect(tx+23,y+2,1,31,'#3f403e');rect(tx+2,y+24,49,1,'#2c2d31')
    }
  }
+ rect(211,1839,311,195,'#777367');
+ grad(219,1850,299,172,['#918d7c','#77766b','#666963']);
+ rect(219,1968,299,58,'#273135');
+ text('旺角站',339,1992,171,29,'#fff6e6','700 64px "Noto Sans CJK HK"');
+ text('E',469,1993,26,29,'#ffdd80','700 64px Arial');
+ g.beginPath();g.arc(364,1907,46,0,2*Math.PI);g.fillStyle='#941517';g.fill();
+ line(364,1870,364,1945,7,'#f8f1e1');
+ for(let y of [1873,1942]){g.beginPath();g.arc(364,y,31,y<1900?0:Math.PI,y<1900?Math.PI:2*Math.PI);g.strokeStyle='#f9f2e6';g.lineWidth=7;g.stroke()}
  let raw=g.getImageData(0,0,2048,2048);
  for(let i=0;i<raw.data.length;i+=4){const c=(R()+R()-1)*(i<2048*1536*4?11:6);for(let j=0;j<3;j++)raw.data[i+j]+=c}
  g.putImageData(raw,0,0);

@@ -134,3 +134,8 @@
 
 - Step down the side blocks and trim their mullions. The corner now has a taller dark neighbour, vents and a recessed wing. Vary the painted pattern and add lower soffits, platform lights and a bus queue. Widen and wear the yellow crossing with expansion joints cut through its paint.
 - First portrait render at 900 × 1200 submitted 79,366 triangles in 57 calls. In 22.1 the new grid passed the eight-gate steering simulation in 144.86 seconds, with no contact event or discontinuity. The original 4,166.37 m route remains closed.
+
+## 22.3 · The far pavement
+
+- Recess the podium behind the bank fascia. Street-level units have counters, teller machines, lights, a news kiosk and openings in the cantilever. Model the green station entrance and its pylon, red pedestrian indicator, downlights and the railing between gaps.
+- Apply atmospheric lift to the local sky and raise the recessed rooftop. Make the start prompt a desktop pointer target as well as retaining W and mobile controls. Portrait Auto submitted 82,726 triangles in 57 calls. Poster art, people and the east side are still simplified.

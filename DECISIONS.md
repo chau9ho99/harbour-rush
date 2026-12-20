@@ -153,3 +153,9 @@ The last 22.4 HTML is in downloads/Harbour-Rush-22.4-index.zip and bundled with 
 ### 23.1 · 旺角飛車
 
 The menu orbits the rendered red taxi while the simulation waits at the original grid. Both title controls share the existing race and free-roam transitions. The first three seconds of the race still include the street-level view of the curved corner. The title lettering uses original vector paths. Portrait controls now fit the usable width. Run `node tests/menu-23.cjs` with Chromium and playwright-core for desktop and emulated phone checks, including steering while accelerating.
+
+### 23.2 · Depth along Argyle Street
+
+Replaced the slab at the end of each shopping street with staggered residential and office volumes, stair enclosures, set-back crowns, tanks and aerials. A four-panel original generated wall atlas (417,054 bytes of WebP embedded in the HTML) supplies five rows of windows, grime and exterior services. A shader distributes them across the existing instance batches. The road extension beyond each existing barrier is decorative. Nothing moves the barriers or changes the route. Adjusted the portrait title camera after a narrow phone test showed the start button over the front wheel.
+
+The old and new chase captures at x=44 use the same simulation state. The 944 × 590 desktop check changed from 136,035 to 141,795 submitted main-view triangles, with 80 draw calls both times. These figures exclude the mirror. The high street still needs more relief on the cross-street elevations.

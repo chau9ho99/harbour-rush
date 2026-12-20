@@ -165,3 +165,9 @@ The old and new chase captures at x=44 use the same simulation state. The 944 ×
 Added physical window hoods, brick balcony side walls, pipe drops, AC brackets and casings to the cross-street elevations. New short-distance details are culled with the street furniture. Railings, condenser fans, rack grilles and lease boards use a small procedurally drawn atlas. The Argyle Centre return has a horizontal office window band and outside plant above the mosaic. Rooftop parapets, aerials, ladders, mechanical cabinets and cylindrical water tanks break the skyline. The Western Argyle view also has a staggered background.
 
 The sign audit now distinguishes the window and hardware materials from the lettering register, and keeps both hotel and bank anchors on v23. It recorded 1,176 sites, no conflicting street segments, one Men Wah and 605 matched fitted rooms. The rendering counters include reflection and post-processing. The upper-storey material still repeats and some of the distant pink walls take too much light.
+
+### 23.4 · Nathan Road crossing
+
+Use separate paint masks for the refuge and the outside crossing approaches. Integrate the width of each stripe, diagonal and construction joint over the projected pixel. The old thin diagonals shimmered and broke into dots. The racing arrows appear as the countdown camera reaches chase height. The opening intersection now has a smaller island, a raised bus shelter, clearer station signage, a second row of corner tiles and an extended skyline behind the old building.
+
+For repeatability, the reference view uses the real first countdown camera (10.42, 1.63, −171.90), FOV 74.02°, with just the interface hidden. The title screen uses a separate live orbit so the taxi can be seen. The comparison guide derives from visual landmarks in the inline photo. The original JPEG was unavailable as a file.

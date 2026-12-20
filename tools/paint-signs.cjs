@@ -21,7 +21,7 @@ async function paint({base,canopy,rect,brush}){
  p.drawImage(hanging,0,0);
  // High-traffic shops get 512px faces. Pack the other street names into
  // the unused tail of the original 4096px texture to avoid another sampler.
- const bays=[];
+ const bays=[],painted=new Set();
  for(let i=0;i<78;i++){
    let hi=i<32||(i>=44&&i<52),n=i<32?i:i<44?i-32:i<52?i-12:i-40;
    const dst=hi?[n%4*512,Math.floor(n/4)*102,512,102]:[n%6*340,1536+Math.floor(n/6)*72,340,72];
@@ -45,7 +45,7 @@ async function paint({base,canopy,rect,brush}){
    let out=project?p:g,dst=project?rect[id]:bays[id];
    out.drawImage(c.canvas,...dst);
  }
- function front(id,fn,h=110){face(id,600,h,fn)}
+ function front(id,fn,h=110){face(id,600,h,fn);painted.add(id)}
  function blade(id,fn,h=216){face(id,400,h,fn,true)}
  function rectFill(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
  function grad(...stops){const v=c.createLinearGradient(0,0,0,H);stops.forEach((s,i)=>v.addColorStop(i/(stops.length-1),s));return v}
@@ -215,10 +215,12 @@ async function paint({base,canopy,rect,brush}){
      glow('#ffa4e7',5,()=>sasa(203,78,262));
      letter('莎莎',202,166,107,34,white,sans,400,{track:16});
    }else{
-     field('#b9c7d1','#e1e5e2','#acbac4');
-     rectFill(0,95,W,15,'#e5157a');
-     for(let x of [0,526]){rectFill(x,0,74,110,'#d90765');sasa(x+37,51,56)}
-     sasa(300,48,186,'#201a23')
+     field('#aa014b','#dc0164','#f80b86','#d10466','#980a4d');
+     for(let x=40;x<600;x+=129)rectFill(x,0,1.1,H,'#6a0a2d52');
+     poly('M0 0 H590 L212 14 L0 56Z','#ffffff13');
+     glow('#ff9ed8',4,()=>sasa(243,52,209));
+     letter('莎莎',410,57,92,39,white,pen,400,{fat:.65,track:12,halo:'#ff8ace'});
+     rectFill(0,H-7,W,3,'#ff7ab8')
    }
  }
  front(4,()=>rose(false));blade(10,()=>rose(true));
@@ -235,9 +237,16 @@ async function paint({base,canopy,rect,brush}){
  function abou(v){
    field('#202739','#697282','#555e6c','#1b2636');
    for(let x=70;x<W;x+=148)glow('#cfe7ff',24,()=>rectFill(x,H-8,14,2,'#edfcff'));
-   const sign={outline:'#e6faff',edge:2.45,halo:'#78c4ff',blur:6,depth:2};
-   letter('759',v?200:207,v?64:55,v?199:147,v?68:55,'#df0042',black,800,{...sign,slope:-.04});
-   letter('阿信屋',v?200:378,v?151:55,v?214:177,v?67:55,'#cf0044',pen,400,{...sign,edge:3.6,fat:1.8})
+   if(!v){
+     for(let x of [98,520])at(x,112,1,()=>{
+       const pool=c.createRadialGradient(0,0,0,0,0,69);
+       pool.addColorStop(0,'#fcfffbcf');pool.addColorStop(.52,'#deeeff50');pool.addColorStop(1,'#daeaff00');
+       rectFill(-75,-73,150,79,pool)
+     });
+   }
+   const sign={outline:'#e6faff',edge:3.15,halo:'#65c0ff',blur:7,depth:3.7};
+   letter('759',v?200:198,v?64:53,v?199:164,v?68:61,'#ee0053',black,800,{...sign,slope:-.04});
+   letter('阿信屋',v?200:386,v?151:53,v?214:193,v?67:62,'#dc004b',pen,400,{...sign,edge:4.4,fat:2.4})
  }
  front(7,()=>abou(false));blade(37,()=>abou(true));
  function best(v){
@@ -290,7 +299,7 @@ async function paint({base,canopy,rect,brush}){
    for(let a=69;a<W;a+=144)rectFill(a,0,1,H,'#3306118a');
    poly('M0 0 H'+W+' V12 L0 48Z','#ffffff13');
    const light={halo:'#ffdad3b5',depth:2.4,blur:5,track:12};
-   letter('周大福',W/2,v?83:54,v?298:202,v?85:63,'#fff6ec',sans,500,light);
+   letter('周大福',W/2,v?83:54,v?298:222,v?85:68,'#fff6ec',sans,500,{...light,fat:.48});
    if(v)letter('CHOW TAI FOOK',200,165,276,22,white,latin,500,{track:9});
  }
  front(24,()=>ctf(false));blade(38,()=>ctf(true));
@@ -320,28 +329,34 @@ async function paint({base,canopy,rect,brush}){
  front(26,()=>tsl(false));blade(39,()=>tsl(true));
  function hsbc(x,y,size){
    at(x,y,size/140,()=>{
-     rectFill(-70,-35,140,70,'#fffef9');
+     poly('M-70 0 L-35 -35 H35 L70 0 L35 35 H-35 Z','#fffef9');
      poly('M-70 0 L-35 -35 V35 Z M-35 -35 H35 L0 0 Z M-35 35 H35 L0 0 Z M35 -35 V35 L70 0 Z','#d30821')
    })
  }
  function hongkong(v){
    field('#abb5c7','#dadeea','#ced5e2','#b5c3da');
-   for(let x=14;x<W;x+=83)rectFill(x,0,1,H,'#14213939');
+   for(let x=14;x<W;x+=123)rectFill(x,0,.53,H,'#1421392e');
+   for(let j=0;j<H+15;j+=15)for(let i=-16+(j%30?9:0);i<W;i+=18){
+     if(i>W*.3&&i<W*.69)continue;
+     poly('M'+i+' '+j+' l9 -15 l9 15Z',((i+j)%7+7)%7<2?'#ffffff29':null,'#fcffff3d',.47)
+   }
    const x=v?116:232,y=H/2;
-   hsbc(x,y,v?129:117);
+   glow('#2d294174',2.4,()=>hsbc(x,y,v?129:112));
    letter('滙豐',x+(v?150:117),y-(v?28:20),v?91:67,v?39:27,ink,sans,700,raised);
    letter('HSBC',x+(v?150:117),y+(v?26:19),v?138:91,v?37:26,ink,latin,700,raised)
  }
  front(27,()=>hongkong(false));blade(40,()=>hongkong(true));
  function hangSeng(v){
-   field('#1c221c','#474732','#242a24','#16231a');
+   field('#28251c','#746851','#544831','#222724');
    for(let x=32;x<W;x+=109)rectFill(x,0,1,H,'#070d10b3');
    at(v?200:460,v?60:54,v?1:.97,()=>{
-     ellipse(0,0,46,46,'#d9071d',white,2.9);
-     poly('M-28 28 L-20 -22 H-7 V-32 H-3 V27 H-11 L-13 -7 L-18 28Z M28 28 L20 -22 H7 V-32 H3 V27 H11 L13 -7 L18 28Z',white);
-     poly('M-21 -3 H-3 M3 6 H21',null,white,3);
+     ellipse(-1,2,49,49,'#e8d5b2','#261618',2);
+     ellipse(0,0,48,48,'#c30412','#940412',1);
+     ellipse(0,0,43,43,null,white,1.8);
+     poly('M-28 27 L-21 -17 H-11 V-28 H-4 V-32 H3 V-16 H18 L27 27 H11 L4 3 H-4 L-12 27Z',white);
+     poly('M-4 -28 V8 M-9 -20 H2 M-9 0 H1 M11 -11 L16 -3 L11 4 L7 -3 Z M11 4 V10 M-17 6 V-7 Q-14 -12 -12 -7 V6 Z M-17 6 L-19 10 M-13 6 L-12 10',null,'#b90d19',1.85)
    });
-   letter('恒生銀行',v?200:258,v?157:55,v?282:244,v?58:55,'#16191a',pen,400,{edge:2.7,outline:'#fff7da',fat:.75,depth:3,halo:'#fffad7',blur:4,track:13})
+   letter('恒生銀行',v?200:257,v?157:55,v?282:244,v?58:56,'#0e1012',pen,400,{edge:2.95,outline:'#fff8df',fat:1.56,depth:3.6,halo:'#fffad7',blur:5,track:13})
  }
  front(28,()=>hangSeng(false));blade(41,()=>hangSeng(true));
  function bankOfChina(v){
@@ -390,9 +405,17 @@ async function paint({base,canopy,rect,brush}){
  }
  front(16,()=>{
    field('#555353','#8e8a82','#545254');
-   for(let x=33;x<W;x+=91)rectFill(x,0,1.2,H,'#14100d70');
-   arches(300,55,113);
- });
+   for(let x=0;x<W;x+=103){
+      rectFill(x,0,1,H,'#15151868');rectFill(x+1,0,.9,H,'#dbcfba88');
+      for(let y of [14,H-14])for(let i of [10,93])dot(x+i,y,1.39,'#2727309c')
+   }
+   at(238,88,1.39,()=>{
+     const curve='M-60 46 C-58 -69 -17 -79 0 -17 C18 -79 57 -69 60 46 L43 46 C42 -40 11 -55 8 38 H-8 C-11 -55 -42 -40 -43 46Z';
+     at(1.8,4.1,1,()=>glow('#191314bd',4,()=>poly(curve,'#986211')));
+     poly(curve,'#ffbe05','#ffde4d',1.7);
+     poly('M-58 44 C-55 -64 -19 -74 -1 -16 M2 -17 C21 -74 54 -65 58 32',null,'#ffde65',1.5)
+   })
+ },172);
  blade(43,()=>{field('#990916','#d50f19','#a90713');arches(200,90,176);letter('麥當勞',200,181,116,30,white,sans,700)});
  face(22,192,840,()=>{
     field('#282225','#1a1718','#241a17');inset('#50412f',3);
@@ -407,11 +430,13 @@ async function paint({base,canopy,rect,brush}){
     poly('M'+x+' 0 l'+H+' '+H+' M'+x+' 0 l-'+H+' '+H,null,'#6c422e',1);
     rectFill(x,0,1,H,'#7a452c70')
    }
-   at(W/2,H/2,v?1.29:.86,()=>{
-     c.beginPath();c.roundRect(-119,-47,238,94,47);c.fillStyle='#6e3010';c.fill();
-     glow('#ffc213',6,()=>stroke(-117,-45,234,90,'#ffcc00',7,45));
-     letter('大家樂',0,-7,153,43,'#ffd51f',pen,400,{fat:1.3,halo:'#ff9800'});
-     letter('CAFÉ DE CORAL',0,24,132,12,'#ffd51f',latin,700)
+   for(let y=1;y<H;y+=4)for(let x=2;x<W;x+=4)dot(x,y,1.03,'#ffe6a4bf');
+   at(W/2,H/2,v?1.31:.82,()=>{
+     c.beginPath();c.roundRect(-119,-47,238,94,47);c.fillStyle='#733913';c.fill();
+     glow('#ffbb0b',5,()=>stroke(-117,-45,234,90,'#ffdb04',7,45));
+     c.beginPath();c.roundRect(-108,-36,216,72,36);c.fillStyle='#ffca03';c.fill();
+     letter('大家樂',0,-6,151,40,'#231508',pen,400,{fat:1.62,track:12});
+     letter('CAFÉ DE CORAL',0,22,125,11,'#3c1c0d',latin,700,{track:6})
    })
  }
  front(18,()=>coral(false));blade(1,()=>coral(true),267);
@@ -575,7 +600,11 @@ async function paint({base,canopy,rect,brush}){
  for(let n=0;n<2;n++){
    front(52+n,()=>pictureHouse(n,false));blade(51+n,()=>pictureHouse(n,true),132)
  }
- // MORE_FACES
+ // Fail the build if an old text-only tile is accidentally left in the
+ // 31-shop checklist or one of the four earlier branch designs is lost.
+ for(const id of [0,1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,20,22,24,25,26,27,28,29,38,39,44,45,46,47,52,53]){
+   if(!painted.has(id))throw Error('Missing original canvas face for shop '+id)
+ }
  const image=ctx=>ctx.canvas.toDataURL('image/webp',.942).split(',')[1];
  return [image(g),image(p),rect];
 }

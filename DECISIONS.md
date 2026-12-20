@@ -118,3 +118,4 @@
 - Fit seven restaurant fascias, their projecting signs and the existing noodle and milk shop entrances with hand-drawn canvas panels.
 - Reuse Fa Yuen hanging boards and the cinema marquees for the sports and theatre designs. Keep the older theatre box-office geometry.
 - Cut the ground storey back on the three race avenues. Build floors, ceilings, inset entry doors, display cases, shelving, lighting and staff behind a separate reflective window layer. Distance-bin the small fittings and skip them in the road mirror.
+- Check the 31 requested fascia tiles plus four retained designs when painting the atlases. Put the large arches above the rain hood, use the pink Sa Sa and yellow Café de Coral variants, and improve the bank emblems and backlit lettering.

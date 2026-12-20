@@ -5,7 +5,7 @@ async function collect(browser,src){
  let s=(Buffer.isBuffer(src)?src:fs.readFileSync(src)).toString('utf8');
  const hook=(key,body)=>{assert.equal(s.split(key).length,2,key);s=s.replace(key,()=>key+body)};
  hook('function Ti(n,e,t,i,r,s,o=0,a=Ct){',`
-  if(s===820||s>=800&&s<816||s>=1000&&s<1078||s>=1300&&s<2000&&!window.scope17)
+  if(s===820||s>=800&&s<816||s>=1000&&s<1078||s>=1300&&s<1800&&!window.scope17)
     (window.letters??=[]).push(['lot',s,n,e,t,i,r,typeof o==='number'?o:0])
  `);
  hook('function buildPlaces17(){','window.scope17=true;');

@@ -14,7 +14,7 @@ BLADE=[19,18,0,'LUSH',20,67,21,'優甲堂',37,22,4,8,25,15,1,12,54,13]+[None]*4+
  16,36,'昌盛押','醉月點心坊',14,23,20,None,None,None,3,5,9,2,6,7,24,26,27,28,29,16,11,14,17,44,45,46,47,52,53]
 LANDMARK={20:50,24:34,25:1,26:25,31:37,32:12}
 def id22(src,m):
- if 1300<=m<2000:return m-1000
+ if 1300<=m<1800:return m-1000
  if src=='lot':
   if m==820:return 56
   if 800<=m<816:return UPRIGHT[m-800]
@@ -70,7 +70,7 @@ def read(path):
  for label,x,y,z,*rest in a['letters']:
   key={'旺角':33,'先':34,'CTMA':32,'LANGHAM':35}.get(label)
   if key:pin(key,x,z)
- if a['version'].startswith('22.'):
+ if a['version'].startswith(('22.','23.')):
   pin('華僑銀行 OCBC',-23,-203);pin('東寶酒店',-17,-205)
  for r in sites:
   r.isUP=r.h>1.49*r.w

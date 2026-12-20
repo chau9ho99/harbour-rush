@@ -158,4 +158,10 @@ The menu orbits the rendered red taxi while the simulation waits at the original
 
 Replaced the slab at the end of each shopping street with staggered residential and office volumes, stair enclosures, set-back crowns, tanks and aerials. A four-panel original generated wall atlas (417,054 bytes of WebP embedded in the HTML) supplies five rows of windows, grime and exterior services. A shader distributes them across the existing instance batches. The road extension beyond each existing barrier is decorative. Nothing moves the barriers or changes the route. Adjusted the portrait title camera after a narrow phone test showed the start button over the front wheel.
 
-The old and new chase captures at x=44 use the same simulation state. The 944 × 590 desktop check changed from 136,035 to 141,795 submitted main-view triangles, with 80 draw calls both times. These figures exclude the mirror. The high street still needs more relief on the cross-street elevations.
+The old and new chase captures at x=44 use the same simulation state. The 944 × 590 desktop check changed from 136,035 to 141,795 submitted triangles, with 80 draw calls both times. These figures include the road mirror, main view and post-processing. The high street still needs more relief on the cross-street elevations.
+
+### 23.3 · Upper storeys and mechanical plant
+
+Added physical window hoods, brick balcony side walls, pipe drops, AC brackets and casings to the cross-street elevations. New short-distance details are culled with the street furniture. Railings, condenser fans, rack grilles and lease boards use a small procedurally drawn atlas. The Argyle Centre return has a horizontal office window band and outside plant above the mosaic. Rooftop parapets, aerials, ladders, mechanical cabinets and cylindrical water tanks break the skyline. The Western Argyle view also has a staggered background.
+
+The sign audit now distinguishes the window and hardware materials from the lettering register, and keeps both hotel and bank anchors on v23. It recorded 1,176 sites, no conflicting street segments, one Men Wah and 605 matched fitted rooms. The rendering counters include reflection and post-processing. The upper-storey material still repeats and some of the distant pink walls take too much light.

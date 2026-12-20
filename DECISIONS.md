@@ -175,3 +175,9 @@ For repeatability, the reference view uses the real first countdown camera (10.4
 ### 24.1 · Exit E and the north wing
 
 Remove the generic station at the northwest corner. A single entrance now owns its overhead fascia, white ceiling panels, stainless rails, wayfinding panels, map, steps and green cladding. The final stairwell recedes to an illustrated end panel. The interior is scenery. The projecting north wing wraps a strip of eleven storeys around the old blank corner with windows, metal sills, condenser brackets, external downpipes and the mezzanine directory. These details share the existing two corner batches. The release includes a front, side and oblique check of the exit, as well as the previous corner.
+
+### 24.2 · Victoria Harbour at Christmas
+
+Replace the low waterfront box strip with four banks of glazed podiums and setback towers. An original 4 × 3 atlas contains wire-light trees, leaping reindeer, snowflakes, stars, ornaments and bells. Bake it with `node tools/paint-harbour24.cjs` in a temporary directory using Playwright Core and Chromium. Each face carries its window grid and illumination together. A single combined mesh renders in the main and reflected cameras, independent of the short-range road reflection cut-off. The bridge pylon lights and the strands on the outer stays use the same batch. The water samples the mirror again with a shorter displacement for rippled highlights. No real-time point lights were added.
+
+The quay is stylised. Its repeating decorative motifs and simulated window interiors are designed for reading from a moving car. This version keeps the same course, barriers and checkpoints. The close-up cameras are separate from the normal chase captures.

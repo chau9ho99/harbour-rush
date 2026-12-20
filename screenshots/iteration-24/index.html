@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e16">
+<title>旺角飛車 · 冬夜街景</title>
+<style>
+:root{color-scheme:dark;--fg:#fff9ed;--sky:#8cdeee;--ink:#0a1019;--rule:#263545;--gold:#ffcc55}
+*{box-sizing:border-box}body{background:var(--ink);color:var(--fg);margin:0;font:16px/1.5 system-ui,"Noto Sans HK",sans-serif}a{color:inherit;text-underline-offset:.3em}button,select,.control{font:inherit;border:1px solid #617487;color:inherit;padding:.58em 1em;background:#131f2e;border-radius:3px;cursor:pointer;display:inline-block}button:hover,.control:hover,select:hover{border-color:var(--gold)}header,main,footer{width:min(1240px,92%);margin:auto}header,footer,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding:22px 0;border-bottom:1px solid var(--rule)}header a{text-decoration:none}header strong{font-size:1.34em;font-style:italic;letter-spacing:.045em}.tag{font-size:12px;font-weight:800;letter-spacing:.145em;color:var(--sky);text-transform:uppercase}.brand{display:flex;gap:12px;align-items:center}.flag{display:block;background:linear-gradient(90deg,#fc6242 26%,transparent 26% 37%,#ffa13a 37% 63%,transparent 63% 74%,#ffd556 74%);transform:skew(-19deg);width:31px;height:21px}.go{background:var(--gold);color:#211d16;font-weight:800;border-radius:3px;padding:10px 18px}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:34px 0 22px}h1,h2{margin:0;line-height:1.28}h1{font-size:clamp(30px,4.4vw,55px);letter-spacing:-.03em}h2{font-size:clamp(24px,3vw,33px)}p{color:#b5c4d1;margin:8px 0 0}.pair,.list{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cover{display:grid;grid-template-columns:1fr 20.27%;gap:18px}figure{margin:0;min-width:0}img{width:100%;display:block;object-fit:contain;background:#05070a;border-radius:2px}figcaption{display:flex;justify-content:space-between;gap:8px;align-items:start;flex-wrap:wrap;margin-top:9px;font-size:15px}figcaption em{font:12px/1.65 ui-monospace,monospace;color:#92aabe}section{border-top:1px solid var(--rule);margin:34px 0;padding:26px 0 0}section .pair,section .list{margin-top:19px}.pair img{aspect-ratio:3/4}.file{position:relative;overflow:hidden;margin-right:6px}.file input{opacity:0;position:absolute;inset:0;cursor:pointer;width:100%;height:100%}.file:focus-within{outline:2px solid var(--gold)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}footer{border-top:1px solid var(--rule);padding:28px 0 62px;color:#b0c1cb}#signature{font:12px/1.5 monospace;overflow-wrap:anywhere;max-width:100%}b{color:var(--gold)}.controls{display:flex;align-items:center;gap:8px}.controls label{color:var(--sky)}.list figure{margin-bottom:11px}.list img{aspect-ratio:1.6}.section-tag{display:block;margin:0 0 5px}.cover img{aspect-ratio:1.779}.cover figure+figure img{aspect-ratio:.463}#note{max-width:52em}
+@media(max-width:735px){body{font-size:15px}.brand .tag{display:none}.heading{padding:26px 0 16px}.cover{grid-template-columns:1fr}.cover figure+figure{width:min(74%,390px);justify-self:center}.pair{gap:7px}.list{grid-template-columns:1fr}.pair figcaption{font-size:13px}.go{padding:8px 13px}.list img{aspect-ratio:auto}.actions{font-size:14px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../../"><i class="flag"></i><strong>旺角飛車</strong><span class="tag">Harbour Rush</span></a><nav><a href="#opening">開場對照</a><a class="go" href="../../">進入遊戲 ↗</a></nav></header>
+<main>
+<div class="heading"><div><span class="tag section-tag">Hong Kong　/　Winter nights</span><h1>由旺角到維港</h1></div><div class="controls"><label for="round">版本</label><select id="round"></select></div></div>
+<div class="cover" id="title"></div>
+<section><span class="tag section-tag">01　/　Victoria Harbour</span><h2>海旁與大橋</h2><div class="list" id="coast"></div></section>
+<section><span class="tag section-tag">02　/　Mong Kok</span><h2>從街角望入去</h2><div class="list" id="walk"></div></section>
+<section id="opening"><span class="tag section-tag">03　/　Nathan Road × Argyle Street</span><h2>彌敦道 × 亞皆老街</h2>
+<p id="note">左圖按對話入面可見嘅相片量度繪製。工作區未收到原相檔案。右圖係比賽倒數第一幀，隱藏咗介面。兩邊都用 3 ∶ 4 比例。</p>
+<div class="pair"><figure><img id="photo" width="1200" style="height:auto" alt="附圖構圖示意" src="reference-guide.png"><figcaption id="photoCaption">構圖圖解，非原相</figcaption></figure>
+<figure><a id="rightLink"><img alt="遊戲倒數鏡頭" id="game"></a><figcaption id="rightCaption"></figcaption></figure></div>
+<div class="actions"><label class="control file">放入參考原相<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label><button id="save">儲存對照圖</button><button id="reset">還原圖解</button></div>
+<p>亦可以拖放相片到左圖。相片只會喺你嘅瀏覽器打開，唔會上載。</p>
+</section>
+<section><span class="tag section-tag">04　/　Render log</span><h2>畫面數據</h2><p>每張截圖嘅數字係繪圖指令同三角形數量，計埋倒影同後期處理。手機畫面用 Chromium 觸控模擬，未量度真機幀率。</p><p><a id="manifest">下載數據 JSON</a></p><p id="signature"></p></section>
+</main>
+<footer><span>by Ronald Au Yeung　/　Made by Astra 6.3</span><a href="https://github.com/chau9ho99/harbour-rush">GitHub ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id),v=el('round'),count=2;
+const labels={bridge:'橋上追車',leaving:'大橋入口',port:'向東望維港',turn:'轉入大橋',bridgeend:'南岸',waterfront:'海濱公路',glint:'水面倒影','m-bridge':'手機橫屏 · 大橋','m-leaving':'手機橫屏 · 橋頭','m-bridgeend':'手機橫屏 · 南岸',pylon:'旺角站 E 出口',exit:'港鐵入口',wing:'轉角北翼',queue:'等過馬路',jewellery:'周大福',steps:'入口扶手',pavement:'街道圖',zone:'行人安全島',land:'桌面開場',phone:'手機直屏開場',touch:'手機橫屏開場'};
+for(let i=count;i>0;i--)v.add(new Option('24.'+i+'.0',i));
+const arg=Number(new URLSearchParams(location.search).get('v'));if(arg>=1&&arg<=count)v.value=arg;
+const render=(name,n,f,target)=>{
+ let fig=document.createElement('figure'),a=document.createElement('a'),img=document.createElement('img'),caption=document.createElement('figcaption');
+ img.src=a.href='r'+n+'-'+name+'.jpg';img.alt=labels[name]||name;img.loading=target==='title'?'eager':'lazy';
+ a.append(img);caption.append(img.alt);const stats=document.createElement('em');stats.textContent=f.calls+' draws　'+f.triangles.toLocaleString('en')+' △';caption.append(stats);
+ fig.append(a,caption);el(target).append(fig)
+};
+async function show(){
+ let n=v.value,url='r'+n+'-render.json',log=await (await fetch(url)).json();if(n!==v.value)return;
+ el('manifest').href=url;el('signature').textContent=log.build+'　·　SHA-256　'+log.sha256;
+ const keys=Object.keys(log.frames);for(const id of ['title','coast','walk'])el(id).replaceChildren();
+ for(let id of new Set(['land','phone','bridge','port','pylon','queue','jewellery',...keys])){
+  if(!keys.includes(id)||id==='reference')continue;
+  const where=['land','phone'].includes(id)?'title':/bridge|leaving|turn$|^port$|glint|waterfront|bay24|^pier/.test(id)?'coast':'walk';
+  render(id,n,log.frames[id],where)
+ }
+ el('rightLink').href=el('game').src='r'+n+'-reference.jpg';el('rightCaption').textContent='倒數首幀　/　24.'+n+'.0';
+}
+v.onchange=()=>{history.replaceState(null,'','?v='+v.value+location.hash);show()};show();
+const pic=el('photo'),game=el('game');let local='';
+async function replace(file){
+ const src=file?URL.createObjectURL(file):'reference-guide.png',test=new Image();test.src=src;
+ try{await test.decode()}catch(e){if(file)URL.revokeObjectURL(src);return}
+ if(local)URL.revokeObjectURL(local);local=file?src:'';pic.src=src;pic.alt=el('photoCaption').textContent=local?'參考原相　/　本機檔案':'構圖圖解，非原相';
+ el('note').hidden=!!local
+}
+el('file').onchange=e=>replace(e.target.files[0]);pic.ondragover=e=>e.preventDefault();
+pic.ondrop=e=>{e.preventDefault();replace(e.dataTransfer.files[0])};el('reset').onclick=()=>{el('file').value='';replace(null)};
+el('save').onclick=async()=>{
+ await Promise.all([pic.decode(),game.decode(),document.fonts.ready]);
+ const a=document.createElement('canvas');a.width=2500;a.height=1760;const g=a.getContext('2d');g.fillStyle='#0a1019';g.fillRect(0,0,2500,1760);
+ for(const [i,img]of [pic,game].entries()){
+   const k=Math.min(1200/img.naturalWidth,1600/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k,x=34+i*1232;
+   g.fillStyle='#fff9ed';g.font='bold 36px sans-serif';g.fillText(i?el('rightCaption').textContent:pic.alt,x,71);g.drawImage(img,x+600-w/2,121+800-h/2,w,h)
+ }
+ a.toBlob(b=>{const url=URL.createObjectURL(b),link=document.createElement('a');link.href=url;link.download='Nathan-Argyle-24.'+v.value+(local?'-photo':'-guide')+'.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),15000)})
+}
+</script>
+</body></html>

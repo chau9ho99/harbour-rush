@@ -145,3 +145,7 @@
 - Retire cyclic allocation across the two pavements, junction returns, overhead blades, arcade walls and shoe shops. Names recur only on different streets, with a minimum observed separation of 158.11 m. Preserve the old handmade fascia designs and use a shared baked lettering atlas for the new addresses. The mix is artistic, not a tenancy survey.
 - Remove the six redundant branch signs over Nathan Road and an older pasted window behind the western return at Argyle Centre. Check both the fascia and the room assignment. The fitted room count is 605. Inspect the pre-culling scene inventory with tools/streets22.
 - The original 21.9 layout had 333 conflicting brand/segment pairs. The updated build has 0 across 63 sections and 1,176 locations. The 69 Men Wah installations become one shop on Sai Yeung Choi Street South. Doubled faces, landmark components and wayfinding have explicit counting rules in the tool notes.
+
+## Archived 22.4 captures
+
+The last 22.4 HTML is in downloads/Harbour-Rush-22.4-index.zip and bundled with its assets in downloads/Harbour-Rush-22.4.zip. The Pages response matched commit b5a97ef and SHA-256 0979e259c36cbc7919b22db0d4533e8eeb55ab23969575ed256bfcd0ed56cbe0 for all three capture sizes. In screenshots/iteration-22, exact-opening.png, opening-wide.png and opening-mobile.png are browser captures. The left panel in side-by-side.png is a drawing of the visible reference composition. The reference JPG was unavailable in the workspace. before-after.png shows the two actual game openings.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="21.6.0-mongkok"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Harbour Rush — Hong Kong</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="21.7.0-mongkok"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Harbour Rush — Hong Kong</title>
 <style>
 *{box-sizing:border-box}body{font-variant-numeric:tabular-nums;margin:0;background:#121427;color:white;overflow:hidden;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hud{z-index:2}#loading{position:absolute;top:48%;width:100%;text-align:center;font-weight:bold;letter-spacing:normal;color:#ffdb54}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -5330,8 +5330,8 @@ function rackArt21(){
     label('0'+(j+1)+'    /    S P O R T',65,112,85,10)
  });
  // Dense runs of smaller packs behind the individually modelled items.
- for(let j=0;j<16;j++)card(48+j,()=>{
-    const paper=j>=12,pack=j<6,slots=paper?13:8;
+ for(let j=0;j<12;j++)card(48+j,()=>{
+    const paper=j>=10,pack=j<6,slots=paper?13:8;
     fill(0,0,128,128,pack?'#271616':'#817065');
     for(let i=0;i<slots;i++){
        const w=124/slots,h=paper?70+rand()*42:79+rand()*24;
@@ -5340,6 +5340,36 @@ function rackArt21(){
     }
     fill(0,115,128,11,ivory);
     for(let i=0;i<3;i++){fill(5+i*41,116,14,8,'#ffd22c');fill(7+i*41,118,9,3,'#9f2319')}
+ });
+ card(60,()=>{
+   fill(0,0,128,128,'#342e34');fill(0,0,128,23,'#b58449');
+   label('DIRECTORY',64,12,92,13);
+   for(let j=0;j<6;j++){
+      const y=33+16*j;label((6-j)+'/F',19,y,20,11);
+      label(['OFFICES','CLINIC','STUDIO','GALLERY','SPORT','MALL'][j],74,y,69,8);
+      fill(9,y+7,110,1,'#b2926e')
+   }
+ });
+ for(let j=0;j<2;j++)card(61+j,()=>{
+   fill(0,0,128,128,j?'#491522':'#103d5e');
+   halo(65,61,75,j?'#fb5b28':'#1cbbc4');
+   oval(63,57,33,26,j?'#ffda94':'#b9dadb');
+   for(let k=0;k<15;k++){
+     const x=rand()*123,h=9+rand()*36;
+     fill(x,91-h,5+rand()*15,h,'#14182b');
+     for(let l=0;l<3;l++)fill(x+3,97-h+l*4,2,1,gold)
+   }
+   label(j?'SUNDOWN':'CITY LIGHTS',64,102,113,16,ivory,'Georgia');
+   label('M O N G   K O K',64,118,90,7)
+ });
+ card(63,()=>{
+   fill(0,0,128,128,'#141622');
+   for(let j=0;j<4;j++){
+     const y=18+31*j;
+     fill(3,y-14,122,30,j%2?'#761c1d':'#492c22');
+     label('0'+(j+1),17,y,25,19,gold);label((18+j)+':30',72,y,53,18,ivory);
+     fill(112,y-6,8,12,j===1?'#ffc85a':'#40cb6e')
+   }
  });
  return ss(c)
 }
@@ -5420,9 +5450,14 @@ function fittingMaterial21(){
 // Street shops. Depth coordinates increase from the back wall toward the kerb.
 // The shell stays in the city batches. Only fittings and glass use close-range bins.
 const fit21=[],egg21=new gr(.5,6,4);
-function room21(x,yaw,side,mid,face,bay,h,brand,tile,lot){
+function room21(cx,cz,yaw,width,h,brand,tile,lot){
+ // Aisles have the same depth on the cross streets. Only the frontage
+ // scales to fit the width left by the corner party wall.
+ const bay=7.2,k=width/bay,S=Math.sin(yaw),C=Math.cos(yaw);
+ const X=(u,d)=>cx+u*k*C+d*S,Z=(u,d)=>cz-u*k*S+d*C;
  const counter=tile===12, gold=tile===13, tech=tile===1, food=tile===6||tile===3;
  const books=tile===19,beauty=tile===18, grocery=tile===0, optical=tile===14;
+ const cinema=tile===16,lobby=cinema||tile===17||tile===11;
  const specialist=gold||counter||food||optical;
  const fast=[9,11,12,15,16,17,18,19].includes(brand);
  const tea=brand===15||brand===39||brand===14;
@@ -5431,8 +5466,11 @@ function room21(x,yaw,side,mid,face,bay,h,brand,tile,lot){
  const tone=gold?0xffce78:food?0xffdb9e:brand===4?0xffd3ed:0xd5faff;
  const accent=({0:0xc65717,3:0x15356f,4:0xcd1863,5:0xd66520,6:0x018d96,7:0x99112d,8:0x117536,9:0xab1422,11:0xe76a1a,13:0x166446,14:0x16495b,16:0x403336,17:0xb31c1f,18:0x855425,19:0xd70621,20:0x186542,24:0x8f1124,25:0x473228,26:0x211921,28:0x0c6044,30:0x124a91})[brand]||(counter||food?0xa1131e:tech?0x163574:0x326281);
  const half=bay/2,entry=brand===9?1.94:gold?1.12:brand===6?-1.03:brand===4?.63:counter?.14:lot%3===1?-.53:0;
- const point=(u,y,d,w,t,z,col,id=1150,a=0,geo=nl)=>E(face(d),y,mid+side*u,w,t,z,col,id,yaw+a,geo);
- const box=point, panel=(u,y,d,w,t,id)=>Ti(face(d),y,mid+side*u,w,t,id,yaw);
+ const point=(u,y,d,w,t,z,col,id=1150,a=0,geo=nl)=>{
+   const turn=Math.abs(a)>1.3;
+   E(X(u,d),y,Z(u,d),turn?w:w*k,t,turn?z*k:z,col,id,yaw+a,geo)
+ };
+ const box=point, panel=(u,y,d,w,t,id)=>Ti(X(u,d),y,Z(u,d),w*k,t,id,yaw);
  const wall=food?0xa08162:gold?0xb99a70:0xc5c4c2;
  // A 5.3 m deep shell, wall returns and a tiled floor visible past the doors.
  box(0,.181,-1.46,bay,.16,5.42,food?0x8d7466:gold?0x9a8170:0xa3abb2,1151);
@@ -5462,12 +5500,12 @@ function room21(x,yaw,side,mid,face,bay,h,brand,tile,lot){
  box(entry,.25,1.287,1.98,.035,.103,0xe5d1a1,912);
  box(entry,1.452,.479,.031,2.31,.051,metal,912);
  fit21.push(glass=>{
-   const pane=(u,y,d,w,t)=>E(face(d),y,mid+side*u,w,t,1,0xffffff,0,yaw,vl,glass);
+   const pane=(u,y,d,w,t)=>E(X(u,d),y,Z(u,d),w*k,t,1,0xffffff,0,yaw,vl,glass);
    const orb=(u,y,d,w,t,z,c,id=1154,a=0)=>point(u,y,d,w,t,z,c,id,a,egg21);
    const small=(u,y,d,w,t,z,c,id=1154,a=0)=>point(u,y,d,w,t,z,c,id,a);
    const card=(u,y,d,w,t,key,a=0,depth=.022)=>small(u,y,d,w,t,depth,0x484348,1200+key,a);
    const horizontal=new An().setFromAxisAngle(as,yaw).multiply(new An().setFromAxisAngle(Ie(1,0,0),-Math.PI/2));
-   const shadow=(u,d,w,z)=>E(face(d),.269,mid+side*u,w,z,1,0xffffff,1,horizontal,vl,glass);
+   const shadow=(u,d,w,z)=>E(X(u,d),.269,Z(u,d),w*k,z,1,0xffffff,1,horizontal,vl,glass);
    const skin=[0xbe8162,0xe2a781,0xc78e69,0xdca881][lot%4];
    function clerk(u,d,shirt,flip=1,sitting=false){
       shadow(u,d+.045,.931,.693);
@@ -5535,7 +5573,39 @@ function room21(x,yaw,side,mid,face,bay,h,brand,tile,lot){
         for(let sign of [-1,1])small(u+.234*sign,(h+2.389)*.5,1.11,.009,h-2.389,.011,metal)
       }
    }
-   if(counter){
+   if(lobby){
+     // Commercial building and theatre lobbies. Keep a clear path from the
+     // door to the lifts and move the box office back behind the glazing.
+     const frame=cinema?0x791d21:0x595650;
+     box(0,1.615,-3.817,bay-.201,2.751,.404,frame,1156);
+     for(const side of [-1,1]){
+       const u=side*1.347;
+       box(u,1.486,-3.506,1.907,2.454,.274,0x222129);
+       for(let j of [-1,1])box(u+j*.414,1.432,-3.361,.812,2.332,.106,cinema?0x42424a:0xa7a49b,1157);
+       small(u,2.77,-3.467,.441,.155,.204,0x171822);
+       small(u-.073*side,2.767,-3.349,.061,.083,.046,0xf3ba64,1153);
+       small(u+.068*side,2.767,-3.349,.067,.055,.045,0xf3ba64,1153);
+       small(u+side,1.444,-3.538,.166,.453,.154,0x333338);
+       small(u+side,1.543,-3.449,.076,.064,.064,tone,1153);
+     }
+     shadow(-1.974,-.21,2.877,1.538);
+     box(-1.974,.803,-.21,2.267,1.073,.826,frame,1156);
+     box(-1.974,1.329,-.21,2.328,.093,.874,0xbbad9e,1157);
+     small(-1.974,1.161,.227,2.263,.036,.059,tone,1153);
+     small(-2.145,1.543,-.168,.431,.324,.062,0x292935);
+     clerk(-2.029,-1.178,0x34343e,-1);
+     if(cinema){
+       for(let j=0;j<2;j++)card(-2.54+1.113*j,2.505,-1.038,1.073,.537,63);
+       pane(-1.987,2.047,.173,2.18,1.474)
+     }
+     for(let i=0;i<2;i++){
+       const u=1.594+i*.933;
+       small(u,1.46,-.571,.081,2.377,.105,metal,1157);
+       small(u,.319,-.571,.591,.102,.592,metal);
+       small(u,1.674,-.478,.929,1.471,.154,0x292421);
+       card(u,1.674,-.371,.854,1.38,cinema?62-i:60+i)
+     }
+   }else if(counter){
      shadow(-2.15,-.12,2.775,1.382);
      shadow(1.86,-1.198,3.669,1.785);
      for(let a=0;a<2;a++){
@@ -5684,7 +5754,7 @@ function room21(x,yaw,side,mid,face,bay,h,brand,tile,lot){
        }else{
          box(u,1.56,d-.237,w,1.013,.134,0x846e5c,1156);
          small(u,.717,d+.427,w*.944,.447,.041,0x3c3032,1156);
-         const strip=books?61:beauty?54+lot%6:48+lot%6;
+         const strip=books?59:beauty?54+lot%6:48+lot%6;
          if(beauty){
            small(u,.724,d+.452,w*.91,.411,.026,0xe5e3d5);
            for(let k=-1;k<=1;k++)card(u+k*w*.26,.724,d+.484,Math.min(.41,w*.24),.383,32+(k+lot+1)%4)
@@ -5712,7 +5782,7 @@ function room21(x,yaw,side,mid,face,bay,h,brand,tile,lot){
        for(let k=0;k<4;k++){
           small(wallU-s*.175,.727+k*.502,-2.41,.59,.056,2.71,tone,1153);
           for(let j of [-1,1]){
-            const key=books?60+(lot+k)%4:tech?36+(lot+k)%4:(beauty?54:48)+(j+k+lot+1)%6;
+            const key=books?58+(lot+k)%2:tech?36+(lot+k)%4:(beauty?54:48)+(j+k+lot+1)%(beauty?4:6);
             card(wallU-s*.307,.975+k*.502,-2.41+j*.656,1.29,.445,key,-s*Math.PI/2,.191);
           }
        }
@@ -5722,7 +5792,7 @@ function room21(x,yaw,side,mid,face,bay,h,brand,tile,lot){
      box(aisle,.688,-2.813,1.18,.851,1.409,tech?0x77706b:accent);
      box(aisle,1.139,-2.813,1.24,.087,1.519,0xf0ebea);
      for(let j of [-1,0,1]){
-       const key=tech?36+lot%4:books?60+lot%4:(beauty?54:48)+(j+lot+1)%6;
+       const key=tech?36+lot%4:books?58+lot%2:(beauty?54:48)+(j+lot+1)%(beauty?4:6);
        card(aisle,1.384,-2.705+j*.445,1.16,.418,key,0,.372);
      }
      small(aisle,1.845,-2.647,.036,.582,.03,metal);
@@ -5845,10 +5915,16 @@ function district14(lights){
     const H=tower?63+37*rnd():21+24*rnd(),age=(k*5+(side>0?3:0)+7)%8;
     lots8.push([axis,-z,side,span,tower,k,H,k%16]);
     const mx=outer+side*thick/2;
-    const open21=(x===0||x===60||x===120)&&b>0&&thick>5.1;
+    const open21=z> -450&&z<103&&thick>5.1&&!(x===179&&b===3);
+    const arcade17=dir=>dir>0&&b===1&&(x===60&&side<0||x===120&&side>0||x===179&&side<0);
+    const return21=dir=>open21&&!arcade17(dir)&&thick>10.54&&
+        (dir<0?j===0&&b>0:j===count-1&&b<4);
     const cut=open21?3.66:0;
     E(mx,(H+cut)/2,z,thick,H-cut,span-.045,0xffffff,tower?637+k%3:670+age);
-    if(open21)E(mx+side*2.09,1.83,z,thick-4.18,3.66,span-.05,dark);
+    if(open21){
+      const n=return21(-1)?4.21:0,s=return21(1)?4.21:0;
+      E(mx+side*2.09,1.83,z+(n-s)/2,thick-4.18,3.66,span-n-s-.05,dark)
+    }
     E(mx,H+.25,z,thick+.08,.56,span,al);
     E(mx,H+1.55,z,6,3,5,0x647176);
     // A threshold, recessed window, folding door tracks, services bay and
@@ -5859,7 +5935,10 @@ function district14(lights){
     }else E(outer-side*.15,2.86,z,.52,5.72,span-.06,dark);
     for(const q of [-1,1]){
       const at=z+span*q*.247,w=span*.483,lot=(k+j+(q===1?1:0)+index*3+2*b)%10;
-      if(x===120&&side<0&&at< -385&&at> -422)continue;
+      if(x===120&&side<0&&at< -385&&at> -422){
+        if(open21)E(outer,1.83,at,.21,3.66,w+.28,dark);
+        continue
+      }
       if(x===179&&b===3)continue;
       const label16=fronts16.findIndex(([road,dir,spot])=>x===road&&side===dir&&Math.abs(at-spot)<span*.248);
       // The following five bays have their own individually fitted entrances.
@@ -5890,7 +5969,7 @@ function district14(lights){
       const lintel=3.12+(lot%4)*.136;
       const sx=face(.49);
       const fitted=open21&&!quiet&&!food;
-      if(fitted)room21(x,yaw,side,mid,face,bay,lintel,match[0],tile,lot);
+      if(fitted)room21(outer,mid,yaw,bay,lintel,match[0],tile,lot);
       else Ti(sx,lintel*.5+.11,mid,bay-.04,lintel-.22,window19(tile),yaw);
       if(open21){
         E(face(.113),(lintel+3.68)*.5,at,.525,3.68-lintel,w+.25,dark);
@@ -5973,7 +6052,34 @@ function district14(lights){
     for(const dir of [-1,1])if(dir<0?j===0:j===count-1){
       const edge=z+dir*span/2;
       // The new returns replace the ordinary shops at these two corners.
-      if(dir>0&&b===1&&(x===60&&side<0||x===120&&side>0||x===179&&side<0))continue;
+      if(arcade17(dir))continue;
+      if(return21(dir)){
+        // Keep perpendicular rooms clear of the last bay facing the avenue.
+        // A short louvred service wall closes the end of that bay.
+        // Adjacent tenement cores overlap by 20 cm. Stop fittings on the centreline.
+        const reserve=4.31,rest=thick-reserve-.10,end=outer+side*reserve*.5;
+        const turns=Math.max(1,Math.round(rest/7.18));
+        const width=rest/turns,angle=dir===1?0:pi;
+        E(mx,4.394,edge,thick,2.138,.33,dark);
+        E(end,1.69,edge,reserve,3.39,.331,0x43494a,912);
+        E(end,1.604,edge+dir*.196,2.94,2.731,.167,0x151f28,912);
+        Ti(end,1.542,edge+dir*.321,2.698,2.59,909,angle);
+        E(end,3.026,edge+dir*.551,3.24,.074,.856,al,912);
+        E(end,2.958,edge+dir*.762,1.664,.047,.104,cream,100);
+        for(let u=0;u<turns;u++){
+          const m=outer+side*(reserve+width*(u+.5));
+          const order=(index+(side<0?-1:0))*5+(side<0?turns+2-u:u);
+          const shop=allocation19((dir===1?b:b-1)===1?6:5,order+b*5+dir*2);
+          room21(m,edge,angle,width-.024,3.358,shop[0],shop[1],(k+u*3)%10);
+          const head=shop[0]===3?1.842:1.22;
+          E(m,3.488+head/2,edge+dir*.911,width-.079,head+.094,1.133,0x302c2c,912);
+          Ti(m,3.488+head/2,edge+dir*1.508,width-.153,head,1000+shop[0],angle);
+          E(m,3.402,edge+dir*1.248,width-.051,.159,1.625,al,912);
+          E(m,.168,edge+dir*1.191,width-.037,.146,.296,dark);
+        }
+        lights.push([mx+side*reserve*.5,edge+dir*2.6,8,6,'#efc99a']);
+        continue
+      }
       E(mx,2.7,edge,thick,5.4,.28,dark);
       const bays=Math.max(1,Math.round(thick/7.3));
       const yaw=dir<0?pi:0;

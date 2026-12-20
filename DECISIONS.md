@@ -120,3 +120,4 @@
 - Cut the ground storey back on the three race avenues. Build floors, ceilings, inset entry doors, display cases, shelving, lighting and staff behind a separate reflective window layer. Distance-bin the small fittings and skip them in the road mirror.
 - Check the 31 requested fascia tiles plus four retained designs when painting the atlases. Put the large arches above the rain hood, use the pink Sa Sa and yellow Café de Coral variants, and improve the bank emblems and backlit lettering.
 - Share one procedurally drawn 1024px goods atlas across the 3D cabinets, products, menu panels and ATMs. Project the opposite storefront into the glazing and batch contact shade with the windows.
+- Extend the rooms around street corners. Leave 4.31 m for the last shop on the avenue and trim 10 cm from each side of the shared building line. Use separate ticket halls and lift lobbies in commercial buildings.

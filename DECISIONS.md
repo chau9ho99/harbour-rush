@@ -123,3 +123,9 @@
 - Extend the rooms around street corners. Leave 4.31 m for the last shop on the avenue and trim 10 cm from each side of the shared building line. Use separate ticket halls and lift lobbies in commercial buildings.
 - Size the close-range GPU instance buffers to the largest neighbourhood instead of all 580 shops. Cull fittings behind the side walls and skip untouched GPU slots. Three matched street views were pixel-identical after culling.
 - Reuse the trainer mesh from the existing shoe district, combine its upper and sole into one instanced draw, and open the sixteen shop entrances behind the original Fa Yuen signs and street ledges.
+
+## 22.1 · Nathan Road at Argyle Street
+
+- The start line moves 154 m around the existing loop. The map, traffic, bend advice and reservation distances use the new origin. Both cars line up in the northbound carriageway. The first camera looks across the junction from the opposite kerb and returns to the taxi during the countdown.
+- A curved corner with its own unwrapped wall, fascia, condenser boxes, spandrels and podium replaces two ordinary parcels. The traffic island, crossing and yellow box are world geometry and surface markings. The camera also sees this building when driving.
+- The previously staged five historic entrances are retained. Compare the first rendered browser frame with the previous launch in screenshots/iteration-22. The original user photograph is not distributed.

@@ -149,3 +149,7 @@
 ## Archived 22.4 captures
 
 The last 22.4 HTML is in downloads/Harbour-Rush-22.4-index.zip and bundled with its assets in downloads/Harbour-Rush-22.4.zip. The Pages response matched commit b5a97ef and SHA-256 0979e259c36cbc7919b22db0d4533e8eeb55ab23969575ed256bfcd0ed56cbe0 for all three capture sizes. In screenshots/iteration-22, exact-opening.png, opening-wide.png and opening-mobile.png are browser captures. The left panel in side-by-side.png is a drawing of the visible reference composition. The reference JPG was unavailable in the workspace. before-after.png shows the two actual game openings.
+
+### 23.1 · 旺角飛車
+
+The menu orbits the rendered red taxi while the simulation waits at the original grid. Both title controls share the existing race and free-roam transitions. The first three seconds of the race still include the street-level view of the curved corner. The title lettering uses original vector paths. Portrait controls now fit the usable width. Run `node tests/menu-23.cjs` with Chromium and playwright-core for desktop and emulated phone checks, including steering while accelerating.

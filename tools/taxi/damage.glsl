@@ -3,7 +3,7 @@ vec3 rest=rest25;
 // Keep the door legend on the pressed metal at any deformation depth.
 // Project from rest coordinates so a bent door cannot swallow a flat decal.
 if(abs(rest.x)>.74&&abs(rest.z)<.91&&rest.y>.51&&rest.y<.78){
-    if(ink.a==40.)discard;
+    if(abs(ink.a-40.)<.5)discard;
     if(kind==1.){
         bool badge=rest.z>0.;
         vec2 lettering=badge?vec2(.5-sign(rest.x)*(rest.z-.49)/.116,(rest.y-.638)/.116):
@@ -28,7 +28,7 @@ if(power25>.035&&rest.y<1.03&&(end25||abs(rest.x)>.705)){
     float level=end25?.36+.103*p:.591;
     vec2 pos=vec2(.452+(across25-cx25)/scale,.495+(rest.y-level)/(.346+.223*p));
     float patchWeight=smoothstep(.0,.085,min(min(pos.x,pos.y),min(1.-pos.x,1.-pos.y)));
-    if(patchWeight>0.&&(kind==1.||kind==9.||kind==2.||ink.a==40.)){
+    if(patchWeight>0.&&(kind==1.||kind==9.||kind==2.||abs(ink.a-40.)<.5)){
       vec2 coords=vec2(pos.x,pos.y*.5);
       vec3 relief=texture2D(scars25,coords+vec2(0.,.5)).rgb;
       wear25=texture2D(scars25,coords).rgb*patchWeight;

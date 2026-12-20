@@ -34,3 +34,20 @@ The build script reads the preserved 24.4 boundary from Git. Run it with the rou
 The studio tests combine bumper and door scrapes for inspection. Browser captures inject one contact at a time through the same collision handler as gameplay. Tests also approach a stationary traffic car in both directions using the game resolver. The recorded travel is the largest vertex displacement in metres within a region. The close side camera pulls back slightly to keep the whole car in frame.
 
 Repeated hits on one panel share a weighted contact centre. A deep dent can visibly stretch the door strip. The printed taxi legend follows the surface in the game. The studio uses simpler applied lettering. Glass fractures are authored branching lines. The shading and geometry approximate damage without a structural crash simulation. Heavy variants and wet night are next.
+
+## Round 3 · 25.3.0-crown
+
+The front and rear now have separate folding zones. A tagged beam detaches at the impacted end with the front plate and fog lamps still attached. Glass projection uses the rest mesh. Steering and wheel animation remain independent. The driver and passengers are never part of the deformation. The travelling cloud uses up to 9 instanced camera-facing patches on mobile and 16 on desktop. The existing transient impact batch carries up to 25 or 44 hot metal fragments respectively.
+
+The lamp code derives two time-dependent voltages from front damage. Those same values gate the lens, halo, fog lights and road illumination. A hard hit to one corner at 75% can leave one beam working. At 100% front damage both fail after the flicker. The side, rear and undamaged checks leave both headlights working.
+
+```sh
+blender -b --factory-startup -t 2 --python-exit-code 1 -P tools/taxi/crown.py -- --views crush --width 1000 --samples 24
+python tools/taxi/gen25.py 3
+node tools/taxi/check25.cjs index.html
+node tools/taxi/capture.cjs index.html /tmp/harbour-review front0 front25 front50 front75 front100 flash100 impact100 side100 rear100 m-chase100
+```
+
+The game checks include the six-contact sequence, separate traffic strikes from the front and rear, spark expiry, timing of the headlight flashes and minimum bumper clearance in model space. Screenshots at 164 and 234 milliseconds show the transition. Lighting and sparks are time dependent. The game does not require the gallery or Blender files at run time.
+
+Remaining issues include the overly smooth crushed metal and stretching in the painted crease. The bumper end sags in place without swinging. The lamps and glass keep their original geometry under the fractured surfaces. The studio plume is a Cycles volume while the real-time plume is a small set of overlapping sprites. Smoke can look too soft at some angles. The minimum clearance measurement does not include suspension dive. Wet-night proof and final material polish remain.

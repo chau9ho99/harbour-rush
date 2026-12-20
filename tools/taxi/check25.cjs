@@ -35,6 +35,25 @@ function rows(){
     zn.push(other);zy();log(f>0?'traffic front':'traffic rear');zn.length=0;
   }
   zn.push(...saved);
+  // Optical and transient effects share the clock used by gameplay.
+  Gm(Pt(0,-2.24));sn=1;
+  J0(1/.019,1,I.x+.42,I.z-2.25,0,-1);
+  const lamps=[];let maxBurst=0;
+  const root=si.high.children[0].geometry;
+  const n0=root.attributes.position.array,section=root.attributes.section25.array;
+  let low=1e9;
+  for(let k=0;k<48;k++){
+    sn=1+k/30;
+    Xy();updateCoat();
+    if(Ls.count>maxBurst)maxBurst=Ls.count;
+    if([0,2,5,6,11,20,27,34,47].includes(k))lamps.push([k,...Yo.beams25.value.toArray()]);
+  }
+  for(let j=0;j<section.length;j++)if(section[j]===1||section[j]===5)low=Math.min(low,n0[3*j+1]);
+  if(maxBurst<1||maxBurst>(rm?25:44)||Ls.count!==0||low<=0)throw Error('Effects geometry or limit');
+  if(Yo.beams25.value.x||Yo.beams25.value.y||!lamps.some(([k,left,right])=>Math.abs(left-right)>.28))throw Error('Voltage sequence');
+  Gm(Pt(0,-2.24));updateCoat();
+  if(Yo.beams25.value.x!==1||Yo.beams25.value.y!==1)throw Error('Lamp reset');
+  trace.push({name:'Optical timing, 30 ticks per second',lamps,maxBurst,expired:Ls.count===0,lowestBumper:low});
   return trace
 }
 (async()=>{

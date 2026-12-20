@@ -243,16 +243,24 @@ for s in [-1,1]:
         if front:
             box(x,.684,-2.357,.294,.125,.014,low)
             for i in range(9):box(x-.155+i*.037,.682,-2.367,.006,.151,.006,lamp)
+            part=5
             box(side*.614,.302,-2.332,.183,.061,.019,low)
+            part=0
         else:
             box(x,.689,2.36,.307,.058,.016,tail)
             box(side*.439,.615,2.362,.098,.038,.015,lamp)
             for yy in [.646,.727]:box(x,yy,2.37,.318,.008,.009,ruby)
         box(side*.756,.679,s*2.278,.097,.177 if front else .068,.151,amber,.018)
+    part=5 if front else 0
     y=.355 if front else .678
     z=s*(2.37 if front else 2.365)
     box(0,y,z-s*.018,.536,.141,.034,dark,.011)
     decal([(s*x,h+y,z+s*.001) for x,h in [(-.257,-.055),(.257,-.055),(.257,.055),(-.257,.055)]],(2,2 if front else 114,508,108))
+part=0
+# Recessed crossmember behind the detachable beam.
+for s in [-1,1]:
+    box(0,.397,s*2.157,1.435,.245,.072,gap,.019)
+    for j in range(5):box(0,.315+j*.034,s*2.199,1.276,.011,.023,dash)
 box(0,.67,-2.324,.746,.231,.068,chrome,.024)
 box(0,.667,-2.357,.716,.203,.034,gap)
 for i in range(6):box(0,.585+i*.033,-2.382,.695,.009,.015,chrome)

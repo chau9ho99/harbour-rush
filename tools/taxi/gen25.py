@@ -40,7 +40,7 @@ def cut(start,end,content):
  global s
  a=s.index(start);b=s.index(end,a)
  s=s[:a]+content+s[b:]
-damage=read('impact25.js').replace("PANEL_BAKE_25",enc('panel-bake.png')).replace("FRACTURE_MAP_25",enc('fracture.png')).replace("SHADING_25",read('damage.glsl')).replace("FINISH_25",read('finish.glsl'))
+damage=read('impact25.js').replace("PANEL_BAKE_25",enc('panel-bake.png')).replace("FRACTURE_MAP_25",enc('fracture.png')).replace("SHADING_25",read('damage.glsl')).replace("FINISH_25",read('finish.glsl')).replace('FRACTURE_25',read('screen.glsl'))
 cut('var Dm={value:new ye},kh=jh();','si.high.children[0].material=kh;',damage+'\nvar kh=jh();kh.uniforms={...wm};')
 rep("for(Dm.value.set(ks,nd);ns.length", "for(;ns.length")
 rep('return ()=>{}\n}\nfitFleet(fleetPart(', 'return rigDamage25()\n}\nfitFleet(fleetPart(')
@@ -50,6 +50,20 @@ rep('nd=ks&&nd!==e?0:e,ks=ze(ks+n*.019,.08,1)','nd=e,ks=panelImpact25(n,e,t,i,nx
 rep('J0(Math.abs(I.v),1,I.x,I.z);','J0(Math.abs(I.v),1,I.x,I.z,0,I.z<lo?1:-1);')
 rep('J0(L,W,I.x+z*g+W*.71*x,I.z-z*x+W*.71*g)','J0(L,W,I.x+z*g+(C?W*.71:ze(-m,-.64,.64))*x,I.z-z*x+(C?W*.71:ze(-m,-.64,.64))*g,-P,-T)')
 rep('Math.ceil(ks*100)','Math.ceil(ks*100-.00001)')
+
+# One shared current drives both the local lens and the projected headlight.
+rep('Yo={night:Gs,','Yo={beams25:{value:new ye(1,1)},night:Gs,')
+rep('uniform vec3 car;varying vec3 p;', 'uniform vec2 beams25;uniform vec3 car;varying vec3 p;')
+rep('float beam9=abs(b-.69-.047*a);','''float voltage25=mix(beams25.x,beams25.y,smoothstep(-.77,.77,dot(d,vec2(-f.y,f.x))));
+ float beam9=abs(b-.69-.047*a);''')
+rep('hot9*(.199+.17*fine+.15*wet);','voltage25*hot9*(.199+.17*fine+.15*wet);')
+rep('vec3(.58,.57,.54)*smoothstep(2.,5.,a)','vec3(.58,.57,.54)*voltage25*smoothstep(2.,5.,a)')
+cut('function Gy(n,e,t,i){','var Ho=Ml(',read('heavy25.js')+'\nfunction Gy(n,e,t,i){spark25(n,e,t,i)}')
+rep('s=n%5===0;Ff.set','s=n%9===0;Ff.set')
+rep('s?.067:et(.337,.013+Ff.length()*.02)','s?.045:et(.231,.017+Ff.length()*.021)')
+rep('s?.047:.015,o*r,s?.043:.015','s?.022:.009,o*r,s?.026:.009')
+rep('s?5252400:n%2?16758318:16773537','s?5856603:r>.81?16775883:r>.41?16756012:16730124')
+rep('J0(Math.abs(I.v),1,I.x,I.z,0,I.z<lo?1:-1);','J0(Math.abs(I.v),1,I.x,I.z+(I.z<lo?1:-1)*2.23,0,I.z<lo?1:-1);')
 
 # End build
 P('index.html').write_text(s)

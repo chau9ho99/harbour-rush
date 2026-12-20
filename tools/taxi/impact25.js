@@ -13,6 +13,7 @@ function panelImpact25(force,side,x,z,normalX=x-I.x,normalZ=z-I.z){
  const offset=panel<2?ze(dx*C+dz*S,-.63,.63):ze(-dx*S+dz*C,-1.53,1.52);
  const before=damage25[panel],extra=Math.min(1-before,Math.max(.08,force*.019));
  if(extra>0){
+   if(panel===0)ignition25=sn;
    centre25[panel]=(before*centre25[panel]+extra*offset)/(before+extra);
    damage25[panel]=before+extra;
    revision25++;
@@ -26,7 +27,8 @@ function map25(src){
 }
 function rigDamage25(){
  const panels=map25('PANEL_BAKE_25'),cracks=map25('FRACTURE_MAP_25');
- const uniforms={h25:{value:damage25},offset25:{value:centre25},scars25:{value:panels},shards25:{value:cracks}};
+ const advanceEffects=strain25();
+ const uniforms={beams25:Yo.beams25,h25:{value:damage25},offset25:{value:centre25},scars25:{value:panels},shards25:{value:cracks}};
  const pieces=si.high.children.slice(0,2).map((obj,i)=>{
    // Traffic uses the source template. Give only the player's cab writable vertices.
    const geo=obj.geometry=obj.geometry.clone(),a=geo.attributes;
@@ -35,14 +37,16 @@ function rigDamage25(){
    const mat=obj.material=i?jh(true):kh;
    mat.uniforms={...mat.uniforms,...uniforms};
    mat.vertexShader='attribute vec3 factory25;varying vec3 rest25;\n'+mat.vertexShader.replace('void main(){','void main(){rest25=factory25;');
-   mat.fragmentShader='varying vec3 rest25;uniform vec4 h25,offset25;uniform sampler2D scars25,shards25;\n'+mat.fragmentShader;
+   mat.fragmentShader='varying vec3 rest25;uniform vec2 beams25;uniform vec4 h25,offset25;uniform sampler2D scars25,shards25;\n'+mat.fragmentShader;
    if(!i)mat.fragmentShader=mat.fragmentShader.replace('vec2 coord=vec2(local.z',`
 SHADING_25
     vec2 coord=vec2(local.z`).replace('gl_FragColor=vec4(haze(c,wp),alpha);',`
 FINISH_25
     gl_FragColor=vec4(haze(c,wp),alpha);`);
    if(i)mat.fragmentShader=mat.fragmentShader.replace('c=base*.64+refl*(.72+f*.53)','c=vec3(.046,.091,.122)+refl*(.45+f*.43)').replace('alpha*.84+.05','alpha*.62+.05');
-   // SCREEN_25
+   if(i)mat.fragmentShader=mat.fragmentShader.replace('gl_FragColor=vec4(haze(c,wp),alpha);',`
+FRACTURE_25
+gl_FragColor=vec4(haze(c,wp),alpha);`);
    return {geo,normal,rest,group:a.section25.array}
  });
  let last=-1;
@@ -51,7 +55,7 @@ FINISH_25
     last=revision25;
     for(const piece of pieces)press25(piece)
    }
-   // LATE_EFFECTS_25
+   advanceEffects()
  }
 }
 function ramp25(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
@@ -72,7 +76,33 @@ function press25({geo,normal,rest,group}){
        Z-=f*crushLine;
        X-=.041*crush*q*ramp25(1.766,2.32,l);
        Y+=crush*centre*(.053*ramp25(.578,.821,y)*Math.exp(-((l-1.98)**2)/.026)-.045*ramp25(2.02,2.37,l));
-       // FOLDS_25
+       const bend=ramp25(.533,1,power)*(end?.704:1);
+       if(bend>0){
+         // The pressed bonnet rises between the radiator crossmember and cowl.
+         const dx=Math.abs(q),hit=.197+.803*Math.exp(-2.35*dx*dx);
+         const upper=ramp25(.54,.822,y)*(1-ramp25(.978,1.23,y));
+         const ridge=l-1.965-.083*q-.044*x;
+         const rib=Math.max(0,1-Math.abs(ridge)/.194);
+         const trough=Math.max(0,1-Math.abs(ridge+.182)/.125);
+         const buckle=(.221*rib-.060*trough+.039*(1-ramp25(.096,.351,Math.abs(q))))*upper*(1-.633*ramp25(.554,.836,Math.abs(x)));
+         const ahead=ramp25(1.61,2.356,l);
+         const loosen=(tag===1||tag===2||tag===5)?1:0;
+         Z-=f*bend*hit*(.273*ahead+.032*rib)*(1-.69*loosen);
+         X-=s*bend*hit*ahead*(.052+.026*Math.cos(32*y+4*q));
+         Y+=bend*hit*(buckle-.097*ahead+.024*upper*Math.cos(23*x+3*l))*ramp25(1.6,1.74,l);
+         if(loosen){
+           const latch=ramp25(-.7,.65,(a<0?-1:1)*x);
+           Y=Math.max(.043,y-.036*crush*centre-bend*(.193*latch-.027));
+           Z+=f*bend*(.062+.099*latch)*(1-.32*ramp25(.28,.54,y));
+           X+=bend*(a<0?-1:1)*.054*latch;
+           // The plate and fog lamps stay attached to the loose fascia.
+           if(tag===5){
+             const pin=Math.exp(-q*q*3.4);
+             Z=f*(l-(.043+.098*pin)*crush-.273*bend*hit*.31+bend*(.062+.099*latch)*(1-.32*ramp25(.28,.54,y))+(Math.abs(x)>.46?-.012:.022));
+           }
+         }
+       }
+
     }
     if(door>.065&&Math.abs(x)>.60&&Math.abs(z)<=1.6){
        const d=z-centre25[lat],v=y-.582-.061*d;

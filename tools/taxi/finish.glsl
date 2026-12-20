@@ -9,11 +9,17 @@ if(end25&&abs(rest.x)>.316&&abs(rest.x)<.835&&rest.y>.562&&rest.y<.79&&abs(rest.
     float sign25=sign(rest.x);
     vec2 lens=vec2((abs(rest.x)-.317)/.492,(rest.y-.548)/.258);
     float broken=smoothstep(.327,.54,power25)*(1.-smoothstep(.541,1.107,abs(cx25-sign25*.56)));
+    float split=texture2D(shards25,lens).g*broken;
     if(broken>.001){
-        float split=texture2D(shards25,lens).g;
         c=mix(c,c*vec3(.36,.303,.242),broken);
         c=mix(c,vec3(.025,.027,.032),smoothstep(.051,.284,split)*broken);
         c+=vec3(.642,.607,.524)*smoothstep(.369,.82,split)*broken;
     }
-    // SWITCH_LAMPS_25
+    if(rest.z<0.){
+        float power=rest.x>0.?beams25.y:beams25.x;
+        vec3 lensShade=vec3(.065,.079,.092)+vec3(.035,.041,.05)*abs(n.y)+vec3(.024,.022,.023)*step(.5,fract(rest.x*39.));
+        c=mix(lensShade+split*vec3(.46,.519,.586),c,power);
+    }
+
 }
+if(rest.z< -2.192&&rest.y<.562&&abs(ink.a-5.)<.5)c*=.036+.964*(rest.x>0.?beams25.y:beams25.x);

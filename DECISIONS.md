@@ -171,3 +171,7 @@ The sign audit now distinguishes the window and hardware materials from the lett
 Use separate paint masks for the refuge and the outside crossing approaches. Integrate the width of each stripe, diagonal and construction joint over the projected pixel. The old thin diagonals shimmered and broke into dots. The racing arrows appear as the countdown camera reaches chase height. The opening intersection now has a smaller island, a raised bus shelter, clearer station signage, a second row of corner tiles and an extended skyline behind the old building.
 
 For repeatability, the reference view uses the real first countdown camera (10.42, 1.63, −171.90), FOV 74.02°, with just the interface hidden. The title screen uses a separate live orbit so the taxi can be seen. The comparison guide derives from visual landmarks in the inline photo. The original JPEG was unavailable as a file.
+
+### 24.1 · Exit E and the north wing
+
+Remove the generic station at the northwest corner. A single entrance now owns its overhead fascia, white ceiling panels, stainless rails, wayfinding panels, map, steps and green cladding. The final stairwell recedes to an illustrated end panel. The interior is scenery. The projecting north wing wraps a strip of eleven storeys around the old blank corner with windows, metal sills, condenser brackets, external downpipes and the mezzanine directory. These details share the existing two corner batches. The release includes a front, side and oblique check of the exit, as well as the previous corner.

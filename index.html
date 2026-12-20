@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="21.8.0-mongkok"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Harbour Rush — Hong Kong</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="21.9.0-mongkok"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Harbour Rush — Hong Kong</title>
 <style>
 *{box-sizing:border-box}body{font-variant-numeric:tabular-nums;margin:0;background:#121427;color:white;overflow:hidden;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hud{z-index:2}#loading{position:absolute;top:48%;width:100%;text-align:center;font-weight:bold;letter-spacing:normal;color:#ffdb54}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -5433,6 +5433,12 @@ function fittingMaterial21(){
       mat*=.83+.24*smoothstep(-.35,.04,p.y);
       mat*=1.-.84*(1.-smoothstep(.016,.061,length(eye*vec2(.65,1.))));
       mat*=1.-.6*(1.-smoothstep(.007,.03,abs(p.y+.228-.21*x)))*(1.-smoothstep(.076,.122,x));
+   }else if(id==1167.){
+      if(st.x>1.5)mat=vec3(.95,.915,.87);
+      else{
+        if(local21.y>.103&&p.x>-.058&&p.x<.063&&fract(p.x*35.)<.33)mat=vec3(.97,.96,.92);
+        if(p.x<-.106)mat*=.78;
+      }
    }else if(id==1165.){
       mat*=.78+.21*cos(12.*p.y);
    }else if(id==1166.){
@@ -5448,10 +5454,48 @@ function fittingMaterial21(){
  }`})
 }
 
+ function shoeForm17(profile,sides=6){
+   let v=[],uv=[],f=[];
+   for(let i=0;i<profile.length;i++){
+      let [x,y,w,h]=profile[i];
+      for(let k=0;k<sides;k++){
+        let a=k*2*le/sides;
+        v.push(x,y+h*fe(a),w*ne(a));uv.push(i/(profile.length-1),k/sides);
+        if(i){
+           let n=i*sides+k,m=i*sides+(k+1)%sides;
+           f.push(n-sides,m-sides,n,n,m-sides,m)
+        }
+      }
+   }
+   const result=new kt();
+   result.setAttribute('position',new je(v,3));result.setAttribute('uv',new je(uv,2));
+   result.setIndex(f);result.computeVertexNormals();return result
+ }
+ const upper17=shoeForm17([[-.156,.063,0,0],[-.149,.072,.053,.059],[-.091,.061,.058,.044],[-.029,.087,.057,.068],[.024,.069,.057,.046],[.127,.051,.063,.029],[.184,.041,.033,.021],[.193,.041,0,0]]);
+ const sole17=shoeForm17([[-.162,.028,0,0],[-.159,.024,.052,.023],[-.024,.024,.067,.023],[.112,.024,.072,.023],[.188,.031,.047,.019],[.201,.038,0,0]]);
+ const choices17=[0xe5d9c7,0x2b3443,0xc94825,0x4482b0,0xa89677,0xeee6d8,0xe8a735];
+// The earlier Fa Yuen profiles also serve the fitting rooms. Make one
+// indexed pair of upper and sole so a rack of trainers takes a single draw.
+const trainer21=(()=>{
+ const g=new kt();
+ for(const name of ['position','normal','uv']){
+   const a=upper17.attributes[name],b=sole17.attributes[name];
+   const data=new Float32Array(a.array.length+b.array.length);
+   data.set(a.array);data.set(b.array,a.array.length);
+   if(name==='uv')for(let i=a.array.length;i<data.length;i+=2)data[i]+=2;
+   g.setAttribute(name,new je(data,a.itemSize))
+ }
+ const join=upper17.attributes.position.count;
+ g.setIndex([...upper17.index.array,...Array.from(sole17.index.array,x=>x+join)]);
+ return g
+})();
+
 // Street shops. Depth coordinates increase from the back wall toward the kerb.
 // The shell stays in the city batches. Only fittings and glass use close-range bins.
 const fit21=[],local21=[],egg21=new gr(.5,6,4);
-function room21(cx,cz,yaw,width,h,brand,tile,lot){
+function room21(cx,cz,yaw,width,h,brand,tile,lot,baySide=0){
+ const sport=tile===7,streetShoe=sport&&baySide!==0;
+ const arcade=baySide===2;
  // Aisles have the same depth on the cross streets. Only the frontage
  // scales to fit the width left by the corner party wall.
  const bay=7.2,k=width/bay,S=Math.sin(yaw),C=Math.cos(yaw);
@@ -5461,12 +5505,11 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot){
  const cinema=tile===16,lobby=cinema||tile===17||tile===11;
  const specialist=gold||counter||food||optical;
  const fast=[9,11,12,15,16,17,18,19].includes(brand);
- const tea=brand===15||brand===39||brand===14;
  const rx=brand===6||brand===3;
  const metal=gold?0x664d39:food?0x3d3028:rx?0x222731:0x45494e;
  const tone=gold?0xffce78:food?0xffdb9e:brand===4?0xffd3ed:0xd5faff;
  const accent=({0:0xc65717,3:0x15356f,4:0xcd1863,5:0xd66520,6:0x018d96,7:0x99112d,8:0x117536,9:0xab1422,11:0xe76a1a,13:0x166446,14:0x16495b,16:0x403336,17:0xb31c1f,18:0x855425,19:0xd70621,20:0x186542,24:0x8f1124,25:0x473228,26:0x211921,28:0x0c6044,30:0x124a91})[brand]||(counter||food?0xa1131e:tech?0x163574:0x326281);
- const half=bay/2,entry=brand===9?1.94:gold?1.12:brand===6?-1.03:brand===4?.63:counter?.14:lot%3===1?-.53:0;
+ const half=bay/2,entry=streetShoe?-baySide*2.88/k:arcade?0:brand===9?1.94:gold?1.12:brand===6?-1.03:brand===4?.63:counter?.14:lot%3===1?-.53:0;
  const point=(u,y,d,w,t,z,col,id=1150,a=0,geo=nl)=>{
    const turn=Math.abs(a)>1.3;
    E(X(u,d),y,Z(u,d),turn?w:w*k,t,turn?z*k:z,col,id,yaw+a,geo)
@@ -5491,9 +5534,11 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot){
    box(n,1.754,1.15,.043,2.55,.096,metal,912);
  }
  box(entry,2.687,.792,1.97,.104,.84,metal);
+ if(!baySide){
  box(0,h-.173,1.44,bay,.136,1.62,metal,912);
  box(0,h-.252,1.809,bay-.352,.021,.105,tone,1153);
  box(0,h-.156,2.251,bay,.185,.074,gold?metal:accent);
+ }
  // The transom is separate from the projecting hood. The centreline
  // of the side windows stays 70 cm forward of the doors.
  box(0,2.822,1.147,bay,.048,.083,metal,912);
@@ -5525,8 +5570,10 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot){
       orb(u,t+.764,d-.043,.311,.219,.321,0x20181b);
       if(flip<0)orb(u+.072,t+.672,d-.108,.209,.24,.196,0x24191d)
    }
+   const dish=({9:[1,0,2],11:[0,1,2],12:[0,2,3],13:[2,3,0],14:[2,3,1],15:[7,2,7],
+                16:[4,5,6],17:[6,5,4],18:[0,3,2],19:[0,1,2],38:[1,0,1],39:[2,3,7],66:[1,0,1]})[brand];
    const poster=(j)=>gold?16+(lot+j)%4:counter?22+(brand===28?1:0):
-     food?24+(j+(brand===16?4:brand===17?5:tea?2:lot))%8:tech?36+j%4:optical?17+j%2*2:32+j%4;
+     food?24+(dish?dish[j%3]:(j+lot)%4):tech?36+j%4:optical?17+j%2*2:32+j%4;
    for(const s of [-1,1]){
       const n=(s*half+entry+s)/2,w=half-entry*s-1;
       if(specialist){
@@ -5561,7 +5608,7 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot){
       }
       for(let d of [-2.44,-.535])small(s*.654,h-.135,d,.255,.05,.255,tone,1153);
       small(n,2.572,1.195,w-.061,.026,.031,accent);
-      for(let j=0;j<3;j++){
+      if(!baySide)for(let j=0;j<3;j++){
         const u=(j+.5)*s*bay/6;
         small(u,h-.249,2.05,.115,.031,.112,tone,1153)
       }
@@ -5685,6 +5732,57 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot){
        }
      }
      clerk(-1.345,-.635,0x211f24,-1)
+   }else if(sport){
+     const trainer=(u,y,d,index,a=0)=>{
+        const col=choices17[(index+lot+brand)%choices17.length];
+        point(u,y,d,1.07/k,1.07,1.07,col,1167,a,trainer21)
+     };
+     const stack=(u,y,d,width,depth,j)=>{
+       small(u,y,d,width,.18,depth,[0xd24b29,0x162d41,0x94522f,0xac9691][j%4]);
+       small(u,y+.065,d,width+.013,.045,depth+.023,0x333034);
+       small(u+.049,y-.025,d+depth*.5,.108,.058,.015,0xd8cebb)
+     };
+     // The main block retains its individual ledges and projecting boards.
+     // Its goods continue inside, past the end of the window display.
+     const wall=streetShoe?baySide:lot%2?1:-1;
+     const left=streetShoe?wall*1.397:wall*1.929;
+     const length=streetShoe?3.992:2.529;
+     const count=streetShoe?8:4;
+     box(left,1.474,.202,length,2.417,.21,0x33353a,1156);
+     for(let j=0;j<4;j++){
+       const y=.745+j*.497;
+       small(left,y,.495,length,.056,.521,0xa8adb6,1157);
+       small(left,y-.033,.707,length,.012,.044,tone,1153);
+       for(let i=0;i<count;i++){
+         const u=left+length*((i+.5)/count-.5);
+         trainer(u,y+.028,.516,i+3*j,.171*((i+j)%3-1));
+         if((i+j)%3===0)small(u-.036,y+.059,.767,.109,.089,.017,0xffc247)
+       }
+     }
+     box(left,.51,.537,length,.411,.48,0x2b2b2a);
+     if(!streetShoe)for(let i=0;i<5;i++)stack(left+.456*(i-2),.563,.747,.416,.233,i);
+     const stock=-wall*2.46;
+     box(stock,.783,-1.969,1.726,1.035,.78,0x53453e,1156);
+     box(stock,1.311,-1.969,1.811,.067,.825,0xa7a3a4,1157);
+     small(stock+.42,1.47,-1.944,.415,.253,.061,0x22232b);
+     for(let i=0;i<3;i++)card(stock+(i-1)*.744,2.157,-3.674,.713,1.35,44+(brand+i)%4);
+     shadow(stock,-1.969,2.15,1.612);
+     clerk(stock,-2.791,0x2a2833,-wall);
+     const island=wall*.38;
+     shadow(island,-1.687,2.41,1.939);
+     box(island,.572,-1.687,1.549,.612,1.167,0x423f3c,1156);
+     small(island,.902,-1.687,1.624,.071,1.227,0xf1e4d6);
+     for(let j=0;j<2;j++)for(let i=0;i<3;i++){
+        stack(island+(i-1)*.492,.454+j*.205,-1.03,.455,.346,i+j);
+        trainer(island+(i-1)*.475,.941,-1.484-j*.477,lot+i+j,.174-j*.6)
+     }
+     for(let j=0;j<4;j++)card(wall*3.265,1.601,-.751-j*.77,.721,1.726,44+(j+brand)%4,-wall*Math.PI/2);
+     for(let j=0;j<2;j++){
+       const face=-wall*3.412,d=.143-j*1.145;
+       small(face,1.685,d,.066,1.801,.938,metal);
+       card(face+wall*.058,1.685,d,.858,1.751,44+(j+brand+1)%4,wall*Math.PI/2);
+       small(face+wall*.102,2.606,d,.201,.041,.946,tone,1153)
+     }
    }else if(food){
      const quick=fast;
      const u=entry>1?-1.63:1.79;
@@ -5995,7 +6093,7 @@ function district14(lights){
     const H=tower?63+37*rnd():21+24*rnd(),age=(k*5+(side>0?3:0)+7)%8;
     lots8.push([axis,-z,side,span,tower,k,H,k%16]);
     const mx=outer+side*thick/2;
-    const open21=z> -450&&z<103&&thick>5.1&&!(x===179&&b===3);
+    const open21=z> -450&&z<103&&thick>5.1;
     const arcade17=dir=>dir>0&&b===1&&(x===60&&side<0||x===120&&side>0||x===179&&side<0);
     const return21=dir=>open21&&!arcade17(dir)&&thick>10.54&&
         (dir<0?j===0&&b>0:j===count-1&&b<4);
@@ -6019,7 +6117,14 @@ function district14(lights){
         if(open21)E(outer,1.83,at,.21,3.66,w+.28,dark);
         continue
       }
-      if(x===179&&b===3)continue;
+      if(x===179&&b===3){
+        const pos=j*2+(q===1?1:0),unit=side>0?pos:7-pos;
+        const style=44+(unit+(side>0?3:0))%8;
+        const display=(side>0?-1:1)*((side>0?7-unit:unit)%2?1:-1);
+        const centre=-36.545+side*(unit-3.5)*10.0375;
+        room21(outer-side*.792,centre,-side*half,9.764,3.16,style,7,lot,display);
+        continue
+      }
       const label16=fronts16.findIndex(([road,dir,spot])=>x===road&&side===dir&&Math.abs(at-spot)<span*.248);
       // The following five bays have their own individually fitted entrances.
       if([1,7,8,9,10].includes(label16)){
@@ -10645,28 +10750,19 @@ else if(id==71.){
         const j=s<0?k:7-k,u=(k-3.5)*10.0375;
         const tint=face[(j+(s>0?3:0))%face.length];
         const cool=s>0?(k%3===0):(k%3===1),lamp=cool?0xc7ecff:0xffe1a3;
-        box(u,2.529,.633,9.898,4.901,.313,tint,0);
-        box(u,1.61,1.196,9.943,2.955,.556,black,7);
+        box(u,4.027,.633,9.898,1.909,.313,tint,0);
+
         for(let h of [-1,1]){
           box(u+h*4.863,2.29,1.346,.283,4.37,1.641,0xb9ac92,2);
           box(u+h*4.835,1.66,2.175,.202,3.076,.141,chrome,2)
         }
         const side=(s>0?-1:1)*(j%2?1:-1);
-        const sneakers=u+1.937*side,entrance=u-2.88*side;
+        const sneakers=u+1.937*side;
         shoeWall.push([site,sneakers,j,s,cool]);
         // The stacks are recessed behind the metal tracks and door jamb.
         box(sneakers,.273,1.653,5.625,.217,.786,0x79736c,2);
-        quad(sneakers,1.698,1.527,5.501,2.643,(j+(s===1?1:0))%2?13:14,cool?0xb4cedf:0xf3d0a7);
-        quad(entrance,1.635,1.52,3.493,2.874,j%3===2?17:j%3===0?14:18,cool?0xc1c8d6:0xc8aa87);
-        for(let d of [-1,1]){
-          let a=entrance+d*1.791;
-          box(a,1.642,1.737,.087,2.97,.586,chrome,2);
-          box(entrance+d*.058,1.192,1.846,.04,.519,.128,chrome,2)
-        }
-        box(sneakers,1.648,1.966,.074,2.66,.106,iron,2);
-        box(sneakers-2.772*side,1.625,1.992,.16,2.901,.186,chrome,2);
-        box(u,3.169,1.705,9.69,.194,1.621,0x383634,2);
-        lit(u,3.077,2.106,9.427,.043,.115,lamp);
+        box(u,3.149,1.705,9.69,.213,1.621,0x383634,2);
+        lit(u,3.012,2.106,9.427,.043,.115,lamp);
         for(let k=-1;k<=1;k++){
            box(u+2.923*k,3.069,2.432,.228,.137,.238,black,2);
            lit(u+2.923*k,3.002,2.42,.131,.028,.119,lamp);
@@ -10701,26 +10797,6 @@ else if(id==71.){
  }
 
 
- function shoeForm17(profile,sides=6){
-   let v=[],uv=[],f=[];
-   for(let i=0;i<profile.length;i++){
-      let [x,y,w,h]=profile[i];
-      for(let k=0;k<sides;k++){
-        let a=k*2*le/sides;
-        v.push(x,y+h*fe(a),w*ne(a));uv.push(i/(profile.length-1),k/sides);
-        if(i){
-           let n=i*sides+k,m=i*sides+(k+1)%sides;
-           f.push(n-sides,m-sides,n,n,m-sides,m)
-        }
-      }
-   }
-   const result=new kt();
-   result.setAttribute('position',new je(v,3));result.setAttribute('uv',new je(uv,2));
-   result.setIndex(f);result.computeVertexNormals();return result
- }
- const upper17=shoeForm17([[-.156,.063,0,0],[-.149,.072,.053,.059],[-.091,.061,.058,.044],[-.029,.087,.057,.068],[.024,.069,.057,.046],[.127,.051,.063,.029],[.184,.041,.033,.021],[.193,.041,0,0]]);
- const sole17=shoeForm17([[-.162,.028,0,0],[-.159,.024,.052,.023],[-.024,.024,.067,.023],[.112,.024,.072,.023],[.188,.031,.047,.019],[.201,.038,0,0]]);
- const choices17=[0xe5d9c7,0x2b3443,0xc94825,0x4482b0,0xa89677,0xeee6d8,0xe8a735];
  for(let m=0;m<2;m++){
    let from=m?-76.96:-36.53;
    batch('Fa Yuen • individual shoe ledges',179,from+20.08,41,true,()=>{
@@ -10745,7 +10821,7 @@ else if(id==71.){
          for(let k=0;k<3;k++)box(x+fe(angle)*(.036-.027*k),.857+.014*k,w-ne(angle)*(.036-.027*k),.011,.018,.086,0xd7d4cb,8,angle);
          box(x-.172,.799,2.599,.15,.093,.024,0xffbe34,8)
        }
-       for(let k=0;k<5;k++)box(u,.419+k*.433,1.589,5.512,.021,.229,chrome,2)
+
      }
    })
  }

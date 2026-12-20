@@ -1,0 +1,1467 @@
+{
+  "build": "25.4.0-crown",
+  "sha256": "f9b8ef1a4992c0cfa5ec74894792f49bc55beefbd03a3774c40e657ca722fee8",
+  "bytes": 10988694,
+  "baseline24": {
+    "front0": {
+      "calls": 75,
+      "triangles": 110939,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0
+    },
+    "chase0": {
+      "calls": 77,
+      "triangles": 132147,
+      "gl": 0,
+      "eye": [
+        -2.0700000000000003,
+        2.49,
+        -181.04
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0
+    },
+    "m-front0": {
+      "calls": 54,
+      "triangles": 93562,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 0
+    },
+    "m-chase0": {
+      "calls": 55,
+      "triangles": 112559,
+      "gl": 0,
+      "eye": [
+        -2.0700000000000003,
+        2.49,
+        -181.04
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 0
+    }
+  },
+  "frames": {
+    "r4-front0.jpg": {
+      "calls": 74,
+      "triangles": 114542,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-front25.jpg": {
+      "calls": 74,
+      "triangles": 114542,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 25,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0.25,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-front50.jpg": {
+      "calls": 74,
+      "triangles": 114542,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 50,
+      "lamps": [
+        1,
+        0.505
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0.5,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-front75.jpg": {
+      "calls": 75,
+      "triangles": 114574,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 75,
+      "lamps": [
+        1,
+        0
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0.75,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-front100.jpg": {
+      "calls": 75,
+      "triangles": 114574,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        0,
+        0
+      ],
+      "sparkCount": 0,
+      "zones": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-side0.jpg": {
+      "calls": 71,
+      "triangles": 113676,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-side25.jpg": {
+      "calls": 71,
+      "triangles": 113676,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 25,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0.25,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        -0.16300000250339508,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-side50.jpg": {
+      "calls": 71,
+      "triangles": 113676,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 50,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0.5,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        -0.16300000250339508,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-side75.jpg": {
+      "calls": 71,
+      "triangles": 113676,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 75,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0.75,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        -0.16300000250339508,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-side100.jpg": {
+      "calls": 71,
+      "triangles": 113676,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        -0.16300000250339508,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-rear0.jpg": {
+      "calls": 72,
+      "triangles": 106104,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-rear25.jpg": {
+      "calls": 72,
+      "triangles": 106104,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 25,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0.25,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        -0.44200000166893005,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-rear50.jpg": {
+      "calls": 72,
+      "triangles": 106104,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 50,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0.5,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        -0.44200000166893005,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-rear75.jpg": {
+      "calls": 72,
+      "triangles": 106104,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 75,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0.75,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        -0.44200000166893005,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-rear100.jpg": {
+      "calls": 72,
+      "triangles": 106104,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        -0.44200000166893005,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-front0.jpg": {
+      "calls": 53,
+      "triangles": 97165,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 0,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-front25.jpg": {
+      "calls": 53,
+      "triangles": 97165,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 25,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0.25,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-front50.jpg": {
+      "calls": 53,
+      "triangles": 97165,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 50,
+      "lamps": [
+        1,
+        0.505
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0.5,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-front75.jpg": {
+      "calls": 54,
+      "triangles": 97183,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 75,
+      "lamps": [
+        1,
+        0
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0.75,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-front100.jpg": {
+      "calls": 54,
+      "triangles": 97183,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        0,
+        0
+      ],
+      "sparkCount": 0,
+      "zones": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-side0.jpg": {
+      "calls": 52,
+      "triangles": 93701,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 0,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-side25.jpg": {
+      "calls": 52,
+      "triangles": 93701,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 25,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0.25,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        -0.16300000250339508,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-side50.jpg": {
+      "calls": 52,
+      "triangles": 93701,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 50,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0.5,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        -0.16300000250339508,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-side75.jpg": {
+      "calls": 52,
+      "triangles": 93701,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 75,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0.75,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        -0.16300000250339508,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-side100.jpg": {
+      "calls": 52,
+      "triangles": 93701,
+      "gl": 0,
+      "eye": [
+        2.8770000000000002,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        -0.16300000250339508,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-rear0.jpg": {
+      "calls": 51,
+      "triangles": 93209,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 0,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-rear25.jpg": {
+      "calls": 51,
+      "triangles": 93209,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 25,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0.25,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        -0.44200000166893005,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-rear50.jpg": {
+      "calls": 51,
+      "triangles": 93209,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 50,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0.5,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        -0.44200000166893005,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-rear75.jpg": {
+      "calls": 51,
+      "triangles": 93209,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 75,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0.75,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        -0.44200000166893005,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-rear100.jpg": {
+      "calls": 51,
+      "triangles": 93209,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        -0.44200000166893005,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-impact100.jpg": {
+      "calls": 78,
+      "triangles": 120950,
+      "gl": 0,
+      "eye": [
+        -0.08000000000000007,
+        1.23,
+        -193.08
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        0.9920550348449254,
+        0.027
+      ],
+      "sparkCount": 41,
+      "zones": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-flash100.jpg": {
+      "calls": 76,
+      "triangles": 114934,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        0.027,
+        0.9501691287781573
+      ],
+      "sparkCount": 30,
+      "zones": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-bonnet100.jpg": {
+      "calls": 73,
+      "triangles": 113780,
+      "gl": 0,
+      "eye": [
+        -5.376,
+        1.371,
+        -193.335
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        0,
+        0
+      ],
+      "sparkCount": 0,
+      "zones": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-rside100.jpg": {
+      "calls": 70,
+      "triangles": 133378,
+      "gl": 0,
+      "eye": [
+        -8.333,
+        1.33,
+        -188.026
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "centres": [
+        0,
+        0,
+        0,
+        -0.16300000250339508
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-door100.jpg": {
+      "calls": 70,
+      "triangles": 99370,
+      "gl": 0,
+      "eye": [
+        -0.6059999999999999,
+        1.172,
+        -190.941
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        -0.16300000250339508,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-chase0.jpg": {
+      "calls": 76,
+      "triangles": 135750,
+      "gl": 0,
+      "eye": [
+        -2.0700000000000003,
+        2.49,
+        -181.04
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-chase100.jpg": {
+      "calls": 77,
+      "triangles": 135782,
+      "gl": 0,
+      "eye": [
+        -2.0700000000000003,
+        2.49,
+        -181.04
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        0,
+        0
+      ],
+      "sparkCount": 0,
+      "zones": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-impact100.jpg": {
+      "calls": 57,
+      "triangles": 99351,
+      "gl": 0,
+      "eye": [
+        -0.08000000000000007,
+        1.23,
+        -193.08
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        0.9920550348449254,
+        0.027
+      ],
+      "sparkCount": 24,
+      "zones": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-flash100.jpg": {
+      "calls": 55,
+      "triangles": 97435,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        0.027,
+        0.9501691287781573
+      ],
+      "sparkCount": 21,
+      "zones": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-chase0.jpg": {
+      "calls": 54,
+      "triangles": 116162,
+      "gl": 0,
+      "eye": [
+        -2.0700000000000003,
+        2.49,
+        -181.04
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 0,
+      "lamps": [
+        1,
+        1
+      ],
+      "sparkCount": 0,
+      "zones": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    },
+    "r4-m-chase100.jpg": {
+      "calls": 55,
+      "triangles": 116180,
+      "gl": 0,
+      "eye": [
+        -2.0700000000000003,
+        2.49,
+        -181.04
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 100,
+      "lamps": [
+        0,
+        0
+      ],
+      "sparkCount": 0,
+      "zones": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "centres": [
+        0.44200000166893005,
+        0,
+        0,
+        0
+      ],
+      "version": "25.4.0-crown"
+    }
+  }
+}

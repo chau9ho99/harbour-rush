@@ -43,6 +43,10 @@ SHADING_25
     vec2 coord=vec2(local.z`).replace('gl_FragColor=vec4(haze(c,wp),alpha);',`
 FINISH_25
     gl_FragColor=vec4(haze(c,wp),alpha);`);
+   if(i){
+      mat.vertexShader='attribute float section25;varying float pane25;\n'+mat.vertexShader.replace('rest25=factory25;','rest25=factory25;pane25=section25;');
+      mat.fragmentShader='varying float pane25;\n'+mat.fragmentShader
+   }
    if(i)mat.fragmentShader=mat.fragmentShader.replace('c=base*.64+refl*(.72+f*.53)','c=vec3(.046,.091,.122)+refl*(.45+f*.43)').replace('alpha*.84+.05','alpha*.62+.05');
    if(i)mat.fragmentShader=mat.fragmentShader.replace('gl_FragColor=vec4(haze(c,wp),alpha);',`
 FRACTURE_25
@@ -84,14 +88,19 @@ function press25({geo,normal,rest,group}){
          const ridge=l-1.965-.083*q-.044*x;
          const rib=Math.max(0,1-Math.abs(ridge)/.194);
          const trough=Math.max(0,1-Math.abs(ridge+.182)/.125);
-         const buckle=(.221*rib-.060*trough+.039*(1-ramp25(.096,.351,Math.abs(q))))*upper*(1-.633*ramp25(.554,.836,Math.abs(x)));
+         const fang=Math.max(0,1-Math.abs(l-2.084+.34*q)/.083);
+         const split=Math.max(0,1-Math.abs(l-1.933-.622*q)/.109);
+         const buckle=(.17*rib-.052*trough+.059*fang-.046*split+.025*(1-ramp25(.096,.351,Math.abs(q))))*upper*(1-.633*ramp25(.554,.836,Math.abs(x)));
          const ahead=ramp25(1.61,2.356,l);
          const loosen=(tag===1||tag===2||tag===5)?1:0;
          Z-=f*bend*hit*(.273*ahead+.032*rib)*(1-.69*loosen);
-         X-=s*bend*hit*ahead*(.052+.026*Math.cos(32*y+4*q));
-         Y+=bend*hit*(buckle-.097*ahead+.024*upper*Math.cos(23*x+3*l))*ramp25(1.6,1.74,l);
+         X-=s*bend*hit*ahead*(.043+.017*Math.max(0,1-Math.abs(y-.717)/.092));
+         Y+=bend*hit*(buckle-.097*ahead)*ramp25(1.6,1.74,l);
          if(loosen){
            const latch=ramp25(-.7,.65,(a<0?-1:1)*x);
+           // The beam separates from the core as a continuous shell. Suppress
+           // the cowl's lateral squeeze where the bent beam returns to the wing.
+           X=x-.017*crush*q*ramp25(1.766,2.32,l);
            Y=Math.max(.043,y-.036*crush*centre-bend*(.193*latch-.027));
            Z+=f*bend*(.062+.099*latch)*(1-.32*ramp25(.28,.54,y));
            X+=bend*(a<0?-1:1)*.054*latch;
@@ -110,11 +119,24 @@ function press25({geo,normal,rest,group}){
        const impact=ramp25(.12,.383,y)*(1-ramp25(.812,1.155,y));
        X-=s*impact*dent*(.239*core-.067*rim+.046*Math.exp(-d*d*6.-((v-.069)**2)*275));
        Y-=dent*impact*.041*core;
+       // When the impact reaches the door beam the lower skin creases, the
+       // shut-line dips and the side moulding kinks on either side of the hit.
+       const heavy=ramp25(.61,1,door);
+       if(heavy>0&&tag!==3&&tag!==4){
+          const panel=heavy*Math.max(0,1-Math.abs(d+.071)/.72);
+          const kink=Math.max(0,1-Math.abs(y-.456-.203*d)/.156);
+          const waist=Math.max(0,1-Math.abs(y-.89+.132*d)/.141);
+          const sill=Math.max(0,1-Math.abs(y-.23-.042*d)/.149);
+          const fold=Math.max(0,1-Math.abs(d+.213-.483*v)/.22);
+          X-=s*panel*(.101*kink+.033*sill+.029*waist+.063*fold*impact);
+          Y+=panel*(.066*sill-.046*kink-.019*waist-.028*fold*impact);
+          Z-=panel*impact*(.027*Math.sign(d)+.027*fold)
+       }
        if(tag===3||tag===4){
           const bend=ramp25(.27,.648,door)*(1-ramp25(.84,1.61,Math.abs(centre25[lat]+.76)));
           const hinge=Math.abs(x)-.767;
-          X-=s*hinge*bend*.46;
-          Y-=hinge*bend*.58;
+          X-=s*hinge*bend*(.46+.26*heavy);
+          Y-=hinge*bend*(.58+.43*heavy);
           Z+=hinge*bend*.736;
        }
     }

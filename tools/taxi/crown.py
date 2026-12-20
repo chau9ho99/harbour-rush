@@ -57,7 +57,9 @@ silver=mat('moonstone','c8c8cb',11,.54,.268)
 chrome=mat('brightwork','b9b9b8',2,.91,.193)
 dark=mat('rubber','151922',9,.16,.42)
 gap=mat('joint','090b0e',9,.0,.66)
-rim=mat('alloy','aeb0b0',17,.6,.286)
+rim=mat('alloy','93989e',17,.69,.268)
+edge=mat('lathed edge','b5bdc1',2,.75,.253)
+brake=mat('wheel cavity','353039',9,.416,.592)
 rubber=mat('tyre','202127',3,0,.756)
 dash=mat('dash','292931',9,0,.558)
 cloth=mat('vinyl','4e4042',10,.0,.57)
@@ -234,6 +236,16 @@ for s in [-1,1]:
     def end(u,y,p):return (.822*u,y,s*(2.347-.177*abs(u)**10-p))
     join([[end(u,y,p) for y,p in [(.179,.116),(.216,.042),(.284,.013),(.395,0),(.471,0),(.505,.017),(.528,.043),(.522,.19)]] for u in us],red,invert=s>0)
     join([[end(u,y,-.007) for y in [.394,.467]] for u in us],dark,invert=s>0)
+    # Curved shell returns end on the existing side moulding. The end of
+    # the loosened shell has a recess and a black rubber seal behind it.
+    for side in [-1,1]:
+        def lip(q,y,r=0):
+            return (side*(.822+.007*q+r),y,s*(2.170-.177*q))
+        join([[lip(q,y,r) for y,r in [(.179,-.030),(.281,-.006),(.464,0),(.503,-.006),(.511,-.018)]] for q in [0,.55,1]],red,invert=s==side)
+        join([[lip(q,y,.006) for y in (.397,.466)] for q in [0,1]],dark)
+        join([[lip(q,y,.007) for y in (.455,.462)] for q in [0,1]],rim)
+    join([[end(u,y,-.008) for y in [.455,.462]] for u in us],rim,invert=s>0)
+    join([[end(u,y,p) for y,p in [(.179,.116),(.18,.198),(.51,.19)]] for u in us],dark,invert=s<0)
     part=0
     front=s<0
     for side in [-1,1]:
@@ -250,7 +262,17 @@ for s in [-1,1]:
             box(x,.689,2.36,.307,.058,.016,tail)
             box(side*.439,.615,2.362,.098,.038,.015,lamp)
             for yy in [.646,.727]:box(x,yy,2.37,.318,.008,.009,ruby)
-        box(side*.756,.679,s*2.278,.097,.177 if front else .068,.151,amber,.018)
+        # The amber corner lens follows the wing around the light cluster.
+        def turn(d,y,o=0):
+            x,z=[(.691,2.369),(.742,2.366),(.785,2.345),(.806,2.302),(.816,2.236),(.819,2.199)][d]
+            return (side*(x+o),y,s*(z+o))
+        for y0,y1,tint in ([(.584,.762,amber)] if front else [(.577,.674,ruby),(.674,.739,amber),(.739,.761,ruby)]):
+            join([[turn(j,y0),turn(j,y1)] for j in range(6)],tint,invert=s==-side)
+        for y0 in [.574,.763]:
+            join([[turn(j,y0,.002),turn(j,y0+.009,.002)] for j in range(6)],dark)
+        for j in (2,3,4):
+            line(turn(j,.591 if front else .676,.001),turn(j,.751 if front else .735,.001),.0023,rim,3)
+        box(side*.704,.673,s*2.366,.009,.178,.009,gap)
     part=5 if front else 0
     y=.355 if front else .678
     z=s*(2.37 if front else 2.365)
@@ -281,7 +303,9 @@ for s in [-1,1]:
         z1=-1.082 if s<0 else 1.46
         z2=-.501 if s<0 else .96
         return ((.761-.087*v)*u,(.942 if s<0 else .976)*(1-v)+(1.486-.048*u*u)*v,z1*(1-v)+z2*v-s*.059*u*u*(1-v)+s*.015*sin(pi*v))
+    part=6 if s<0 else 7  # Windshield and backlight
     join([[wind(i/6,j/6) for i in range(-6,7)] for j in range(7)],glass,invert=s>0)
+    part=0
     for t in [-1,1]:
         a,b=wind(t,0),wind(t,1)
         line(a,b,.038 if s<0 else .052,silver if s<0 else red,8)
@@ -290,7 +314,10 @@ for s in [-1,1]:
     def sidewin(z,h):return (s*(.77-.089*h),belt(z)+.001+h*(1.442-belt(z)),z)
     for a,b,c,d in [(-1.003,.119,.119,-.479),(.157,.987,.865,.157),(1.006,1.387,.923,.885)]:
         pts=[sidewin(a,0),sidewin(b,0),sidewin(c,1),sidewin(d,1)]
-        face(pts,glass);pipe(pts+[pts[0]],.018,dark)
+        part=8 if s>0 else 9
+        face(pts,glass)
+        part=0
+        pipe(pts+[pts[0]],.018,dark)
     face([sidewin(.968,0),sidewin(1.43,0),sidewin(.998,1),sidewin(.871,1)],red)
     line(sidewin(.139,0),sidewin(.139,1),.038,dark,6)
     line((s*.68,1.447,-.51),(s*.68,1.447,.971),.023,silver,6)
@@ -300,7 +327,10 @@ for s in [-1,1]:
     box(s*.926,1.056,-.793,.192,.12,.122,dark,.037)
     box(s*.928,1.058,-.729,.152,.085,.014,mirror,.006)
     part=0
-    line((s*.585,.959,-1.066),(s*.046,.991,-1.048),.009,gap)
+    line((s*.585,.967,-1.065),(s*.046,.994,-1.049),.009,gap)
+    line((s*.423,.953,-1.069),(s*.222,.996,-1.053),.007,dark)
+    line((s*.732,.954,-.958),(s*.732,.955,1.379),.009,gap)
+    line((s*.675,1.472,-.506),(s*.675,1.472,.94),.006,chrome,4)
     # Front seats and head rests
     x=s*.342
     box(x,.55,.079,.515,.157,.49,cloth,.042)
@@ -337,11 +367,18 @@ ring(0,0,0,[(-.074,.174),(-.092,.209),(-.093,.276),(-.073,.307),(-.056,.316),(.0
 ring(0,0,0,[(.085,.26),(.096,.265),(.092,.268)],dark)
 ring(0,0,0,[(.061,.184),(.095,.194),(.101,.182),(.089,.153),(.087,.101),(.106,.068),(.109,0)],rim)
 ring(0,0,0,[(.088,.184),(.106,.192),(.106,.185)],chrome)
+ring(0,0,0,[(.091,.171),(.104,.178),(.105,.183)],edge)
+ring(0,0,0,[(.096,.115),(.1,.11),(.102,.105)],edge)
+ring(0,0,0,[(.097,.098),(.099,.094)],brake)
+ring(0,0,0,[(.109,.056),(.113,.046),(.114,.038)],dark,16)
 for j in range(10):
     a=2*pi*j/10
-    line((.083,.142*cos(a),.142*sin(a)),(.098,.142*cos(a),.142*sin(a)),.026,dark,6,.022)
+    # Stamped ventilation slots with a rolled outer edge and sunken centre.
+    yy,zz=.142*cos(a),.142*sin(a)
+    join([[(u,yy+r*cos(t*pi/3+a),zz+r*sin(t*pi/3+a)) for t in range(6)] for u,r in [(.092,.028),(.098,.025),(.096,.022)]],edge,True)
+    line((.084,yy,zz),(.094,yy,zz),.026,gap,6,.022)
     if j%2==0:line((.095,.069*cos(a),.069*sin(a)),(.113,.069*cos(a),.069*sin(a)),.013,chrome,6)
-line((.098,0,0),(.111,0,0),.038,chrome,12)
+line((.098,0,0),(.115,0,0),.038,rim,12,.032)
 objects=[g.finish(n) for g,n in [(body,'shell0'),(pane,'shell1'),(wheel,'wheel')]]
 # Export split normals, UV, paint IDs and part IDs from the Blender meshes.
 def export():
@@ -374,7 +411,11 @@ def export():
         meshes.append(dict(name=obj.name,primitives=[dict(attributes=a,indices=put(idx,'H','SCALAR',5123))]))
         print('EXPORT',obj.name,len(p),len(idx)//3,flush=True)
     while len(data)%4:data.append(0)
-    doc=json.dumps(dict(asset=dict(version='2.0',generator='Harbour Rush Blender '+bpy.app.version_string),meshes=meshes,buffers=[dict(byteLength=len(data))],bufferViews=views,accessors=acs,nodes=[{'mesh':i}for i in range(3)],scenes=[dict(nodes=[0,1])],scene=0),separators=(',',':')).encode()
+    nodes=[dict(mesh=0,name='HK 1986 body'),dict(mesh=1,name='Laminated glass')]
+    for s in (1,-1):
+        for z in (F,R):
+            nodes.append(dict(mesh=2,translation=[s*.716,.316,z],rotation=[0,int(s<0),0,int(s>0)]))
+    doc=json.dumps(dict(asset=dict(version='2.0',generator='Harbour Rush Blender '+bpy.app.version_string),meshes=meshes,buffers=[dict(byteLength=len(data))],bufferViews=views,accessors=acs,nodes=nodes,scenes=[dict(nodes=list(range(len(nodes))))],scene=0,extensionsUsed=['KHR_mesh_quantization'],extensionsRequired=['KHR_mesh_quantization']),separators=(',',':')).encode()
     doc+=b' '*(-len(doc)%4)
     (here/'comfort.glb').write_bytes(struct.pack('<4s4I',b'glTF',2,28+len(doc)+len(data),len(doc),0x4e4f534a)+doc+struct.pack('<I4s',len(data),b'BIN\0')+data)
 if arg.export:export()
@@ -406,13 +447,24 @@ def photo(name,p,t,lens):
     cam.data.lens=lens
     scene.render.filepath=str(output/(name+'.png'))
     bpy.ops.render.render(write_still=True)
-if arg.save:bpy.ops.wm.save_as_mainfile(filepath=arg.save)
+if arg.save:
+    cam.location=V((5.45,1.714,-6.626))
+    cam.rotation_euler=(V((0,.722,-.171))-cam.location).to_track_quat('-Z','Y').to_euler()
+    cam.data.lens=56
+    art.pack()
+    bpy.ops.wm.save_as_mainfile(filepath=arg.save,compress=True)
 clean=[o.data for o in objects[:2]]
 exec(compile((here/'condition.py').read_text(),'condition.py','exec'))
+if 'wet' in arg.views and len(arg.views)>1:
+    raise ValueError('Use a separate Blender invocation for the wet set')
 for view in arg.views:
     for obj,data in zip(objects,clean):obj.data=data
     scene.view_settings.exposure=0
+    if view=='wet':
+        exec(compile((here/'rain_set.py').read_text(),'rain_set.py','exec'))
+        photo(view,*rain_set())
+        continue
     if view in ('scrape','dent','crush'):
         photo(view,*condition(view))
         continue
-    photo(view,*{'hero':((5.23,2.253,-6.82),(0,.684,-.157),56),'side':((11,1.416,0),(0,.794,0),68),'rear':((-4.48,2.124,7.27),(0,.759,.179),56)}[view])
+    photo(view,*{'studio':((5.45,1.714,-6.626),(0,.722,-.171),56),'hero':((5.23,2.253,-6.82),(0,.684,-.157),56),'side':((11,1.416,0),(0,.794,0),68),'rear':((-4.48,2.124,7.27),(0,.759,.179),56)}[view])

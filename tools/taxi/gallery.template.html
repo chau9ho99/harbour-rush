@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HK 1986 · Taxi damage studies · 旺角飛車</title>
+<style>
+*{box-sizing:border-box}html{background:#101217;color:#f5f3ef;font:16px/1.55 system-ui,sans-serif;scroll-padding-top:24px}body,figure{margin:0}main{width:min(1320px,93%);margin:auto;padding:1.7rem 0 3rem}
+a{color:inherit;text-decoration-color:#fdb645;text-underline-offset:.25em}a:hover{color:#ffcf70}img{width:100%;height:auto;display:block;background:#191e26;border-radius:3px}
+header,nav,footer,.bar,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.7em 1.25em}header,footer{justify-content:space-between;font-weight:650;font-size:.92rem}header{border-bottom:1px solid #494953;padding-bottom:1.25rem}footer{border-top:1px solid #494953;margin-top:2.8em;padding-top:1.5em}
+header b{letter-spacing:.05em}header b:before{display:inline-block;content:"";width:14px;height:1em;background:linear-gradient(90deg,#fd4636 35%,transparent 35% 52%,#ffc33b 52%);transform:skewX(-17deg);margin-right:.8em;vertical-align:-.1em}
+small,.overline{display:block;font-size:.81rem;font-weight:500;color:#cbd1dd}.overline{color:#fac864;text-transform:uppercase;font-weight:750;letter-spacing:.155em}nav{font-size:.94rem;padding:.9em 0}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.032em}h1{margin:.11em 0 .28em;font-size:clamp(56px,7.3vw,100px);letter-spacing:-.062em;font-style:italic}h2{margin:1.48em 0 .36em;font-size:clamp(27px,3.4vw,48px)}h2 i{color:#ffbd42;display:inline-block;font-size:.55em;vertical-align:.22em;margin-right:.7em;letter-spacing:0}h3{font-size:1.13em;margin:1.65em 0 .74em}p{max-width:80ch;color:#c3c9d6;margin:.6rem 0 1.35em}
+.cover{display:grid;grid-template-columns:1fr 2.14fr;gap:2.6vw;align-items:center;margin:2.2em 0 0}
+.cover img{aspect-ratio:5/3}.cover p{max-width:36ch;font-size:clamp(16px,1.35vw,20px);line-height:1.45}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25em .98em}section.strip{grid-template-columns:repeat(5,1fr);gap:1em .64em}figure a{display:block}figure a:hover img{outline:2px solid #ffbf3d}figcaption{padding-top:.46em;font-weight:620;font-size:.94rem}figcaption small{padding-top:.19em;font-variant-numeric:tabular-nums}summary{color:#e8e7eb;font-weight:650;cursor:pointer;padding:.72em 0}details{border-bottom:1px solid #343640}details[open]{padding-bottom:1.5em}
+.cta{display:inline-block;color:#191917;background:#ffc856;text-decoration:none;padding:.69em 1em;font-size:.975rem;font-weight:750;border-radius:4px}.cta:hover{color:#14100c;background:#ffd980}
+.controls,.bar{gap:.55rem}.controls{margin-bottom:.9em;justify-content:space-between}button{font:inherit;font-size:.94rem;font-weight:630;border-radius:4px;border:1px solid #495364;background:#1b2029;color:inherit;cursor:pointer;min-height:44px;padding:.56em .97em}button:hover,button:focus-visible{border-color:#ffd161}button[aria-pressed=true]{color:#141310;background:#ffd067;border-color:#ffd067}.stage{max-width:1050px;background:#080b0e;margin:auto}.stage img{aspect-ratio:5/3;object-fit:contain}#compare{max-width:1050px;margin:1.55em auto 1em}#compare .after{margin-top:.87em}.stats{color:#ffe5aa;margin-top:1.1em;font-variant-numeric:tabular-nums}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.95rem}th,td{padding:.72em .55em;border-bottom:1px solid #3f414a}th:first-child{text-align:left}thead{color:#ffd377}.fine{font-size:14px;margin-top:1rem}#archive{margin-top:2em}
+@media(max-width:920px){.cover{grid-template-columns:1fr;margin-top:1.5rem}.cover p{max-width:64ch}.cover figure{grid-row:1}.cover h1{font-size:clamp(49px,10vw,80px)}section,section.strip{grid-template-columns:repeat(2,1fr)}.bar{gap:.39em}.controls{gap:.67em}button{padding:.57em .78em}}
+@media(max-width:520px){main{width:92%;padding-top:1.18em}.cover{gap:1.1em;margin-top:1.3em}header,nav,footer{font-size:.84rem}header{padding-bottom:1em}h2{margin-top:1.6em}section{grid-template-columns:1fr}section.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.02em .48em}.strip figcaption{font-size:.82rem}.strip small{font-size:.74rem}button{padding:.48em .74em;font-size:.855rem}#levels{display:grid;grid-template-columns:repeat(5,1fr);width:100%}#levels button{padding:.38em .15em}.stats{font-size:.88rem}}
+</style>
+</head>
+<body><main>
+<header><b>旺角飛車　/　HARBOUR RUSH</b><a href="../../">Play ↗</a></header>
+<div class="cover">
+<div><span class="overline">Hong Kong red taxi　/　{{VERSION}}</span><h1>HK 1986</h1>
+<p>Follow one cab from a wet night in Mong Kok through five stages of collision damage. Compare the same impact from the same camera at every stage.</p>
+<a class="cta" href="#stages">Compare damage ↓</a>
+<nav><a href="HK-1986.blend" download>Blender file</a><a href="../../tools/taxi/comfort.glb" download>Game mesh</a><a href="#studio">Cycles</a><a href="#results">Measurements</a></nav></div>
+<figure><a href="wet.png"><img src="wet.png" width="1200" height="720" alt="Red and silver Crown Comfort taxi with wet bodywork, shop lights and reflections"></a><figcaption>After the rain　/　旺角<small>Blender Cycles · 80 samples · 1,200 × 720 · offline photography set</small></figcaption></figure>
+</div>
+<h2 id="stages"><i>01</i>In the game</h2>
+<p>These are WebGL frames from the driving build. A test script applies one controlled contact to a stationary taxi. The front camera shows a right corner impact, the door camera shows a side impact and the rear camera shows a left corner impact. Open any picture at full resolution.</p>
+<div id="compare">
+<div class="controls"><div class="bar" id="region" role="group" aria-label="Impact zone"><button data-key="front" aria-pressed="true">Front</button><button data-key="side" aria-pressed="false">Driver’s door</button><button data-key="rear" aria-pressed="false">Rear</button></div>
+<div class="bar" id="platform" role="group" aria-label="Screen type"><button data-key="" aria-pressed="true">Desktop</button><button data-key="m-" aria-pressed="false">Mobile</button></div></div>
+<figure class="stage"><a id="full" href="r4-front100.jpg"><img id="hero" src="r4-front100.jpg" alt="Right front at 100% damage"></a></figure>
+<div class="controls after"><div class="bar" id="levels" role="group" aria-label="Damage level"><button data-key="0" aria-pressed="false">0%</button><button data-key="25" aria-pressed="false">25%</button><button data-key="50" aria-pressed="false">50%</button><button data-key="75" aria-pressed="false">75%</button><button data-key="100" aria-pressed="true">100%</button></div>
+<a href="r4-front100.jpg" download id="save">Download JPG ↓</a></div>
+<div class="stats" role="status" id="readout"></div>
+</div>
+<details id="all"><summary>All 30 game frames　/　front, side and rear at five levels</summary>
+{{STAGES}}</details>
+<h2 id="details"><i>02</i>Contact and recovery</h2>
+<p>Metal fragments disappear within a second. A hard front strike cuts power to the affected lamp first. At full front damage, both lamps flicker out and vapour rises from the bonnet. The driver can repair the taxi using Reset.</p>
+<section>{{EXTRAS}}</section>
+<h2 id="studio"><i>03</i>Cycles studies</h2>
+<p>These are the first three rounds of Blender reference renders. The light and medium studies combine a scraped front corner with a door hit. Later game captures include revised wheel rims, corner lenses and wear patterns.</p>
+<section>{{CYCLES}}</section>
+<nav><a href="../../tools/taxi/panel-bake.png">Baked normal, roughness and wear</a><a href="../../tools/taxi/fracture.png">Glass atlas</a><a href="https://github.com/chau9ho99/harbour-rush/tree/main/tools/taxi">Source and reproduction notes</a></nav>
+<h2 id="results"><i>04</i>Rendering cost</h2>
+<p>Each cell shows draw calls / triangles from the complete frame including the road reflection and post-processing. The 100% column is a front hit after the spark burst. Mobile uses Chromium touch emulation at 844 × 390. These measurements do not establish frame rates on a physical phone.</p>
+<div class="table"><table><thead><tr><th>Camera</th><th>24.4 · 0%</th><th>25.4 · 0%</th><th>25.4 · 100%</th></tr></thead><tbody>{{PERF}}</tbody></table></div>
+<p class="fine">Measurements use the same eye position and buffer dimensions for each comparison. The stage viewer locks the camera for each impact. Capture times and severity are set by the capture script.</p>
+<nav><a href="r4-metrics.json">Measurements and build hash</a><a href="collision-tests.json">Desktop contact tests</a><a href="collision-mobile.json">Mobile contact tests</a></nav>
+<h3>Limitations</h3>
+<p>The cab is a dimensional study with simplified pillars, wheel vents and driver. The same fold pattern moves with the point of impact. Repeated hits in a single zone share a weighted centre. The door ink and sill can stretch, the glass stays in place, the bumper does not swing and the vapour uses overlapping translucent sprites. Low-sample studio images show grain.</p>
+<h3 id="archive">Earlier captures</h3>{{HISTORY}}
+<footer><b>旺角飛車　/　HK 1986</b><a href="#stages">Back to comparison ↑</a></footer>
+</main>
+<script>
+const selected={platform:'',region:'front',levels:'100'};
+const readout=document.getElementById('readout');
+function show(){
+ const key='r4-'+selected.platform+selected.region+selected.levels+'.jpg';
+ const thumb=Array.from(document.querySelectorAll('#all img')).find(img=>img.getAttribute('src')===key);
+ const image=document.getElementById('hero');
+ image.src=key;
+ image.alt=thumb.alt;
+ for(const id of ['full','save'])document.getElementById(id).href=key;
+ readout.textContent=(selected.platform?'Mobile · ':'Desktop · ')+thumb.alt+'　/　'+thumb.closest('figure').querySelector('small').textContent;
+}
+for(const group of Object.keys(selected)){
+ const bar=document.getElementById(group);
+ bar.addEventListener('click',event=>{
+   const button=event.target.closest('button');
+   if(!button)return;
+   selected[group]=button.dataset.key;
+   for(const item of bar.children)item.setAttribute('aria-pressed',String(item===button));
+   show();
+ });
+}
+show();
+</script>
+</body></html>

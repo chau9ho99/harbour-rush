@@ -2,10 +2,10 @@
 // door receives side cracks. Map coordinates use pre-crash local positions.
 if(kind==4.){
  float up25=clamp((rest25.y-.942)/.532,0.,1.);
- float frZ=mix(-1.082,-.501,up25),rrZ=mix(1.46,.96,up25);
- bool wind=abs(rest25.z-frZ)<.113;
- bool boot=abs(rest25.z-rrZ)<.121;
- float struck=wind?h25.x:boot?h25.y:(rest25.x>0.?h25.z:h25.w);
+ // Mesh section IDs prevent a crack wrapping around a pillar onto another pane.
+ bool wind=pane25<6.5;
+ bool boot=!wind&&pane25<7.5;
+ float struck=wind?h25.x:boot?h25.y:(pane25<8.5?h25.z:h25.w);
  if(struck>.56){
    float q=wind?offset25.x:boot?offset25.y:rest25.x>0.?offset25.z:offset25.w;
    float d=wind||boot?rest25.x*(q<0.?-1.:1.):(rest25.z-q)*1.32;

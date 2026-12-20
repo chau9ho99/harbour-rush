@@ -1,6 +1,8 @@
 # 旺角飛車 · Harbour Rush
 
-**Iteration 25.3.0-crown** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Taxi renders and game captures](https://chau9ho99.github.io/harbour-rush/docs/taxi-renders/) · [Blender tools and notes](tools/taxi/)
+**Iteration 25.4.0-crown** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Taxi renders and game captures](https://chau9ho99.github.io/harbour-rush/docs/taxi-renders/) · [Blender tools and notes](tools/taxi/)
+
+[Compare all impact stages](docs/taxi-renders/#stages) · [Wet-night Cycles study](docs/taxi-renders/wet.png) · [Editable cab](docs/taxi-renders/HK-1986.blend) · [Render counts and build hash](docs/taxi-renders/r4-metrics.json)
 
 **Iteration 24.4** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Desktop](screenshots/iteration-24/r4-land.jpg) · [Portrait](screenshots/iteration-24/r4-phone.jpg) · [Countdown](screenshots/iteration-24/r4-reference.jpg) · [View comparison](screenshots/iteration-24/r4-comparison.jpg)
 

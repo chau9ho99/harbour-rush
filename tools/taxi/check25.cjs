@@ -34,7 +34,23 @@ function rows(){
     const other={d:f*4.32,offset:off,l:2.35,w:.872,speed:0};
     zn.push(other);zy();log(f>0?'traffic front':'traffic rear');zn.length=0;
   }
+  // Sweep sideways against a stationary car on Nathan Rd. Use slip for the
+  // lateral velocity while retaining the exact front and rear heading.
+  for(const sign of [1,-1]){
+    const off=-5.14;Gm(Pt(0,off));I.v=17.5;I.slip=-sign*.46;
+    zn.push({d:0,offset:off+sign*1.53,l:2.35,w:.872,speed:0});
+    zy();log(sign>0?'traffic right':'traffic left');zn.length=0;
+  }
   zn.push(...saved);
+  // At 75% front damage, a mirrored hit should swap the failed lamp.
+  for(const sign of [1,-1]){
+    Gm(Pt(0,-2.24));sn=1;
+    J0(.75/.019,sign,I.x+sign*.52,I.z-2.3,0,-1);
+    sn=2.62;updateCoat();
+    trace.push({name:sign>0?'right lamp':'left lamp',lamps:Yo.beams25.value.toArray()});
+  }
+  const panes=Array.from(new Set(si.high.children[1].geometry.attributes.section25.array)).sort();
+  trace.push({name:'Separate glazing IDs',panes});
   // Optical and transient effects share the clock used by gameplay.
   Gm(Pt(0,-2.24));sn=1;
   J0(1/.019,1,I.x+.42,I.z-2.25,0,-1);
@@ -61,7 +77,7 @@ function rows(){
   const html=src.replace('requestAnimationFrame(ld);})();',()=> 'window.zones25=('+rows+')();})();');
   const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']});
   try{
-    const p=await b.newPage();p.setDefaultTimeout(150000);
+    const p=await b.newPage(process.env.MOBILE?{isMobile:true,hasTouch:true,deviceScaleFactor:3,viewport:{width:844,height:390}}:{});p.setDefaultTimeout(150000);
     p.on('pageerror',e=>console.error(e.stack));
     await p.route('http://localhost:8822/',r=>r.fulfill({body:html,contentType:'text/html'}));
     await p.goto('http://localhost:8822/');
@@ -76,5 +92,13 @@ function rows(){
     });
     assert(t[8].panel[0]>.2&&t[8].panel.slice(1).every(v=>!v));
     assert(t[9].panel[1]>.2&&t[9].panel[0]===0&&t[9].panel[2]===0&&t[9].panel[3]===0);
+    for(let zone=0;zone<4;zone++){
+       const hit=t[zone+8];
+       assert(hit.panel[zone]>.1,hit.name+' did not receive a strike');
+       assert(hit.travel[zone]>.00001,hit.name+' did not deform');
+       for(let j=0;j<4;j++)if(j!==zone)assert.equal(hit.panel[j]+hit.travel[j],0);
+    }
+    assert.deepEqual(t[12].lamps,[1,0]);assert.deepEqual(t[13].lamps,[0,1]);
+    assert.deepEqual(t[14].panes,[6,7,8,9]);
   }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

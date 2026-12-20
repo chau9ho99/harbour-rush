@@ -20,14 +20,15 @@ function strain25(){
  const m=QS.material=dd.clone(),geo=QS.geometry,p=geo.attributes.position;
  const channels=new Float32Array(p.count);
  for(let k=0;k<p.count;k+=4){
-    if(p.getZ(k)<-2){
+    if(Math.abs(p.getZ(k))>2){
        const side=p.getX(k)+p.getX(k+1)>0?1:-1;
-       channels.fill(side,k,k+4);
+       channels.fill(p.getZ(k)>0?side*2:side,k,k+4);
     }
  }
  geo.setAttribute('beacon25',new je(channels,1));
- m.uniforms={...dd.uniforms,beams25:Yo.beams25};
- m.vertexShader='uniform vec2 beams25;attribute float beacon25;\n'+fd.replace('ink=paint;st=uv;','ink=paint;ink.rgb*=beacon25==0.?1.:beacon25>0.?beams25.y:beams25.x;st=uv;');
+ const tails25={value:new ye(1,1)};
+ m.uniforms={...dd.uniforms,beams25:Yo.beams25,tails25};
+ m.vertexShader='uniform vec2 beams25,tails25;attribute float beacon25;\n'+fd.replace('ink=paint;st=uv;','ink=paint;ink.rgb*=beacon25==0.?1.:beacon25==2.?tails25.y:beacon25==-2.?tails25.x:beacon25>0.?beams25.y:beams25.x;st=uv;');
  const max=rm?9:16;
  const smoke=new qr(vl.clone(),new tn({transparent:true,depthWrite:false,side:Nn,forceSinglePass:true,
   vertexShader:`
@@ -58,6 +59,8 @@ function strain25(){
  di.add(smoke);
  return ()=>{
     Yo.beams25.value.set(filament25(-1,sn),filament25(1,sn));
+    const tail=ramp25(.505,.737,damage25[1]);
+    tails25.value.set(1-tail*(1-ramp25(.492,1.079,Math.abs(centre25[1]+.56))),1-tail*(1-ramp25(.492,1.079,Math.abs(centre25[1]-.56))));
     const flame=ramp25(.635,.918,damage25[0]);
     smoke.visible=flame>0&&Zf.visible;
     if(!smoke.visible)return;

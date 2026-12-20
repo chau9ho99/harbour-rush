@@ -6,7 +6,7 @@ function capture(name){
  menu23.hidden=true;tm.hidden=true;
  function showroom25(key,level){
  clearCab25();
- const end=key==='rear'||key==='boot'||key==='tail'?-1:key==='side'||key==='rside'?0:1;
+ const end=key==='rear'||key==='boot'||key==='tail'?-1:key==='side'||key==='rside'||key==='door'?0:1;
  const side=key==='rside'||end<0?-1:1;
  if(level){
   // Trigger the real collision function. The rig is facing world north.
@@ -14,17 +14,18 @@ function capture(name){
   J0(level/.019,side,I.x+side*(end?.442:.82),I.z+(end?-2.25*end:-.163),end?0:side,-end)
  }
  // Only impact and flash views are sampled inside the burst.
- sn+=key==='impact'?.164:key==='flash'?.234:1.16;$i=0;I.pitchV=I.spring=0
+ sn+=key==='impact'?.164:key==='flash'?.234:1.61;$i=0;I.pitchV=I.spring=0
 }
 
- const match25=/^(front|side|rear|bonnet|boot|rside|look|light|chase|impact|flash|dash|tail)(0|25|50|75|100)$/.exec(name);
+ const match25=/^(front|side|door|rear|bonnet|boot|rside|look|light|chase|impact|flash|dash|tail)(0|25|50|75|100)$/.exec(name);
  if(match25){
   const key=match25[1],pose={
    impact:[3.44,1.23,-4.74,.18,.723,-.639,32],
    flash:[3.73,1.419,-5.363,.071,.722,-.139,30],
    dash:[-2.311,1.549,-5.516,.051,.829,-.178,32],
    front:[3.73,1.419,-5.363,.071,.722,-.139,30],
-   side:[6.042,1.116,-.011,0,.799,0,32],
+   side:[6.397,1.116,-.011,0,.799,0,32],
+   door:[2.914,1.172,-2.601,.639,.716,-.122,26.5],
    rear:[-3.03,1.325,5.249,0,.799,.19,29.5],
    bonnet:[-1.856,1.371,-4.995,.141,.874,-.85,30],
    boot:[.762,1.226,5.174,.005,.808,.69,29],
@@ -53,6 +54,7 @@ const fs=require('fs'),{chromium}=require('playwright-core');
  fs.mkdirSync(out,{recursive:true});
  try{
  let orig=fs.readFileSync(src,'utf8');
+ const version=orig.match(/harbour-rush-build" content="([^"]+)"/)[1];
  const lens='window.take22='+capture+';})();';
  let html=orig.replace('requestAnimationFrame(ld);})();',()=>lens);
  for(let mobile of [false,true]){
@@ -69,6 +71,7 @@ const fs=require('fs'),{chromium}=require('playwright-core');
    let n=id.replace(/^m-/,'');
    let shot=await p.evaluate(name=>take22(name),n);
    if(!shot||shot.gl!==0)throw Error('Render failed: '+id);
+   shot.version=version;
    console.log(id,JSON.stringify(shot));fs.writeFileSync(out+'/'+id+'.json',JSON.stringify(shot,null,2));
    if(!process.env.NOSHOTS)await p.screenshot({path:out+'/'+id+'.jpg',scale:'css',type:'jpeg',quality:96,timeout:160000})
  }

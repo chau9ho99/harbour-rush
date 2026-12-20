@@ -30,7 +30,7 @@ metal=np.zeros_like(z);scuff=metal.copy()
 def mark(a,b,y,width,slope,bow,pressure):
     t=(u-a)/(b-a); taper=np.clip(4*t*(1-t),0,1)**.6
     # A long central gouge, split lacquer edges and parallel hairlines.
-    wobble=np.interp(u,np.linspace(0,1,70),rng.uniform(-.004,.004,70))
+    wobble=np.interp(u,np.linspace(0,1,32),rng.uniform(-.003,.003,32))
     path=y+slope*(u-.5)+bow*(u-.5)**2+wobble
     distance=np.abs(v-path)
     cut=np.clip(1.28-distance/(width*taper+.0001),0,1)*taper**.41
@@ -38,11 +38,34 @@ def mark(a,b,y,width,slope,bow,pressure):
     metal[:]=np.maximum(metal,pressure*cut)
     scuff[:]=np.maximum(scuff,s*.78*pressure)
     z[:]+=(.00088*s-.0028*cut)*pressure
-for row in [(.043,.847,.509,.016,.112,-.287,.98),(.118,.918,.486,.006,.102,-.211,.89),(.19,.682,.568,.02,.14,-.21,1.),(.173,.803,.442,.007,.094,-.14,.96),(.286,.616,.647,.008,.094,-.145,.94),(.052,.521,.415,.01,.123,-.24,.88),(.232,.578,.322,.006,.12,-.125,.98)]:
+# A low-speed swipe has a few continuous lines but it only breaks through
+# paint where a high point on one shell pushes on the other shell.
+for row in [(.08,.838,.495,.006,.091,-.265,.87),(.191,.663,.454,.004,.076,-.112,.88),
+            (.187,.621,.556,.011,.151,-.348,1.),(.248,.647,.531,.005,.141,-.14,.76),
+            (.432,.726,.553,.004,.076,-.19,.73),(.172,.476,.381,.007,.179,.158,.81),
+            (.226,.468,.329,.002,.119,-.103,.66),(.266,.662,.618,.006,.136,-.069,.89),
+            (.381,.572,.675,.004,.06,-.31,.67),(.381,.547,.389,.009,.024,-.079,.82)]:
     mark(*row)
-for i in range(29):
-    a=rng.uniform(.068,.52)
-    mark(a,min(.955,a+rng.uniform(.11,.56)),rng.uniform(.322,.686),rng.uniform(.0019,.0052),rng.uniform(.053,.148),rng.uniform(-.24,-.08),rng.uniform(.57,.98))
+for i in range(41):
+    a=rng.uniform(.127,.602)
+    mark(a,min(.901,a+rng.uniform(.025,.225)),rng.uniform(.32,.698),rng.uniform(.0017,.0039),rng.uniform(.065,.227),rng.uniform(-.156,-.08),rng.uniform(.46,.824))
+# Shallow wedge cuts with tapered tails sculpt the edges of flakes in the
+# high-poly surface. Each chip has a raised lip, a primer layer and a metal core.
+for x0,y0,n,extent in [(.444,.479,45,.116),(.52,.558,23,.085),(.293,.356,17,.063),(.36,.602,15,.046),(.576,.399,9,.032)]:
+    for chip in range(n):
+        x,y=rng.normal(x0,extent*.541),rng.normal(y0,extent*.284)
+        a,b=rng.uniform(.004,.033),rng.uniform(.003,.019)
+        dx=(u-x)/a;dy=(v-y-(u-x)*rng.uniform(-.21,.731))/b
+        pressure=rng.uniform(.49,1.04)
+        t=np.maximum(np.abs(dx+.377*dy),np.abs(dy-.18*dx))+.393*np.abs(dy+dx)
+        shape=np.clip(2.5-t*2.08,0,1)*pressure
+        metal=np.maximum(metal,shape)
+        scuff=np.maximum(scuff,np.clip(1.9-t*.836,0,1)*pressure*.895)
+        z+=.000181*np.clip(1.8-t,0,1)-.00113*shape
+# Streaks running out from the crushed central patch terminate in dry specks.
+for j in range(14):
+    row=rng.integers(56,191);x=rng.integers(81,412);w=rng.integers(2,14)
+    metal[row:row+1,x:x+w]=np.maximum(metal[row:row+1,x:x+w],rng.uniform(.316,.588))
 rough=.236+scuff*.423+np.minimum(1,metal*1.5)*.208+.095*dent
 scuff=np.maximum(scuff,fall(.335,.506,.244,.162,.102)*.396)
 def mesh(name,v,f):

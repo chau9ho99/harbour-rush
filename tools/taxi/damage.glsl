@@ -24,10 +24,20 @@ vec3 wear25=vec3(0.);
 float chalk25=0.;
 if(power25>.035&&rest.y<1.03&&(end25||abs(rest.x)>.705)){
     float p=power25;
-    float scale=end25?.67+1.12*p:1.04+1.19*p;
-    float level=end25?.36+.103*p:.591;
+    float scale=end25?.647+.814*p:1.04+.91*p;
+    float level=end25?.344+.089*p:.591;
     vec2 pos=vec2(.452+(across25-cx25)/scale,.495+(rest.y-level)/(.346+.223*p));
+    // Wrap the scrape along the curved bumper. Do not paint the same
+    // scores a second time on the exposed frame under a detached fascia.
+    if(end25){
+       pos.x+=sign(rest.x)*max(.0,2.281-abs(rest.z))*smoothstep(.694,.808,abs(rest.x))/scale;
+       if(rest.z>0.)pos.x=1.-pos.x;
+    }else if(rest.x<0.)pos.x=1.-pos.x;
     float patchWeight=smoothstep(.0,.085,min(min(pos.x,pos.y),min(1.-pos.x,1.-pos.y)));
+    if(end25&&power25>.53&&rest.y<.567){
+       float loose25=smoothstep(.004,.064,rest.y-local.y);
+       patchWeight*=mix(1.,.104+.896*loose25,smoothstep(.612,.912,power25));
+    }
     if(patchWeight>0.&&(kind==1.||kind==9.||kind==2.||abs(ink.a-40.)<.5)){
       vec2 coords=vec2(pos.x,pos.y*.5);
       vec3 relief=texture2D(scars25,coords+vec2(0.,.5)).rgb;

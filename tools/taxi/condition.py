@@ -92,14 +92,17 @@ def press(obj,p,front,side):
                 upper=curve(.54,.822,y)*(1-curve(.978,1.23,y))
                 ridge=l-1.965-.083*q-.044*x
                 rib=max(0,1-abs(ridge)/.194);trough=max(0,1-abs(ridge+.182)/.125)
-                buckle=(.221*rib-.060*trough+.039*(1-curve(.096,.351,abs(q))))*upper*(1-.633*curve(.554,.836,abs(x)))
+                fang=max(0,1-abs(l-2.084+.34*q)/.083)
+                split=max(0,1-abs(l-1.933-.622*q)/.109)
+                buckle=(.17*rib-.052*trough+.059*fang-.046*split+.025*(1-curve(.096,.351,abs(q))))*upper*(1-.633*curve(.554,.836,abs(x)))
                 ahead=curve(1.61,2.356,l)
                 loose=tag in (1,2,5)
                 Z+=bend*hit*(.273*ahead+.032*rib)*(1-.69*loose)
-                X-=(1 if x>0 else -1)*bend*hit*ahead*(.052+.026*cos(32*y+4*q))
-                Y+=bend*hit*(buckle-.097*ahead+.024*upper*cos(23*x+3*l))*curve(1.6,1.74,l)
+                X-=(1 if x>0 else -1)*bend*hit*ahead*(.043+.017*max(0,1-abs(y-.717)/.092))
+                Y+=bend*hit*(buckle-.097*ahead)*curve(1.6,1.74,l)
                 if loose:
                     latch=curve(-.7,.65,x)
+                    X=x-.017*crush*q*curve(1.766,2.32,l)
                     Y=max(.043,y-.036*crush*mid-bend*(.193*latch-.027))
                     Z-=bend*(.062+.099*latch)*(1-.32*curve(.28,.54,y))
                     X+=bend*.054*latch

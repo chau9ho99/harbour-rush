@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="21.7.0-mongkok"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Harbour Rush — Hong Kong</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="21.8.0-mongkok"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Harbour Rush — Hong Kong</title>
 <style>
 *{box-sizing:border-box}body{font-variant-numeric:tabular-nums;margin:0;background:#121427;color:white;overflow:hidden;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hud{z-index:2}#loading{position:absolute;top:48%;width:100%;text-align:center;font-weight:bold;letter-spacing:normal;color:#ffdb54}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -4807,6 +4807,7 @@ void main(){
     warm17=true;state[0]=e;state[1]=t;state[2]=y;state[3]=tx;state[4]=ty;
     state[5]=f.x;state[6]=f.y;state[7]=f.z;state[8]=right.x;state[9]=right.y;state[10]=right.z;
     state[11]=+eco;state[12]=+wide;state[13]=+tt;state[14]=+(rm||zi<.75);
+    showRooms21(e,t,y,f,right,up,tx,ty,rx,ry);
     let west=-Infinity,east=Infinity;
     for(let k=0;k<planes17.length;k++){
        const off=planes17[k];if(off<e-2)west=off;
@@ -5449,7 +5450,7 @@ function fittingMaterial21(){
 
 // Street shops. Depth coordinates increase from the back wall toward the kerb.
 // The shell stays in the city batches. Only fittings and glass use close-range bins.
-const fit21=[],egg21=new gr(.5,6,4);
+const fit21=[],local21=[],egg21=new gr(.5,6,4);
 function room21(cx,cz,yaw,width,h,brand,tile,lot){
  // Aisles have the same depth on the cross streets. Only the frontage
  // scales to fit the width left by the corner party wall.
@@ -5499,7 +5500,7 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot){
  box(entry,.215,1.418,2.008,.055,.397,0x9d9285);
  box(entry,.25,1.287,1.98,.035,.103,0xe5d1a1,912);
  box(entry,1.452,.479,.031,2.31,.051,metal,912);
- fit21.push(glass=>{
+ fit21.push({cx,cz,S,C,w:width/2,fit(glass){
    const pane=(u,y,d,w,t)=>E(X(u,d),y,Z(u,d),w*k,t,1,0xffffff,0,yaw,vl,glass);
    const orb=(u,y,d,w,t,z,c,id=1154,a=0)=>point(u,y,d,w,t,z,c,id,a,egg21);
    const small=(u,y,d,w,t,z,c,id=1154,a=0)=>point(u,y,d,w,t,z,c,id,a);
@@ -5799,10 +5800,10 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot){
      card(aisle,2.047,-2.586,.844,.566,tech?36+lot%4:beauty?32+lot%4:books?40+lot%4:lot%8);
      clerk(staff*1.64,-1.572,accent,staff)
    }
- })
+ }})
 }
 function fitRooms21(){
- const first=Nh.length,solid=fittingMaterial21();
+ const solid=fittingMaterial21();
  const glass=new tn({transparent:true,depthWrite:false,uniforms:{cityLight:zf.uniforms.cityLight,opposite:{get value(){return zf.uniforms.shop14.value}},spin:Oa},vertexShader:fd,fragmentShader:`
     uniform sampler2D cityLight,opposite; varying vec4 ink; varying vec3 wp;varying vec3 norm;varying vec2 st;
     void main(){
@@ -5824,19 +5825,98 @@ function fitRooms21(){
       vec3 colour=light*.75+vec3(.056,.112,.13)+shops*(.49+f*.25)*mask;
       gl_FragColor=vec4(colour+rim*.175,.154+.395*f+.117*rim);
     }`});
- for(const fit of fit21)fit(glass);
- fit21.length=0;Kv();
- for(const b of Nh.slice(first)){
-   if(b.m.material===zf)b.m.material=solid;
-   b.local=new Map();b.nearby=[];b.m.layers.set(1);
-   for(const h of b.items){
-      const k=Math.floor(h.x/26)*1024+Math.floor(h.z/26);
-      if(!b.local.has(k))b.local.set(k,[]);
-      const id=b.paint[h.i+3];
-      h.range=id===1154||id>1155?(rm?16:22):rm?25:40;
-      b.local.get(k).push(h)
+ // Flush one room at a time to compact CPU storage. Only windows in a
+ // 3 × 3 cell neighbourhood can contribute, even at maximum draw distance.
+ // Size the instance buffers for the busiest such neighbourhood.
+ const cell=rm?32:48, batches=new Map();
+ for(const room of fit21){
+   room.fit(glass);
+   const cellKey=Math.floor(room.cx/cell)*1024+Math.floor(room.cz/cell);
+   for(const [key,p] of Ia){
+     let b=batches.get(key);
+     if(!b){
+        b={geo:p.geo,material:p.material===zf?solid:glass,
+           cells:new Map(),peak:new Map(),size:0};
+        batches.set(key,b)
+     }
+     const count=p.paint.length/4,paint=new Float32Array(p.paint);
+     const matrix=new Float32Array(p.matrices),extent=new Float32Array(count);
+     for(let i=0;i<count;i++){
+        let r=0;
+        for(let k=0;k<12;k++)r+=matrix[16*i+k]**2;
+        extent[i]=Math.sqrt(r)*.51
+     }
+     if(!b.cells.has(cellKey))b.cells.set(cellKey,[]);
+     b.cells.get(cellKey).push({cx:room.cx,cz:room.cz,S:room.S,C:room.C,w:room.w,
+           base:b.size+1,count,paint,matrix,extent});
+     b.size+=count;
+     for(let a=-1;a<=1;a++)for(let j=-1;j<=1;j++){
+       const i=cellKey+a*1024+j;
+       b.peak.set(i,(b.peak.get(i)||0)+count)
+     }
    }
-   b.items.length=0;b.matrices=new Float32Array(b.matrices);b.paint=new Float32Array(b.paint)
+   Ia.clear()
+ }
+ fit21.length=0;
+ for(const b of batches.values()){
+    const size=Math.max(...b.peak.values()),geo=b.geo.clone();
+    const tint=new vs(new Float32Array(size*4),4);
+    geo.setAttribute('paint',tint);
+    const mesh=new qr(geo,b.material,size);
+    mesh.frustumCulled=false;mesh.layers.set(1);mesh.count=0;
+    di.add(mesh);
+    local21.push({mesh,tint,cell,cells:b.cells,slots:new Uint32Array(size),near:[]})
+ }
+}
+// A wall blocks furniture seen from the back. Near grazing angles, project
+// the camera through the storefront and reject objects beyond a side wall.
+function showRooms21(e,t,y,f,right,up,tx,ty,rx,ry){
+ const small=rm||zi<.72,far=small?25:40,near=small?16:22;
+ for(const b of local21){
+   const {mesh,tint,cell,cells,slots,near:rooms}=b;
+   const key=Math.floor(e/cell)*1024+Math.floor(t/cell);
+   if(key!==b.key){
+     b.key=key;rooms.length=0;
+     for(let a=-1;a<=1;a++)for(let j=-1;j<=1;j++){
+       const list=cells.get(key+a*1024+j);
+       if(list)rooms.push(...list)
+     }
+   }
+   const m=mesh.instanceMatrix;
+   let count=0,start=Infinity,end=0;
+   for(const room of rooms){
+      const {cx,cz,S,C,w,matrix,extent,base,paint}=room;
+      const h=e-cx,z=t-cz,depth=h*S+z*C,off=h*C-z*S;
+      if(depth<.27||h*h+z*z>(far+6)*(far+6))continue;
+      const view=-h*f.x-z*f.z+(1.7-y)*f.y;
+      if(view< -6||Math.abs(h*right.x+z*right.z+(y-1.7)*right.y)>view*tx+6*rx)continue;
+      const trim=Math.abs(off)-w;
+      const side=off<0?-1:1,baseD=depth-.98;
+      const allowance=Math.hypot(trim,baseD);
+      for(let i=0;i<room.count;i++){
+        const j=i*16,k=i*4,id=paint[k+3],r=extent[i];
+        const x=matrix[j+12],p=matrix[j+14],dx=x-e,dz=p-t,dy=matrix[j+13]-y;
+        const dist=dx*f.x+dz*f.z+dy*f.y,range=id===1154||id>1155?near:far;
+        if(dist< -r||dx*dx+dz*dz>range*range)continue;
+        const reach=r+.132;
+        if(trim>0&&baseD>0){
+           const a=x-cx,c=p-cz;
+           if((.98-a*S-c*C)*trim-(w-side*(a*C-c*S))*baseD>reach*allowance)continue
+        }
+        if(Math.abs(right.x*dx+right.z*dz+right.y*dy)>dist*tx+reach*rx||
+           Math.abs(up.x*dx+up.z*dz+up.y*dy)>dist*ty+reach*ry)continue;
+        const slot=count++;
+        if(slots[slot]===base+i)continue;
+        slots[slot]=base+i;end=count;if(slot<start)start=slot;
+        for(let a=0;a<16;a++)m.array[slot*16+a]=matrix[j+a];
+        for(let a=0;a<4;a++)tint.array[slot*4+a]=paint[k+a]
+      }
+   }
+   mesh.count=count;
+   if(end>start){
+      m.clearUpdateRanges();m.addUpdateRange(start*16,(end-start)*16);m.needsUpdate=true;
+      tint.clearUpdateRanges();tint.addUpdateRange(start*4,(end-start)*4);tint.needsUpdate=true
+   }
  }
 }
 

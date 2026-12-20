@@ -121,3 +121,4 @@
 - Check the 31 requested fascia tiles plus four retained designs when painting the atlases. Put the large arches above the rain hood, use the pink Sa Sa and yellow Café de Coral variants, and improve the bank emblems and backlit lettering.
 - Share one procedurally drawn 1024px goods atlas across the 3D cabinets, products, menu panels and ATMs. Project the opposite storefront into the glazing and batch contact shade with the windows.
 - Extend the rooms around street corners. Leave 4.31 m for the last shop on the avenue and trim 10 cm from each side of the shared building line. Use separate ticket halls and lift lobbies in commercial buildings.
+- Size the close-range GPU instance buffers to the largest neighbourhood instead of all 580 shops. Cull fittings behind the side walls and skip untouched GPU slots. Three matched street views were pixel-identical after culling.

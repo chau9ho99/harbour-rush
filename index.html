@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="24.3.0-harbour"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="24.4.0-harbour"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
 <style>
 *{box-sizing:border-box}body{font-variant-numeric:tabular-nums;margin:0;background:#121427;color:white;overflow:hidden;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hud{z-index:2}#loading{position:absolute;top:48%;width:100%;text-align:center;font-weight:bold;letter-spacing:normal;color:#ffdb54}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -5911,6 +5911,7 @@ function fittingMaterial21(){
  const vertex=fd.replace('void main()', 'varying vec3 local21,side21; void main()')
    .replace('p=instanceMatrix*p;',`
       local21=p.xyz;side21=normal;
+      if(abs(paint.w-1168.)<.5)p.xz*=.851-1.421*p.y;
       if(abs(paint.w-1161.)<.5){
         p.x*=1.11-.84*smoothstep(-.09,.34,p.y);
         p.z*=.72+.35*smoothstep(.1,.37,p.y);
@@ -5963,6 +5964,14 @@ function fittingMaterial21(){
       mat*=.83+.24*smoothstep(-.35,.04,p.y);
       mat*=1.-.84*(1.-smoothstep(.016,.061,length(eye*vec2(.65,1.))));
       mat*=1.-.6*(1.-smoothstep(.007,.03,abs(p.y+.228-.21*x)))*(1.-smoothstep(.076,.122,x));
+   }else if(id==1168.){
+      float a=atan(local21.z+.0001,local21.x);
+      float branch=sin(a*23.+p.y*11.)*sin(a*31.-p.y*25.);
+      mat*=.97+.25*branch;
+      vec2 helix=fract(vec2(2.23*a,1.53*p.y+a*.15915))-.5;
+      float bulb=1.-smoothstep(.087,.195,length(helix));
+      mat=mix(mat,vec3(2.42,1.48,.4),bulb);
+      lighting=1.04;
    }else if(id==1167.){
       if(st.x>1.5)mat=vec3(.95,.915,.87);
       else{
@@ -6083,6 +6092,46 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot,baySide=0){
    const horizontal=new An().setFromAxisAngle(as,yaw).multiply(new An().setFromAxisAngle(Ie(1,0,0),-Math.PI/2));
    const shadow=(u,d,w,z)=>E(X(u,d),.269,Z(u,d),w*k,z,1,0xffffff,1,horizontal,vl,glass);
    const skin=[0xbe8162,0xe2a781,0xc78e69,0xdca881][lot%4];
+   // Dress the *jambs* and soffits, not the sign faces. Keep bare bays
+   // interspersed so that each trader has a different arrangement.
+   const dress=(brand*11+lot*7+Math.abs(Math.round(cx+cz*3)))%11;
+   const ornament=(u,y,d,w,t,id)=>E(X(u,d),y,Z(u,d),w,t,1,Ct,id,yaw,vl,glass);
+   const warm=gold||optical||food, cool=counter||tech;
+   E(X(0,2.083),.152,Z(0,2.083),width*.982,3.021,1,warm?0xffbd68:cool?0xffe9cb:0xffcf87,2,horizontal,vl,glass);
+   if(dress<4||brand===24||brand===6||brand===7){
+     const at=entry+(lot%2?.447:-.447),hanging=1.983-.098*(lot%2);
+     const clip=hanging+Math.min(.188,k*.249);
+     small(at,(clip+2.697)*.5,.548,.023,2.697-clip,.015,0x961d21);
+     ornament(at,hanging,.57,Math.min(.533,k*.716),Math.min(.557,k*.747),3)
+   }
+   if((dress>=3&&dress<=7)||[24,6,7,14].includes(brand)){
+     ornament(0,baySide?2.78:h-.216,baySide?1.387:2.312,width-.119,.523,4)
+   }
+   function spruce(u,y,d,t){
+      const w=.612*t/k;
+      small(u,y+.086*t,d,w*.417,.172*t,t*.252,lot%2?0x7b2023:0xaa7936,1158);
+      small(u,y+.192*t,d,w*.134,.118*t,t*.114,0x694332,1156);
+      for(let i=0;i<3;i++){
+        const q=1-i*.202;
+        orb(u,y+(.369+i*.215)*t,d,w*q,.547*t,t*.592*q,[0x175538,0x235b3e,0x306137][i],1168,i*.473)
+      }
+      for(let i=0;i<5;i++){
+        const z=i*.126+.274,a=i*2.399-.821;
+        const radius=.289*(1.212-z);
+        orb(u+Math.sin(a)*radius*t/k,y+t*z,d+Math.cos(a)*radius*t,.071*t/k,.072*t,.071*t,i%2?0xffc644:0xc21e1c,1153)
+      }
+      ornament(u,y+1.052*t,d+.02,t*.323,t*.323,5);
+   }
+   if((dress===1||dress===4||dress===8||[6,7,14,24].includes(brand))&&k>.652){
+     if(gold||optical){
+       small(-2.792,1.445,.384,.48,.027,.916,0x99744c,1158);
+       spruce(-2.792,1.459,.386,.827);
+     }
+     else if(food)spruce((entry>1?-1.63:1.79)+.773,1.353,-1.08,.679);
+     else if(counter)spruce(2.568,1.352,-1.252,.721);
+     else if(tech)spruce((lot%2?1:-1)*2.973,1.078,.385,.715);
+     else if(!lobby&&!sport)spruce((lot%2?1:-1)*2.747,2.116,.373,.458);
+   }
    function clerk(u,d,shirt,flip=1,sitting=false){
       shadow(u,d+.045,.931,.693);
       const t=1.03+lot%3*.046-(sitting?.351:0);
@@ -6457,11 +6506,106 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot,baySide=0){
    }
  }})
 }
+// One small transparent sheet for all window decorations. Pine sprays and
+// their cast shadows, the ribbons and the warm festoons use separate strokes.
+function season24(){
+ const g=rr(768,512);
+ let seed=88354;const r=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const pick=a=>a[Math.floor(r()*a.length)],tau=Math.PI*2;
+ const greens=['#15362b','#33633a','#203a26','#12251e','#347343','#256554','#627646','#203c2d'];
+ function dot(x,y,r,c){
+    g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=c;g.fill()
+ }
+ function line(x,y,a,b,w,c){
+    g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.strokeStyle=c;g.lineWidth=w;g.stroke()
+ }
+ function bulb(x,y,k,c){
+   const halo=g.createRadialGradient(x,y,0,x,y,k*5);halo.addColorStop(0,c);
+   halo.addColorStop(.25,c+'88');halo.addColorStop(1,c+'00');
+   dot(x,y,k*5,halo);dot(x,y,k,c);dot(x-.15*k,y-.125*k,.57*k,'#fff9e9')
+ }
+ function pine(x,y,a,l){
+   const dx=Math.cos(a),dy=Math.sin(a);
+   line(x,y,x+dx*l,y+dy*l,2,'#122517');
+   for(let k=0;k<12;k++){
+     const f=l*k/12,xx=x+f*dx,yy=y+f*dy,p=l*(.17+r()*.41);
+     for(const sign of [-1,1]){
+       let b=a+sign*(.224+r()*.657);
+       line(xx,yy,xx+Math.cos(b)*p,yy+Math.sin(b)*p,.88+r()*1.44,pick(greens))
+     }
+   }
+ }
+ const wreath=t=>[175+113*Math.cos(t),168+113*Math.sin(t)];
+ g.lineCap='round';
+ for(let i=0;i<112;i++)dot(...wreath(i*tau/112),26,'#102a20');
+ for(let i=0;i<145;i++){
+   let t=i*tau/145;
+   pine(...wreath(t),t+1.44+(r()-.5)*2,20+r()*21)
+ }
+ for(let i=0;i<42;i++){
+   let [x,y]=wreath(i*tau/42);
+   if(i%2===0){
+     x+=r()*23-12;y+=r()*17-8;
+     const c=pick(['#db281d','#d4a346','#d5281a','#ac1819','#fbc360']);
+     dot(x,y+2,12,'#220d0731');dot(x,y,9,c);dot(x+3,y-4,3,'#fff7cd')
+   }else bulb(x,y,2.9,'#ffbf54')
+ }
+ g.save();g.translate(176,269);g.rotate(-.19);
+ for(let i of [-1,1]){
+   g.scale(-1,1);
+   g.fillStyle='#a41519';g.fill(new Path2D('M0 0 Q-31 -1 -49 54 L-30 42 L-24 61 L7 3 Z'));
+   g.fillStyle='#ed3030';g.fill(new Path2D('M0 0 Q-78 -61 -62 12 Q-49 31 2 5 Z'));
+   g.fillStyle='#880e11';g.fill(new Path2D('M-5 3 Q-51 -6 -50 11 Z'));
+   line(-31,-17,-12,-6,3,'#ff8571')
+ }
+ dot(0,1,13,'#ff4038');dot(-3,-2,4,'#ffcb6b');g.restore();
+ // Hero star on top of the miniature trees.
+ g.save();g.translate(517,154);
+ for(let i=0;i<5;i++){
+   let a=i*tau/5-tau*.25;
+   line(51*Math.cos(a),51*Math.sin(a),51*Math.cos(a+tau*.4),51*Math.sin(a+tau*.4),7,'#fff186')
+ }
+ bulb(0,0,16,'#ffac29');g.restore();
+ // Three shallow swags sit under the awning, never over the sign lettering.
+ const wave=x=>378+46*Math.sin((x-19)/730*3*Math.PI)**2;
+ for(let x=19;x<=749;x+=3){
+    const y=wave(x);line(x,y,x+3,wave(x+3),5,'#13241c');pine(x,y,(r()-.29)*2.91,6+r()*10)
+ }
+ for(let x=25,n=0;x<753;x+=14,n++){
+   const y=wave(x),c=n%13===0?'#ed3921':'#ffbe53';
+   if(n%4===0)dot(x-5,y,6,n%12===0?'#ffd966':'#c3261e');
+   const l=n%6===2?30:6+r()*6;
+   line(x,y,x,y+l,1.4,'#806341');bulb(x,y+l,n%6===2?5:3.56,c)
+ }
+ const tex=ss(g);tex.anisotropy=4;return tex
+}
+
 function fitRooms21(){
  const solid=fittingMaterial21();
- const glass=new tn({transparent:true,depthWrite:false,uniforms:{cityLight:zf.uniforms.cityLight,opposite:{get value(){return zf.uniforms.shop14.value}},spin:Oa},vertexShader:fd,fragmentShader:`
-    uniform sampler2D cityLight,opposite; varying vec4 ink; varying vec3 wp;varying vec3 norm;varying vec2 st;
+ const glass=new tn({transparent:true,depthWrite:false,uniforms:{pine24:{value:season24()},cityLight:zf.uniforms.cityLight,opposite:{get value(){return zf.uniforms.shop14.value}},spin:Oa},vertexShader:fd,fragmentShader:`
+    uniform sampler2D cityLight,opposite,pine24; varying vec4 ink; varying vec3 wp;varying vec3 norm;varying vec2 st;
     void main(){
+      // The threshold pools and the seasonal dressing are part of the existing
+      // local glazing batch. They never cover the shop-name lightboxes.
+      if(ink.a>1.5){
+        if(ink.a<2.5){
+           vec2 p=st*2.-1.;
+           float spill=(1.-smoothstep(.0,.987,dot(p*vec2(.8,1.),p*vec2(.8,1.))))*(1.-smoothstep(.669,1.,abs(p.x)));
+           float slots=.73+.27*smoothstep(.021,.124,abs(fract(st.x*4.)-.5));
+           gl_FragColor=vec4(ink.rgb,.248*slots*spill);
+           return;
+        }
+        vec2 pos;
+        if(ink.a<3.5)pos=vec2(3.,507.)+vec2(343.,-327.)*vec2(st.x,1.-st.y);
+        else if(ink.a<4.5)pos=vec2(7.,172.)+vec2(754.,-158.)*vec2(st.x,1.-st.y);
+        else pos=vec2(433.,448.)+vec2(168.,-176.)*vec2(st.x,1.-st.y);
+        vec4 decal=texture2D(pine24,pos/vec2(768.,512.));
+        if(decal.a<.021)discard;
+        vec3 color=decal.rgb*(.762+smoothstep(.536,.93,decal.r)*.579);
+        if(ink.a>3.5)color+=vec3(.273,.176,.074)*smoothstep(.427,.83,decal.g);
+        gl_FragColor=vec4(color*ink.rgb,decal.a);
+        return;
+      }
       if(ink.a>.5){
         vec2 p=abs(2.*st-1.);
         float shadow=1.-smoothstep(.27,1.,dot(p,p));

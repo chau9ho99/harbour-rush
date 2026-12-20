@@ -187,3 +187,9 @@ The quay is stylised. Its repeating decorative motifs and simulated window inter
 Small groups leave gaps beside the refuge and along the bank. People move in both directions behind them. The same four close rigs plus a simplified distant rig share the wardrobe shader. Separate values govern clothes, gait, pace and proportions. Soft turns replace direction snaps. Phone, umbrella, scarf, coat, jacket, striped shirt, handbag and shopping bag variations have explicit attachment points. The opening street now has several different standing and conversation poses.
 
 These remain lightweight crowd characters with a limited vocabulary of faces and hairstyles. They follow short pavement paths and do not plan routes through a moving crowd. The finite-state check in `tests/census24.cjs` covers the crossing, station neighbourhood, retail streets and empty bridge.
+
+### 24.4 · Christmas on the high street
+
+Wreaths hang on the recessed door leaves. The strings follow the soffits below the illuminated names. The little trees sit on individual shop fittings and have three tapered tiers, a planter, ornaments and a star. A seeded 768 × 512 canvas shared by all shops contains the evergreen sprigs, lights, ribbon and star. The lights use no per-bulb meshes or point lights. The same glass batch draws warm threshold pools. All additions obey the existing room distance and sightline checks.
+
+The shop lighting is an approximation. Tint and intensity are fixed by shop type. Pedestrians don't cast moving shadows across these pools. A close profile can reveal that a wreath is a thin cutout. The trees and baubles have physical depth.

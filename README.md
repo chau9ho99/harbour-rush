@@ -1,8 +1,10 @@
 # 旺角飛車 · Harbour Rush
 
-**Iteration 24.3** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Desktop](screenshots/iteration-24/r3-land.jpg) · [Portrait](screenshots/iteration-24/r3-phone.jpg) · [Countdown](screenshots/iteration-24/r3-reference.jpg) · [View comparison](screenshots/iteration-24/r3-comparison.jpg)
+**Iteration 24.4** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Desktop](screenshots/iteration-24/r4-land.jpg) · [Portrait](screenshots/iteration-24/r4-phone.jpg) · [Countdown](screenshots/iteration-24/r4-reference.jpg) · [View comparison](screenshots/iteration-24/r4-comparison.jpg)
 
 Choose **開始比賽** to start the countdown, or **Free Roam** to explore Mong Kok. On a keyboard, Enter starts the countdown and F opens free roam. The opening scene uses a live view of Nathan Road and Argyle Street. Enable reduced motion in your system settings to hold the camera still.
+
+[See the Christmas harbour drive, shop windows, station and pedestrian close-ups](https://chau9ho99.github.io/harbour-rush/screenshots/iteration-24/). Each round includes the first countdown view without the HUD, the dimensions of the render buffer, draw calls and triangle counts. The left-hand comparison is a measured sketch of the supplied photo. You can also compare your original image in the browser without uploading it.
 
 ## Earlier releases
 

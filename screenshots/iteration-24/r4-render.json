@@ -1,0 +1,181 @@
+{
+  "build": "24.4.0-harbour",
+  "sha256": "bf3684e7b5d08d065083def4c3d011265a276d6a455b3f1e1c8c438b21709d46",
+  "bytes": 10345055,
+  "frames": {
+    "bridge": {
+      "calls": 55,
+      "triangles": 56635,
+      "gl": 0,
+      "eye": [
+        721.7986956521739,
+        2.49,
+        -304.876
+      ],
+      "buffer": [
+        927,
+        579
+      ],
+      "quality": 0
+    },
+    "cafe24": {
+      "calls": 63,
+      "triangles": 121119,
+      "gl": 0,
+      "eye": [
+        63.517,
+        1.489,
+        -110.234
+      ],
+      "buffer": [
+        927,
+        579
+      ],
+      "quality": 0
+    },
+    "friends": {
+      "calls": 65,
+      "triangles": 113738,
+      "gl": 0,
+      "eye": [
+        -23.31,
+        1.41,
+        -195.91
+      ],
+      "buffer": [
+        927,
+        579
+      ],
+      "quality": 0
+    },
+    "grocery": {
+      "calls": 75,
+      "triangles": 127910,
+      "gl": 0,
+      "eye": [
+        55.951,
+        1.54,
+        -98.2
+      ],
+      "buffer": [
+        927,
+        579
+      ],
+      "quality": 0
+    },
+    "jewellery": {
+      "calls": 72,
+      "triangles": 118624,
+      "gl": 0,
+      "eye": [
+        -8,
+        1.67,
+        -167.37
+      ],
+      "buffer": [
+        927,
+        579
+      ],
+      "quality": 0
+    },
+    "land": {
+      "gl": 0,
+      "calls": 79,
+      "triangles": 147829,
+      "eye": [
+        10.42,
+        1.13,
+        -171.9
+      ],
+      "buffer": [
+        1280,
+        720
+      ]
+    },
+    "phone": {
+      "gl": 0,
+      "calls": 47,
+      "triangles": 78204,
+      "eye": [
+        10.42,
+        1.4771240126382306,
+        -171.9
+      ],
+      "buffer": [
+        488,
+        1055
+      ]
+    },
+    "pylon": {
+      "calls": 65,
+      "triangles": 85670,
+      "gl": 0,
+      "eye": [
+        -5.42,
+        1.7,
+        -200.69
+      ],
+      "buffer": [
+        927,
+        579
+      ],
+      "quality": 0
+    },
+    "queue": {
+      "calls": 72,
+      "triangles": 132652,
+      "gl": 0,
+      "eye": [
+        -24.4,
+        1.62,
+        -195.574
+      ],
+      "buffer": [
+        927,
+        579
+      ],
+      "quality": 0
+    },
+    "reference": {
+      "calls": 58,
+      "triangles": 94094,
+      "gl": 0,
+      "eye": [
+        10.42,
+        1.63,
+        -171.9
+      ],
+      "fov": 74.02
+    },
+    "tinsel": {
+      "calls": 68,
+      "triangles": 89902,
+      "gl": 0,
+      "eye": [
+        -13.29,
+        1.537,
+        -176.702
+      ],
+      "buffer": [
+        927,
+        579
+      ],
+      "quality": 0
+    },
+    "watsons": {
+      "calls": 72,
+      "triangles": 106358,
+      "gl": 0,
+      "eye": [
+        56.53,
+        1.639,
+        -109.023
+      ],
+      "buffer": [
+        927,
+        579
+      ],
+      "quality": 0
+    }
+  }
+}

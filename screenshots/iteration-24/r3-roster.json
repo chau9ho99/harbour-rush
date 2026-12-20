@@ -1,0 +1,39 @@
+{
+  "street": {
+    "people": 1771,
+    "waiting": 631,
+    "walking": 1140,
+    "coats": 77,
+    "umbrellas": 137,
+    "bags": 213,
+    "phones": 61,
+    "heightScale": [
+      0.8207870705034583,
+      1.1129909808300436
+    ],
+    "walkPace": [
+      0.763,
+      1.6039153831144795
+    ]
+  },
+  "parties": {
+    "people": 44,
+    "waiting": 37,
+    "walking": 7,
+    "coats": 35,
+    "umbrellas": 3,
+    "bags": 8,
+    "phones": 3,
+    "heightScale": [
+      0.8207870705034583,
+      1.104
+    ],
+    "walkPace": [
+      0.763,
+      1.42
+    ]
+  },
+  "inside": 0,
+  "checks": 240,
+  "maxPeople": 102
+}

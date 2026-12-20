@@ -29,8 +29,8 @@
 </main>
 <footer><span>by Ronald Au Yeung　/　Made by Astra 6.3</span><a href="https://github.com/chau9ho99/harbour-rush">GitHub ↗</a></footer>
 <script>
-const el=id=>document.getElementById(id),v=el('round'),count=2;
-const labels={bridge:'橋上追車',leaving:'大橋入口',port:'向東望維港',turn:'轉入大橋',bridgeend:'南岸',waterfront:'海濱公路',glint:'水面倒影','m-bridge':'手機橫屏 · 大橋','m-leaving':'手機橫屏 · 橋頭','m-bridgeend':'手機橫屏 · 南岸',pylon:'旺角站 E 出口',exit:'港鐵入口',wing:'轉角北翼',queue:'等過馬路',jewellery:'周大福',steps:'入口扶手',pavement:'街道圖',zone:'行人安全島',land:'桌面開場',phone:'手機直屏開場',touch:'手機橫屏開場'};
+const el=id=>document.getElementById(id),v=el('round'),count=3;
+const labels={friends:'同行友伴',crowds:'等燈人群',line24:'近港鐵站',walkers:'行人路',party:'轉角近鏡',bridge:'橋上追車',leaving:'大橋入口',port:'向東望維港',turn:'轉入大橋',bridgeend:'南岸',waterfront:'海濱公路',glint:'水面倒影','m-bridge':'手機橫屏 · 大橋','m-leaving':'手機橫屏 · 橋頭','m-bridgeend':'手機橫屏 · 南岸',pylon:'旺角站 E 出口',exit:'港鐵入口',wing:'轉角北翼',queue:'等過馬路',jewellery:'周大福',steps:'入口扶手',pavement:'街道圖',zone:'行人安全島',land:'桌面開場',phone:'手機直屏開場',touch:'手機橫屏開場'};
 for(let i=count;i>0;i--)v.add(new Option('24.'+i+'.0',i));
 const arg=Number(new URLSearchParams(location.search).get('v'));if(arg>=1&&arg<=count)v.value=arg;
 const render=(name,n,f,target)=>{

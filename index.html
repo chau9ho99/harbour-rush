@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="24.2.0-harbour"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="24.3.0-harbour"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
 <style>
 *{box-sizing:border-box}body{font-variant-numeric:tabular-nums;margin:0;background:#121427;color:white;overflow:hidden;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hud{z-index:2}#loading{position:absolute;top:48%;width:100%;text-align:center;font-weight:bold;letter-spacing:normal;color:#ffdb54}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -9575,69 +9575,130 @@ var Um=people14;
 // denotes a walking cycle, negative R an idle with a small shift of weight.
 const by=new tn({uniforms:{time:hd,pools:Yo.pools,tubes:Yo.neonField,night:Gs},side:Nn,
  vertexShader:`
- uniform float time;varying vec3 tint15,point15,norm15;attribute vec4 paint;
+ uniform float time;
+ attribute vec4 paint;
+ attribute vec4 wardrobe24;
+ varying vec3 tint15,point15,norm15;
+ varying vec4 cloth24;
  void main(){
-   vec3 p=position;
-   vec3 coat=abs(instanceColor);
-   float key=fract(53.5*coat.x+26.85*coat.z+14.67*coat.y);
+   vec3 p=position, coat=abs(instanceColor);
+   float key=wardrobe24.x, cut=wardrobe24.y, tone=fract(wardrobe24.z);
+   float action=floor(wardrobe24.z);
+   float gait=.726+fract(tone*17.1)*.777;
    float active15=step(.0,instanceColor.r);
-   float t=time*(5.24+.75*key)+13.*key;
-   float step15=sin(t)*active15;
+   float t=time*(3.181+gait*2.049)+17.34*key;
+   float step15=sin(t)*active15*(.38+.62*abs(wardrobe24.w));
    float h=paint.a;
-   float sign15=sign(position.x);
-   float swing15=step15*sign15;
+   float sign15=sign(position.x),swing15=step15*sign15;
+   vec3 col=paint.rgb;
+   // Gait, a softer knee and a different break in the stride by person.
    if(h==1.||h==2.){
-    // Pendular swing from the hip, fold at the trailing knee.
-    float arc=.415*swing15,fold=.53*max(0.,sign15*cos(t))*active15;
-    if(p.y<.43){
-      float y=p.y-.43;
-      p.zy=mat2(cos(fold),sin(fold),-sin(fold),cos(fold))*vec2(p.z,y);
-      p.y+=.43;
-    }
-    p.zy=mat2(cos(arc),sin(arc),-sin(arc),cos(arc))*vec2(p.z,p.y-.88);
-    p.y+=.88-.058*step15*step15;
-    p.z+=.04*sign15*(1.-active15);
+     float arc=(.278+.098*gait)*swing15;
+     float fold=.47*max(0.,sign15*cos(t))*active15;
+     if(p.y<.43){
+       p.zy=mat2(cos(fold),sin(fold),-sin(fold),cos(fold))*vec2(p.z,p.y-.43);
+       p.y+=.43;
+     }
+     p.zy=mat2(cos(arc),sin(arc),-sin(arc),cos(arc))*vec2(p.z,p.y-.88);
+     p.y+=.88-.043*step15*step15;
+     p.z+=.083*sign15*(1.-active15)*sin(31.1*key);
    }
-   if(h>2.5&&h<6.5){
-     float bend=step(.69,key)*(1.-active15)*step(.0,p.x);
-     float a=-.34*swing15+.28*bend+.056*sin(t*.51+sign15);
-     if(p.y<1.097){
-       float k=1.45*bend+.12*active15;
+   if(h>2.5&&h<6.5||h==11.){
+     bool screen=action==2.&&p.x>.0,hold=action==3.&&p.x<.0;
+     float prop=action==1.&&p.x>0.?1.:0.;
+     float a=-.316*swing15+.044*sin(t*.51+sign15)+.096*(key-.5);
+     a*=1.-prop*.75;
+     if(screen||hold)a=screen?-.513:-.353;
+     bool rest=active15<.5&&action==0.&&cut<.41;
+     bool folded=active15<.5&&action==0.&&cut>.58;
+     if(rest)a=.275;
+     if(folded)a=-.269;
+     if(p.y<1.144){
+       float k=screen?-1.34:hold?-1.142:rest?-.82:folded?-.987:-.155*key*active15;
+       k*=1.-smoothstep(.987,1.145,position.y);
        p.zy=mat2(cos(k),sin(k),-sin(k),cos(k))*vec2(p.z,p.y-1.097);
        p.y+=1.097;
      }
      p.zy=mat2(cos(a),sin(a),-sin(a),cos(a))*vec2(p.z,p.y-1.329);
      p.y+=1.329;
+     if(folded){
+       float q=1.-smoothstep(.875,1.101,position.y);
+       p.x-=q*.315*sign15;p.y+=q*(.131+sign15*.038);p.z+=q*.076;
+     }
+     if(rest)p.x-=.106*sign15*(1.-smoothstep(.881,1.16,position.y));
+     if(screen)p.x-=.073*(1.-smoothstep(.91,1.318,position.y));
+     if(hold)p.x+=.081*(1.-smoothstep(.91,1.318,position.y));
    }
-   if(p.y>1.44){
-    float s=sin(t*.28)*(.17+key*.36)+.27*(key-.5);
-    p.xz=mat2(cos(s),sin(s),-sin(s),cos(s))*p.xz;
-    p.z-=max(0.,key-.54)*.077;
+   if(h==0.)p.y-=.157*(1.-smoothstep(.76,1.17,p.y))*step(.654,cut);
+   if(h==1.&&paint.r<.4)col=mix(vec3(.115,.123,.164),mix(vec3(.182,.278,.385),vec3(.501,.469,.427),step(.56,key)),step(.47,tone));
+   if(h==1.&&paint.r>.4)col=vec3(.146,.127,.139);
+   if(h==2.)col=mix(col*.58,vec3(.858,.856,.831),step(.586,tone));
+   if(h==0.||h==3.||h==4.&&position.y>.96&&cut>.37)col=coat*(.963+.057*sin(31.*p.y+41.*key));
+   else if(h==4.||h==7.)col=mix(vec3(.58,.346,.249),vec3(1.,.764,.621),.34+.659*key);
+   if(h==9.)col*=.686+1.376*tone;
+   if(h==10.)col=mix(vec3(.156,.149,.176),vec3(.341,.383,.414),tone);
+   if(h==17.&&action==1.)p=vec3(0.);
+   if(h==11.)col=mix(vec3(.91,.692,.438),vec3(.974,.834,.812),step(.58,tone))*col;
+   if(h==13.)col=mix(vec3(.161,.218,.284),vec3(.864,.289,.176),step(.512,tone));
+   if(h==14.)col=mix(vec3(.153,.127,.157),coat*1.187,step(.369,tone));
+   if(h==15.)col=coat*.764;
+   if(h==16.)col=vec3(.12,.103,.102)*(.63+tone);
+   if(p.y>1.44&&h!=12.){
+     float nod=action==2.?.331:sin(t*.231)*.059;
+     float s=sin(t*.28)*(.11+key*.252)+.376*(key-.5);
+     p.zy=mat2(cos(nod),sin(nod),-sin(nod),cos(nod))*vec2(p.z,p.y-1.448);
+     p.y+=1.448;
+     p.xz=mat2(cos(s),sin(s),-sin(s),cos(s))*p.xz;
    }
-   p.x+=(1.-active15)*sin(t*.29)*.021*p.y;
-   p.y+=smoothstep(.02,1.,p.y)*(.012-.016*cos(2.*t))*active15;
-   vec3 col=paint.rgb;
-   if(h==0.||h==3.)col=coat*(.92+.082*sin(31.*p.y+41.*key));
-   if(h==4.||h==7.)col=mix(vec3(.62,.35,.218),vec3(.962,.722,.561),key);
-   if(h==1.)col*=mix(vec3(.8,.83,.96),vec3(1.72,1.47,1.17),step(.52,key));
-   if(h==2.)col*=key>.63?3.4:1.;
-   if(h==9.)col*=.81+2.08*key;
+   if(h==11.&&action!=1.||h==12.&&action!=2.||h==13.&&cut<.673||
+       h==14.&&key<.542||h==15.&&(cut<.359||cut>.659)||h==16.&&key<.635)p=vec3(0.);
+   p.z-=smoothstep(.868,1.498,p.y)*(.026*key+.027*active15);
+   float weight=(1.-active15)*(key-.5);
+   p.x+=weight*.196*smoothstep(.065,.869,p.y)+(1.-active15)*sin(t*.29)*.021*p.y;
+   p.y+=weight*p.x*.195*smoothstep(.769,1.299,p.y);
+   if(h==1.||h==2.)p.x+=sign15*(tone-.5)*.146*(1.-smoothstep(.094,.81,p.y));
+   p.y+=smoothstep(.02,1.,p.y)*(.015-.016*cos(2.*t))*active15;
    tint15=col;
+   cloth24=vec4(position,h==0.?cut:-1.);
    point15=(instanceMatrix*vec4(p,1.)).xyz;
    norm15=normalize(mat3(instanceMatrix)*normal);
    gl_Position=projectionMatrix*viewMatrix*vec4(point15,1.);
  }`,fragmentShader:ud+`
  varying vec3 tint15,point15,norm15;
+ varying vec4 cloth24;
  uniform sampler2D tubes,pools;
  void main(){
    vec2 uv=vec2(0.,1.)+vec2(1.,-1.)*(point15.xz+vec2(144.,490.))/vec2(448.,752.);
    vec3 light=texture2D(pools,uv).rgb,neon=texture2D(tubes,uv).rgb;
    vec3 n=normalize(norm15),v=normalize(cameraPosition-point15);
    float rim=pow(1.-min(1.,abs(dot(n,v))),2.);
-   vec3 color=tint15*(vec3(.282,.341,.444)+.25*n.y+.062*n.z+light*.565+neon*.35);
-   color+=rim*(light*.11+neon*.15+vec3(.031,.038,.042));
-   color*=.42+.58*smoothstep(.14,.86,point15.y);
-   color*=.84/(1.+.19*max(color.r,max(color.g,color.b)));
+   vec3 cloth=tint15;
+   if(cloth24.w>=0.){
+     vec3 u=cloth24.xyz;
+     float openJacket=1.-smoothstep(.046,.065,abs(u.x)+.085*(1.28-u.y));
+     if(cloth24.w<.214){
+        float bands=1.-smoothstep(.11,.183,abs(fract(u.y*12.62)-.5));
+        cloth=mix(cloth,vec3(.87,.84,.772),bands*.592);
+     }else if(cloth24.w<.439){
+        cloth*=.82+.19*smoothstep(.01,.16,fract(u.y*10.));
+        if(u.z<0.)cloth+=vec3(.33,.31,.261)*(1.-smoothstep(.004,.009,abs(u.x)));
+     }else if(cloth24.w<.812&&u.z<0.){
+        cloth=mix(cloth,vec3(.84,.807,.746),openJacket);
+        cloth*=.971-.217*smoothstep(.9,1.,sin(51.*abs(u.x)+1.63));
+     }else{
+        cloth*=.93+.084*sin(54.*u.x+u.y*21.);
+        if(u.z<0.&&u.y>1.015&&u.y<1.227&&u.x>.041&&u.x<.118)cloth*=1.201;
+     }
+     cloth*=.71+.28*smoothstep(.76,.978,u.y);
+   }
+   vec3 fill=vec3(.398,.441,.504)+.213*n.y+.143*max(0.,n.z)+light*.627+neon*.411;
+   float corner=exp(-.124*abs(point15.z+202.))*(1.-smoothstep(18.,26.,abs(point15.x+30.)));
+   vec3 light24=mix(vec3(.684,.292,.15),vec3(.17,.395,.549),smoothstep(-30.,-14.,point15.x));
+   fill+=light24*corner*(.155+.377*max(0.,-n.z));
+   vec3 color=cloth*fill;
+   color+=rim*(light*.16+neon*.223+vec3(.053,.059,.069)+corner*light24*.219);
+   color*=.537+.463*smoothstep(.14,.83,point15.y);
+   color*=.949/(1.+.17*max(color.r,max(color.g,color.b)));
    gl_FragColor=vec4(haze(color,point15),1.);
  }`});
 function cast15(style){
@@ -9652,22 +9713,36 @@ function cast15(style){
   const w=style===1?.178:.206;
   iy([[.762,w*.93,.126,.121,.065],[.93,w*.876,.129,.122,.069],[1.105,w*.79,.141,.101,.063],[1.302,w,.164,.106,.083],[1.373,w*.936,.146,.097,.053],[1.409,.092,.09,.067,.047]],c,0);
   band([0,1.349,0],[0,1.544,-.011],.146,.124,c,7);
-  form(0,1.56,-.027,.217,.281,.246,c,7,head);
-  form(0,1.632,-.002,.232,.18,.25,hair,9);
+  form(0,1.557,-.03,.217,.276,.246,c,7,head);
+  form(0,1.644,-.007,.243,.161,.26,hair,9);
   form(0,1.575,.043,.211,.221,.183,hair,9);
   form(0,1.548,-.144,.035,.042,.033,c,7);
   E(0,1.505,-.142,.041,.007,.011,0x7c4c41,8);
+  // Door-side bodywork shares the four existing near rigs. The extra
+  // pieces collapse for outfits which don't use them.
+  E(.294,.54,-.087,.143,.326,.326,0xfff8f3,11);
+  E(.294,.663,-.087,.148,.065,.329,0x852919,11);
+  for(let s of [-1,1]){
+     band([.289,.692,-.1+.123*s],[.271,.859,-.111],.016,.014,0x613423,11,4);
+     E(.098*s,1.555,-.008,.044,.075,.051,c,7);
+  }
+  E(.188,1.279,-.289,.088,.165,.019,0x252530,12);
+  E(.188,1.287,-.278,.077,.149,.005,0xd9e4e7,12);
+  form(0,1.39,-.023,.345,.136,.341,Ct,13);
+  E(-.103,1.214,-.178,.077,.332,.056,Ct,13);
+  if(style!==2)form(0,1.331,.129,.36,.212,.215,Ct,15);
+  if(style===1)form(0,1.716,.057,.159,.151,.183,Ct,16);
   if(style===1){
     form(0,1.509,.086,.242,.362,.196,hair,9);
     form(0,1.496,.172,.094,.312,.156,hair,9);
-    iy([[.537,.226,.164,.184,.063],[.82,.176,.12,.136,.066],[.946,.142,.091,.127,.072]],0x393342,1);
-    E(.252,.687,.02,.117,.248,.275,0xa77143,8);
-    E(.257,.807,.02,.125,.026,.28,0x362115,8);
-    E(.306,.696,.024,.013,.104,.176,0xc68b52,8);
-    band([.18,1.349,0],[.25,.824,.102],.031,.031,0xb27342,8,4)
+    iy([[.537,.226,.164,.184,.063],[.82,.176,.12,.136,.066],[.946,.142,.091,.127,.072]],0x393342,10);
+    E(.252,.687,.02,.117,.248,.275,0xa77143,17);
+    E(.257,.807,.02,.125,.026,.28,0x362115,17);
+    E(.306,.696,.024,.013,.104,.176,0xc68b52,17);
+    band([.18,1.349,0],[.25,.824,.102],.031,.031,0xb27342,17,4)
   }else if(style===2){
-    form(0,1.657,-.029,.239,.154,.266,0x4c3734,8);
-    form(0,1.635,-.137,.236,.025,.235,0x513f3a,8);
+    form(0,1.657,-.029,.239,.154,.266,0x4c3734,14);
+    form(0,1.635,-.137,.236,.025,.235,0x513f3a,14);
     form(0,1.12,.172,.352,.535,.214,0x34363e,8);
     form(0,1.027,.259,.268,.261,.12,0x4b474a,8);
     E(0,1.091,.319,.202,.012,.009,0x999389,8)
@@ -9718,15 +9793,24 @@ const br=cast15(0),walkers15=[br,cast15(1),cast15(2),cast15(3)];
 const feet15=Ml(new Yr,hm,148);
 feet15.layers.set(1);feet15.renderOrder=2;
 const hats8=Pr(new pn(),()=>{
- E(0,1.62,-.182,.023,.876,.023,0x24202a);
- E(0,2.138,-.182,.046,.131,.046,0x171d26);
- E(0,1.943,-.182,1.24,.263,1.24,Ct,0,0,new qi(.135,.5,1,10,1,false));
- Kn(Ie(0,1.207,-.18),Ie(-.242,1.091,.009),.072,.075,0x976252)
+ // Ribs meet the hem of a domed canopy. The left grip is shared with the
+ // walker pose, and the shaft begins just below the wrist.
+ const x=-.174,z=-.291;
+ E(x,1.674,z,.019,.988,.019,0x6d7274);
+ E(x,1.215,z,.041,.232,.041,0x1a1823);
+ E(x,2.187,z,.042,.129,.042,0x14161f);
+ E(x,1.832,z,1.32,.683,1.32,Ct,0,0,new gr(.5,12,4,0,2*le,le*.027,le*.439));
+ for(let j=0;j<12;j++){
+    const a=j*le/6,b=(j+1)*le/6;
+    const end=t=>Ie(x+.655*fe(t),1.868,z+.655*ne(t));
+    Kn(end(a),end(b),.015,.022,0xe7e3d9);
+    Kn(Ie(x+.398*fe(a),2.091,z+.398*ne(a)),end(a),.01,.013,0x342c35)
+ }
 });
 const cover8=new qr(hats8.geometry,new tn({uniforms:{night:Gs},vertexShader:`
  varying vec3 c;attribute vec4 paint;
  void main(){vec4 p=instanceMatrix*vec4(position,1.);
- c=paint.rgb*instanceColor*(.54+.36*normal.y+.14*normal.z+.11*normal.x);
+ c=paint.rgb*instanceColor*(.754+.29*normal.y+.14*normal.z+.11*normal.x);
  gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:ud+`
  varying vec3 c;void main(){gl_FragColor=vec4(c*(1.-night*.36),1.);}`}),48);
 cover8.frustumCulled=false;cover8.layers.set(1);di.add(cover8);cover8.setColorAt(0,new ut());br.setColorAt(0,new ut());
@@ -9804,13 +9888,50 @@ for(let i=Um.length-1;i>=0;i--)if(market.obstructed(Um[i]))Um.splice(i,1);
     if(a.x>109.09&&a.x<115.32&&a.z< -385&&a.z> -422)Um.splice(i,1)
  }
  for(let [u,w,yaw] of [[113.53,-404.3,-1.334],[112.951,-402.36,-1.927],[112.728,-408.46,-1.222],[113.212,-409.43,-2.1],[112.863,-414.73,-1.883],[112.792,-397.65,-.71],[113.7,-395.687,-2.75]])shopper(u,w,yaw);
- // Queues leave a clear walk through to the entrance and both signal posts.
- for(let j=0;j<41;j++){
-   const x=-13.04-j*.84+.25*Math.sin(j*4.2);
-   if(j===8||j===9||j===17||j===27||j===32)continue;
-   shopper(x,-199.938-rand()*1.25,le*(.81+.36*rand()),j%7!==4)
+ // Small parties outside the bank. Use a clear longitudinal lane behind
+ // the waiting groups for people walking both ways to the station.
+ function party24(x,z,friends,angle,prop=0){
+   for(let k=0;k<friends.length;k++){
+     const [u,v,face,pose,height,col]=friends[k],n=Um.length;
+     shopper(x+u,z+v,angle+face,true);
+     if(n===Um.length)continue;
+     const a=Um[n];
+     a.party24=true;a.size=height;a.pose=pose;a.c=col;a.bag=false;
+     a.umbrella=prop===1&&k===0;a.carry=prop===2&&k===0;a.phone=prop===3&&k===0
+   }
  }
- for(let i=0;i<8;i++)shopper(-11.66-rand()*.85,-175.95+rand()*4.28,-le*.544+rand()*.41);
+ const chalk=0xf6eee0,ink=0x171c25,denim=0x406387,brick=0xc94b39,gold=0xe69640;
+ party24(-14.1,-200.41,[[0,0,-.11,0,.988,0x334355],[-.71,-.162,.386,1,.889,0xefe6ce],[-.993,-.92,-.424,2,1.07,ink]],le,1);
+ party24(-16.57,-200.17,[[0,0,-.66,1,.89,brick],[-.603,.03,.59,3,1.031,0x7a8375],[-.18,-.734,-.1,2,.841,0x3a3a4a]],le,2);
+ party24(-19.312,-200.48,[[0,0,-.541,0,1.081,denim]],le,3);
+ party24(-20.41,-200.39,[[0,0,1.018,0,.932,0xc7af99],[-.692,.231,-.921,1,.994,0x5a3148]],le,2);
+ party24(-23.42,-200.114,[[0,0,.134,2,1.055,ink],[-.663,-.374,-.68,0,.936,0xa7c1c3],[-1.41,.051,.326,1,.865,0xdf5053],[-1.12,-.847,-.725,0,1.023,0xe8c598]],le,1);
+ party24(-26.184,-201.212,[[0,0,-.621,1,1.041,0x455c5f]],le,2);
+ party24(-28.12,-200.45,[[0,0,-.426,0,1.059,ink],[-.804,.04,.113,2,.919,gold],[-1.405,-.592,-.412,0,1.104,0x93b0cc]],le,3);
+ party24(-31.861,-200.288,[[0,0,-.971,3,1.055,0x385485],[-.778,-.574,1.082,1,.946,0xc7426e]],le,0);
+ party24(-34.26,-200.558,[[0,0,.17,0,.972,chalk]],le,1);
+ party24(-36.67,-200.189,[[0,0,.479,2,1.065,0x58504b],[-.674,-.213,-.677,0,.965,0x394653],[-1.188,-.712,.811,1,1.023,0xcdd0cd]],le,2);
+ party24(-40.71,-200.914,[[0,0,-.53,0,.973,ink]],le,3);
+ party24(-43.21,-200.187,[[0,0,.92,1,.953,denim],[-.84,-.193,-.93,3,1.068,0xd99b77]],le,2);
+ party24(-46.54,-200.377,[[0,0,.262,0,1.024,0x523c4f]],le,0);
+ for(const [x,z,d,metres,speed,pose,col]of [
+  [-20.4,-201.752,-1,3.061,.815,1,0xde9377],[-21.22,-202.456,1,3.871,1.35,2,0x323a5b],
+  [-28.192,-201.927,1,2.887,1.137,0,0xdec4a9],[-29.193,-202.481,-1,3.072,.926,1,0x415744],
+  [-35.63,-202.118,-1,3.822,1.262,0,0x989eb6],[-43.55,-201.922,1,2.791,1.42,2,0x862931],
+  [-47.147,-202.559,-1,2.01,.763,3,0xe6d3b6]]){
+    const n=Um.length;
+    shopper(x,z,d*le*.5,false);
+    if(n===Um.length)continue;
+    Object.assign(Um[n],{party24:true,wait:false,pose,c:col,umbrella:false,carry:pose===0,walk24:metres,pace24:speed})
+ }
+ for(const [x,z,h,pose,size,c] of [[-11.911,-174.024,.46,0,1.089,ink],[-12.531,-174.337,1.762,2,.929,denim],
+     [-11.561,-172.48,1.322,1,.935,chalk],[-12.224,-171.686,2.117,3,.944,brick],[-12.312,-175.922,1.27,0,.997,gold]]){
+    party24(x,z,[[0,0,0,pose,size,c]],h,pose===1?2:0)
+ }
+ // A customer facing a cash point, a friend standing back, and two readers at the shop window.
+ party24(-27.408,-202.972,[[0,0,.06,0,.997,0x4b676a],[-.798,.182,1.034,1,.942,0xccb19a]],0);
+ party24(-39.836,-202.935,[[0,0,.613,2,1.012,0x815846],[-.884,.028,-.354,1,.96,0xcd967a]],0);
+ party24(-47.294,-201.018,[[0,0,.321,2,1.02,0x9397a6],[-.629,-.326,-.132,1,.902,0x97313a]],le);
  for(let a of Um)if(a.x===112.951){a.c=0xf3c679;a.pose=3;a.size=1.006;a.umbrella=false}
 
  for(let i=0;i<21;i++){
@@ -9832,6 +9953,44 @@ for(let i=Um.length-1;i>=0;i--)if(market.obstructed(Um[i]))Um.splice(i,1);
    a.col15=new ut().setRGB(...xl(a.c));if(a.wait)a.col15.r*=-1
  }
 }
+// Stable per-person parameters. Keep clothes, accessories, speeds and
+// heights independent from the game RNG and consistent across quality levels.
+{
+ let seed=371118;
+ const r=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const palette=[0x222127,0x2c3646,0xf5ecdd,0x987e71,0xd9e0e8,0x534c46,0x5b3c38,0x1f3936,0x254775,
+   0x832e39,0x539ca5,0xcebba1,0x3a4f57,0xc05754,0xabae8b,0xb197af,0x6f6f77,0x1c2535,0xd18e41,0x235364];
+ const covers=[];
+ for(let i=0;i<Um.length;i++){
+    const a=Um[i];a.key24=r();a.phase24=r()*2*le;
+    if(!a.party24&&a.x!==112.951){
+      if(r()<.781)a.c=palette[Math.floor(r()*palette.length)];
+      a.size=.83+r()*.283;
+      if(!a.umbrella&&a.wait&&a.pose!==1&&r()<.125)a.umbrella=true;
+      a.phone=a.wait&&a.pose!==1&&r()<.192;
+      a.carry=!a.bag&&!a.phone&&a.pose!==1&&r()<.239;
+      if(a.wait){
+         const dx=(r()-.5)*.34,dz=(r()-.5)*.445;
+         const nx=a.x+dx,nz=a.z+dz;
+         if(!nearFixture16(nx,nz)&&!market.obstructed({x:nx,z:nz})&&
+             !Um.some(b=>b!==a&&Math.abs(nx-b.x)<.487&&Math.abs(nz-b.z)<.49)){
+           a.x=nx;a.z=nz
+         }
+         a.h+=(r()-.5)*1.114;
+      }
+    }
+    if(a.umbrella){
+       if(a.z< -200&&a.z> -212&&a.x< -10&&a.x> -13.618||
+          covers.some(b=>(a.x-b.x)**2+(a.z-b.z)**2<2.251))a.umbrella=false;
+       else covers.push(a)
+    }
+    if(!a.wait&&!a.party24&&Math.abs(Math.sin(a.h))<.3&&r()<.39)a.h+=le;
+    a.width24=(.861+.274*r())*Math.sqrt(a.size);
+    a.walk24=a.walk24||1.287+.548*r();a.pace24=a.pace24||.768+.836*r();
+    a.cut24=r();a.tint24=r();a.hair24=r();a.carry=a.carry&&!a.phone&&!a.umbrella;
+    a.col15.setRGB(...xl(a.c));if(a.wait)a.col15.r*=-1;
+ }
+}
 const farPeople15=(()=>{
  const geo=Pr(new pn,()=>{
    iy([[.727,.179,.123,.124,.06],[1.324,.21,.146,.127,.063],[1.401,.116,.122,.105,.024]],0xffffff,0);
@@ -9845,6 +10004,10 @@ const farPeople15=(()=>{
  const m=Ml(geo.geometry,by,188);m.setColorAt(0,new ut());m.layers.set(1);return m
 })();
 const crowd15=[...walkers15,farPeople15,cover8,feet15];
+for(const batch of [...walkers15,farPeople15]){
+ const w=new vs(new Float32Array(batch.instanceMatrix.count*4),4);
+ w.setUsage(af);batch.geometry.setAttribute('wardrobe24',w)
+}
 const face15=Ie(),scale15=Ie(),man15=Ie(),shadow15=new An().setFromAxisAngle(Ie(1,0,0),-le/2);
 function wy(){
  for(let batch of crowd15)batch.count=0;
@@ -9856,8 +10019,11 @@ function wy(){
    const dx=a.x-rn.position.x,dz=a.z-rn.position.z,r=dx*dx+dz*dz;
    const forw=dx*face15.x+dz*face15.z;
    if(r>range*range||forw<-3.2||Math.abs(dx*face15.z-dz*face15.x)>slope*(forw+Math.abs(face15.y)*rn.position.y)+4.)continue;
-   let walk=sn*(.391+(a.id%5)*.046)+a.id*1.37;
-   let u=a.wait?0:1.84*ne(walk),h=a.h+(a.wait?.076*ne(walk*1.72):(fe(walk)<0?le:0));
+   // Two slow U-turns instead of snapping around at the change of direction.
+   const phase=sn*a.pace24/a.walk24+a.phase24,along=ne(phase),vel=fe(phase);
+   const u=a.wait?0:along*a.walk24;
+   const yaw24=a.wait?.095*ne(phase*.93):Math.atan2(.124*along,vel);
+   const h=a.h+yaw24;
    const batch=r<near*near?walkers15[a.pose]:farPeople15;
    if(batch.count>=batch.instanceMatrix.count)continue;
    let x=a.x+ne(a.h)*u,z=a.z-fe(a.h)*u;
@@ -9877,12 +10043,14 @@ function wy(){
      x+=(x>road[0]?1:-1)*.782
    }
    const paving=(Math.abs(x-120)<5.59||Math.abs(x-179)<4.29)?.005:Math.abs(x-60)<4?.112:.144;
-   const wide=a.size*(.876+(a.id%9)*.042);
+   const wide=a.width24;
    Zn.compose(man15.set(x,paving,z),ka.setFromAxisAngle(as,-h),scale15.set(wide,a.size,wide));
+   batch.geometry.attributes.wardrobe24.setXYZW(batch.count,a.key24,a.cut24,
+     (a.umbrella?3:a.phone?2:a.carry?1:0)+a.tint24,vel);
    batch.setMatrixAt(batch.count,Zn);batch.setColorAt(batch.count++,a.col15);
    if(a.umbrella&&r<2704&&cover8.count<48){
      cover8.setMatrixAt(cover8.count,Zn);
-     cover8.setColorAt(cover8.count++,Wy.setRGB(...xl([0xd45336,0x274763,0xcfa956,0x603e52,0x2b7177,0xbabccb,0x3b3037][a.id%7])))
+     cover8.setColorAt(cover8.count++,Wy.setRGB(...xl([0xd94a42,0x344e83,0xe2a534,0x822b48,0x53898c,0xbdd1d7,0x33333c][Math.floor(a.key24*7)])))
    }
    if(a.bag&&r<961){bag8.visible=true;Zn.decompose(bag8.position,bag8.quaternion,bag8.scale)}
    if(feet15.count<148&&r<1260){
@@ -9890,7 +10058,9 @@ function wy(){
     feet15.setMatrixAt(feet15.count++,Zn)
    }
  }
- for(let batch of crowd15)submit17(batch)
+ for(let batch of crowd15){
+   stream17(batch.geometry.attributes.wardrobe24,batch.count);submit17(batch)
+ }
 }
 
 var eu=new kt,Nm=[],Fm=[];for(let n=0;n<720;n++){let e=Pe()*31,t=Pe()*13,i=Pe()*31,r=.122+.35*Pe();for(let s of[0,1])Nm.push(e,t,i),Fm.push(s*r,.23+Pe()*.2)}eu.setAttribute("position",new je(Nm,3));eu.setAttribute("ends",new je(Fm,2));var tu=new xo(eu,new tn({transparent:!0,depthWrite:!1,uniforms:{time:hd,trail:{value:Ie()}},vertexShader:`

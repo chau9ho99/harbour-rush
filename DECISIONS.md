@@ -181,3 +181,9 @@ Remove the generic station at the northwest corner. A single entrance now owns i
 Replace the low waterfront box strip with four banks of glazed podiums and setback towers. An original 4 × 3 atlas contains wire-light trees, leaping reindeer, snowflakes, stars, ornaments and bells. Bake it with `node tools/paint-harbour24.cjs` in a temporary directory using Playwright Core and Chromium. Each face carries its window grid and illumination together. A single combined mesh renders in the main and reflected cameras, independent of the short-range road reflection cut-off. The bridge pylon lights and the strands on the outer stays use the same batch. The water samples the mirror again with a shorter displacement for rippled highlights. No real-time point lights were added.
 
 The quay is stylised. Its repeating decorative motifs and simulated window interiors are designed for reading from a moving car. This version keeps the same course, barriers and checkpoints. The close-up cameras are separate from the normal chase captures.
+
+### 24.3 · Crossing and shopping crowds
+
+Small groups leave gaps beside the refuge and along the bank. People move in both directions behind them. The same four close rigs plus a simplified distant rig share the wardrobe shader. Separate values govern clothes, gait, pace and proportions. Soft turns replace direction snaps. Phone, umbrella, scarf, coat, jacket, striped shirt, handbag and shopping bag variations have explicit attachment points. The opening street now has several different standing and conversation poses.
+
+These remain lightweight crowd characters with a limited vocabulary of faces and hairstyles. They follow short pavement paths and do not plan routes through a moving crowd. The finite-state check in `tests/census24.cjs` covers the crossing, station neighbourhood, retail streets and empty bridge.

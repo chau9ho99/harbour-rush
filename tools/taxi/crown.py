@@ -399,5 +399,12 @@ def photo(name,p,t,lens):
     scene.render.filepath=str(output/(name+'.png'))
     bpy.ops.render.render(write_still=True)
 if arg.save:bpy.ops.wm.save_as_mainfile(filepath=arg.save)
+clean=[o.data for o in objects[:2]]
+exec(compile((here/'condition.py').read_text(),'condition.py','exec'))
 for view in arg.views:
+    for obj,data in zip(objects,clean):obj.data=data
+    scene.view_settings.exposure=0
+    if view in ('scrape','dent','crush'):
+        photo(view,*condition(view))
+        continue
     photo(view,*{'hero':((5.23,2.253,-6.82),(0,.684,-.157),56),'side':((11,1.416,0),(0,.794,0),68),'rear':((-4.48,2.124,7.27),(0,.759,.179),56)}[view])

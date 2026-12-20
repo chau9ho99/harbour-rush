@@ -16,3 +16,21 @@ Target proportions are those of a long-wheelbase Toyota Crown Comfort, about 4.6
 Known issues in this round include square lamp corners, visible junctions at the ends of the bumpers, simplified window rubbers and a low-detail driver. Flush decal planes and flat side glazing simplify the door curves. The 8-sample CPU renders are visibly grainy. This Blender build has no OpenImageDenoise. The dimensions are modelling targets, not a factory survey.
 
 Outstanding at the round 1 checkpoint were the old global wear shader, local collision zones, baked scratch and dent maps, broken glass, smoke, sparks, headlight failures, bumper displacement and wet-night proof. The next change should isolate each contact and replace the shared wear pattern before adding heavy effects.
+
+## Round 2 · 25.2.0-crown
+
+Run these commands from the repository root with Blender 4.3, Python with Pillow, Node with Playwright Core, and Chromium.
+
+```sh
+blender -b --factory-startup -t 2 --python-exit-code 1 -P tools/taxi/bake.py
+python tools/taxi/fracture.py
+blender -b --factory-startup -t 2 --python-exit-code 1 -P tools/taxi/crown.py -- --views scrape dent --width 960 --samples 24
+python tools/taxi/gen25.py 2
+node tools/taxi/check25.cjs index.html
+```
+
+The build script reads the preserved 24.4 boundary from Git. Run it with the round number from the same checkout. The bake casts Cycles rays from a flat receiver onto 131,072 pressed steel quads. The top of panel-bake.png stores tangent normal X and Y with roughness in blue. The lower half stores exposed steel, worn lacquer and compression. The shader samples these in undeformed cab space. Each collision updates its own front, rear, right or left channel. Only the maximum feeds the HUD. Position and normal buffers are rebuilt from the rest shape on a change. Traffic keeps the unmodified mesh. Rounded lighting variations on the road have no role in determining damage.
+
+The studio tests combine bumper and door scrapes for inspection. Browser captures inject one contact at a time through the same collision handler as gameplay. Tests also approach a stationary traffic car in both directions using the game resolver. The recorded travel is the largest vertex displacement in metres within a region. The close side camera pulls back slightly to keep the whole car in frame.
+
+Repeated hits on one panel share a weighted contact centre. A deep dent can visibly stretch the door strip. The printed taxi legend follows the surface in the game. The studio uses simpler applied lettering. Glass fractures are authored branching lines. The shading and geometry approximate damage without a structural crash simulation. Heavy variants and wet night are next.

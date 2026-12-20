@@ -34,5 +34,22 @@ function coatTaxi(){
  return ()=>{}
 }
 '''+s[b:]
+root=P('tools/taxi')
+def read(name):return (root/name).read_text()
+def cut(start,end,content):
+ global s
+ a=s.index(start);b=s.index(end,a)
+ s=s[:a]+content+s[b:]
+damage=read('impact25.js').replace("PANEL_BAKE_25",enc('panel-bake.png')).replace("FRACTURE_MAP_25",enc('fracture.png')).replace("SHADING_25",read('damage.glsl')).replace("FINISH_25",read('finish.glsl'))
+cut('var Dm={value:new ye},kh=jh();','si.high.children[0].material=kh;',damage+'\nvar kh=jh();kh.uniforms={...wm};')
+rep("for(Dm.value.set(ks,nd);ns.length", "for(;ns.length")
+rep('return ()=>{}\n}\nfitFleet(fleetPart(', 'return rigDamage25()\n}\nfitFleet(fleetPart(')
+rep('function Gm(n){Object.assign(I,','function Gm(n){clearCab25();Object.assign(I,')
+rep('function J0(n,e,t,i){','function J0(n,e,t,i,nx,nz){')
+rep('nd=ks&&nd!==e?0:e,ks=ze(ks+n*.019,.08,1)','nd=e,ks=panelImpact25(n,e,t,i,nx,nz)')
+rep('J0(Math.abs(I.v),1,I.x,I.z);','J0(Math.abs(I.v),1,I.x,I.z,0,I.z<lo?1:-1);')
+rep('J0(L,W,I.x+z*g+W*.71*x,I.z-z*x+W*.71*g)','J0(L,W,I.x+z*g+(C?W*.71:ze(-m,-.64,.64))*x,I.z-z*x+(C?W*.71:ze(-m,-.64,.64))*g,-P,-T)')
+rep('Math.ceil(ks*100)','Math.ceil(ks*100-.00001)')
+
 # End build
 P('index.html').write_text(s)

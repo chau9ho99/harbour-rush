@@ -1,6 +1,6 @@
 # 旺角飛車 · Harbour Rush
 
-**Iteration 25.1.0-crown** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Taxi renders and game captures](https://chau9ho99.github.io/harbour-rush/docs/taxi-renders/) · [Blender tools and notes](tools/taxi/)
+**Iteration 25.2.0-crown** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Taxi renders and game captures](https://chau9ho99.github.io/harbour-rush/docs/taxi-renders/) · [Blender tools and notes](tools/taxi/)
 
 **Iteration 24.4** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Desktop](screenshots/iteration-24/r4-land.jpg) · [Portrait](screenshots/iteration-24/r4-phone.jpg) · [Countdown](screenshots/iteration-24/r4-reference.jpg) · [View comparison](screenshots/iteration-24/r4-comparison.jpg)
 

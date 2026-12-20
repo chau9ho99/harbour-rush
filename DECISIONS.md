@@ -129,3 +129,8 @@
 - The start line moves 154 m around the existing loop. The map, traffic, bend advice and reservation distances use the new origin. Both cars line up in the northbound carriageway. The first camera looks across the junction from the opposite kerb and returns to the taxi during the countdown.
 - A curved corner with its own unwrapped wall, fascia, condenser boxes, spandrels and podium replaces two ordinary parcels. The traffic island, crossing and yellow box are world geometry and surface markings. The camera also sees this building when driving.
 - The previously staged five historic entrances are retained. Compare the first rendered browser frame with the previous launch in screenshots/iteration-22. The original user photograph is not distributed.
+
+## 22.2 · Sightlines and the pedestrian refuge
+
+- Step down the side blocks and trim their mullions. The corner now has a taller dark neighbour, vents and a recessed wing. Vary the painted pattern and add lower soffits, platform lights and a bus queue. Widen and wear the yellow crossing with expansion joints cut through its paint.
+- First portrait render at 900 × 1200 submitted 79,366 triangles in 57 calls. In 22.1 the new grid passed the eight-gate steering simulation in 144.86 seconds, with no contact event or discontinuity. The original 4,166.37 m route remains closed.

@@ -24,20 +24,20 @@ function paint(){
  function row(n,x,w,corner){
    const y=n*P,k=x/L;
    const faded=R()<.29||n===7&&x>L*.61;
-   const mint=faded?'#486560':'#305651';
+   const mint=faded?'#476158':'#29534a';
    const face=pick(['#9c8e79','#a3937d','#a29480','#968674','#9e9280','#978a78']);
    rect(x,y,w,P+.1,face);
-   const margin=corner?0:2+R()*5,wall=R()<.1&&!corner;
+   const margin=corner?0:2+R()*5,wall=(R()<.1&&!corner)||corner&&n===2;
    const ty=y+19,wh=wall?0:(R()<.2&&!corner?66:53);
-   if(n!==9||x<L*.59){
-    const count=corner?4:Math.max(1,Math.round(w/45));
+   if((n!==9||x<L*.59)&&(x<1084||![2,5,8,10].includes(n))&&(n!==3||x>420)){
+    const count=corner?3:Math.max(1,Math.round(w/61));
     for(let j=0;j<count;j++){
      let s=(w-.7)/count,b=x+s*j;
      let top=ty+wh+2.5;
      let base=y+P-2.2;
      if(wall)top=y+71;
-     poly([[b+1.5,top],[b+s*.64,top],[b+s*.382,base],[b+s*.239,base]],mint);
-     poly([[b+s*.791,top+.7],[b+s*.925,top+.7],[b+s,base],[b+s*.53,base]],mint);
+     poly([[b+1.5,top],[b+s*.58,top],[b+s*.42,base],[b+s*.19,base]],mint);
+     poly([[b+s*.71,top+.7],[b+s*.89,top+.7],[b+s,base],[b+s*.53,base]],mint);
      line(b+.4,base,b+s,base,.65,'#d2cbb152')
     }
    }
@@ -52,12 +52,12 @@ function paint(){
     const open=R()<.19&&!corner;
     for(let q=0;q<cnt;q++){
       const v=(x1-x0-3)/cnt,xx=x0+2+q*v;
-      const lit=R()<.049&&(!corner||n===0);
+      const lit=R()<.035&&(!corner||n===0);
       let glass=lit?pick(['#72eaff','#6baac5','#ffe2a9','#84cfce','#67cbf3']):pick(['#1d1a1b','#2a2928','#24282a','#343233','#3f3936','#2a2b31','#282323','#363436']);
       rect(xx,ty+1,v-1.03,wh-2,glass);
       if(lit){
        grad(xx,ty+1,v-1,wh-2,[glass,'#ffffffc4',glass,'#425d6a']);light(xx+v*.5,ty+14,v*2.1,glass+'5a')
-      }else if(era>.42&&!open){
+      }else if(era>.37&&!open){
         grad(xx,ty+2,v-1.5,wh-4,['#15192258','#19191500','#b3b0a324']);
         if(R()<.32)for(let t=0;t<4;t++)rect(xx+t*v*.222,ty+1,2.21,wh*.97,'#b9a28b23');
         if(R()<.19)rect(xx,ty+1,v-2,wh*.96,'#171410bb')
@@ -82,12 +82,12 @@ function paint(){
    for(let j=0;j<11;j++){
      let xx=x+R()*w,len=4+R()**2*55;grad(xx,ty+wh+1,1+R()**3*6,len,['#392f2456','#34282300'])
    }
-   if(n===9&&x>=L*.58){
+   if(n===9&&x>=1239&&x<=1535){
      rect(x+1,y+P-43,w-1,37,'#beaf9e');
      text(corner?'TOHOU HOTEL':'東寶酒店',x+w/2,y+P-(corner?29:25),w*.77,corner?14:21,corner?'#293040':'#73352c');
      if(corner)text('東  寶  酒  店',x+w/2,y+P-14,w*.5,8,'#77362b')
    }
-   if(n===7&&(x>L*.65&&x<1750)){
+   if(n===7&&(x>1117&&x<1631)){
     text(corner?'全  新  裝  修':'香 港 大 廈',x+w*.5,y+P-21,w*.91,21,'#261e14','900 48px "Noto Serif CJK HK"')
    }
    if(!corner&&R()<.76){
@@ -118,12 +118,12 @@ function paint(){
    const x=R()*2048,y=R()*1536,r=R()**3;
    rect(x,y,1+R()*5,2+r*67,R()<.46?'#dbd3c30b':'#0f0e0b12')
  }
- for(let n=0;n<17;n++){
+ for(let n=0;n<42;n++){
    let x=R()*2048,y=R()*1536;
    for(let j=0;j<250;j++){let u=x+(R()+R()-1)*66,v=y+(R()+R()-1)*98;rect(u,v,1+R()*5,1+R()*6,'#211a1673')}
  }
- grad(0,0,2048,1536,['#06081331','#2f222326','#130d0d06','#191f2200','#18151211']);
- grad(0,0,2048,1536,['#100e1631','#1513174c','#100d1514','#20141802','#1c12101e'],1);
+ grad(0,0,2048,1536,['#06081361','#2f22232c','#130d0d0e','#191f2200','#18151221']);
+ grad(0,0,2048,1536,['#100e1659','#1513175b','#100d1524','#20141804','#1c121023'],1);
  grad(0,0,2048,19,['#14100eca','#15141200']);
  grad(0,1461,2048,75,['#22161800','#13100c56']);
  // Lower advertising strip and shop soffits
@@ -132,7 +132,7 @@ function paint(){
    let x=j*256;
    const blue=j%3===1;
    grad(x+1,1537,254,86,blue?['#dddde6','#929eab']:['#c6c1c4','#b6afb0']);
-   if(j===4||j===5||j===6||j===7){
+   if(j===4||j===6){
      poly([[x,1537],[x+98,1537],[x+174,1623],[x,1623]],'#554e5c');
      text('華僑銀行',x+54,1564,79,14,'#fcf9e2');
      text('OCBC',x+52,1589,63,14,'#fff','700 64px Arial');
@@ -145,14 +145,21 @@ function paint(){
      }
      text('OCBC',x+191,1547,61,13,'#a32b18','700 48px Arial');
    }else{
+     if(j>=4){
+      grad(x,1537,255,86,['#d5ccc4','#bdb7ac']);
+      poly([[x+5,1543],[x+248,1595],[x+248,1618],[x+5,1569]],'#6d6d68');
+      poly([[x+40,1555],[x+208,1588],[x+223,1613],[x+37,1564]],'#a3382c');
+      text('細心聆聽',x+177,1560,104,15,'#623325');text('BANKING',x+57,1605,82,12,'#7a2c24','700 64px Arial');
+     }else{
      text(['中西醫務所','樓上舖','眼科中心','旺角門診'][j],x+115,1564,146,24,blue?'#384851':'#752b30');
      text(['MEDICAL','2/F   3/F','OPTICAL','CLINIC'][j],x+101,1602,116,15,'#413632')
+     }
    }
    let y=1626;grad(x,y,256,47,j>=4?['#e23122','#ff5631','#f4351a']:['#534249','#1e2530']);
    if(j>=4){
      g.shadowBlur=6;g.shadowColor='#fff7d6';text('OCBC',x+139,y+23,102,27,'#fffef5','700 44px Arial');
      g.beginPath();g.arc(x+68,y+24,12,0,2*Math.PI);g.strokeStyle='white';g.lineWidth=4;g.stroke();rect(x+55,y+19,26,3,'#fff');g.shadowBlur=0;
-   }else text(['+  明  +','地下 G','Rₓ','24 h'][j],x+127,y+22,102,24,'#ffeecb');
+   }else text(['◆  2/F','G  ▸','Rₓ','24 h'][j],x+127,y+22,102,24,'#ffeecb');
    grad(x,1677,256,126,['#2a353b','#829da0','#444345']);
    for(let k=0;k<5;k++){
     const xx=x+k*51;
@@ -172,6 +179,17 @@ function paint(){
  for(let x=14;x<118;x+=8)rect(x,1832,1.47,101,'#827965');
  rect(120,1835,44,11,'#464547');rect(123,1836,10,9,'#be897e');
  for(let y=1863;y<1914;y+=5)rect(131,y,30,2,'#45403c');
+ // Aged neighbouring window banks on the podium. High-rise rows need no new material.
+ for(let j=0;j<34;j++){
+   let tx=248+j*52;
+   for(let h=0;h<6;h++){
+     let y=1816+h*36;
+     let col=pick(['#171c22','#232426','#1a1b23','#171a1e','#1d262d','#27292c']);
+     rect(tx,y,52,36,'#303336');rect(tx+1,y+2,49,29,col);
+     if(R()<.077)rect(tx+2,y+2,46,19,pick(['#40525a','#23606e','#716757','#2d4551']));
+     rect(tx+23,y+2,1,31,'#3f403e');rect(tx+2,y+24,49,1,'#2c2d31')
+   }
+ }
  let raw=g.getImageData(0,0,2048,2048);
  for(let i=0;i<raw.data.length;i+=4){const c=(R()+R()-1)*(i<2048*1536*4?11:6);for(let j=0;j<3;j++)raw.data[i+j]+=c}
  g.putImageData(raw,0,0);

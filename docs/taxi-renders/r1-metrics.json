@@ -1,0 +1,103 @@
+{
+  "build": "25.1.0-crown",
+  "sha256": "94d3a28ea84959f1ec7c58425cd7f8c8a47541f96c90bb22e9297ae39f42de39",
+  "bytes": 10522821,
+  "frames": {
+    "r1-front0.jpg": {
+      "calls": 74,
+      "triangles": 111670,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0
+    },
+    "r1-side0.jpg": {
+      "calls": 71,
+      "triangles": 105724,
+      "gl": 0,
+      "eye": [
+        2.522,
+        1.116,
+        -188.351
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0
+    },
+    "r1-rear0.jpg": {
+      "calls": 72,
+      "triangles": 103232,
+      "gl": 0,
+      "eye": [
+        -6.55,
+        1.325,
+        -183.091
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0
+    },
+    "r1-chase0.jpg": {
+      "calls": 76,
+      "triangles": 132878,
+      "gl": 0,
+      "eye": [
+        -2.0700000000000003,
+        2.49,
+        -181.04
+      ],
+      "buffer": [
+        1000,
+        600
+      ],
+      "quality": 0,
+      "percent": 0
+    },
+    "r1-m-front0.jpg": {
+      "calls": 53,
+      "triangles": 94293,
+      "gl": 0,
+      "eye": [
+        0.20999999999999996,
+        1.419,
+        -193.703
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 0
+    },
+    "r1-m-chase0.jpg": {
+      "calls": 54,
+      "triangles": 113290,
+      "gl": 0,
+      "eye": [
+        -2.0700000000000003,
+        2.49,
+        -181.04
+      ],
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "percent": 0
+    }
+  }
+}

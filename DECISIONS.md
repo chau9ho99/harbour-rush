@@ -139,3 +139,9 @@
 
 - Recess the podium behind the bank fascia. Street-level units have counters, teller machines, lights, a news kiosk and openings in the cantilever. Model the green station entrance and its pylon, red pedestrian indicator, downlights and the railing between gaps.
 - Apply atmospheric lift to the local sky and raise the recessed rooftop. Make the start prompt a desktop pointer target as well as retaining W and mobile controls. Portrait Auto submitted 82,726 triangles in 57 calls. Poster art, people and the east side are still simplified.
+
+## 22.4 · Address-based shop and sign register
+
+- Retire cyclic allocation across the two pavements, junction returns, overhead blades, arcade walls and shoe shops. Names recur only on different streets, with a minimum observed separation of 158.11 m. Preserve the old handmade fascia designs and use a shared baked lettering atlas for the new addresses. The mix is artistic, not a tenancy survey.
+- Remove the six redundant branch signs over Nathan Road and an older pasted window behind the western return at Argyle Centre. Check both the fascia and the room assignment. The fitted room count is 605. Inspect the pre-culling scene inventory with tools/streets22.
+- The original 21.9 layout had 333 conflicting brand/segment pairs. The updated build has 0 across 63 sections and 1,176 locations. The 69 Men Wah installations become one shop on Sai Yeung Choi Street South. Doubled faces, landmark components and wayfinding have explicit counting rules in the tool notes.

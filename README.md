@@ -1,6 +1,14 @@
 # Harbour Rush
 
-**Iteration 20.5** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Street review](street-review.html) · [Game and assets](downloads/Harbour-Rush-20.5.zip)
+**Iteration 22.4** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Opening](screenshots/iteration-22/r4-tall.jpg) · [Men Wah](screenshots/iteration-22/r4-menwah.jpg) · [Brand audit](audit/iteration-22/brand-audit.csv) · [Locations](audit/iteration-22/sign-locations.csv)
+
+Start on Nathan Road, south of Argyle Street. The opening camera looks up at the curved, triangular-painted corner from street level. Start the race to swing down behind the taxi. The race keeps the eight checkpoints and the harbour crossing.
+
+The shop register covers both sides of the road and upper signs. The Hong Kong streets are compressed and the businesses come from different eras. [Counting rules and tests](tools/streets22/README.md) · [Segments](audit/iteration-22/street-audit.csv)
+
+## Earlier releases
+
+**Iteration 20.5 archive** · [Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Street review](street-review.html) · [Game and assets](downloads/Harbour-Rush-20.5.zip)
 
 Build `20.5.0-street-fixes` separates the finish screen from driving controls and adds depth to shop windows and corner signs. The sign work from Iteration 20 is partial. Painted faces are canvas approximations. Some storefronts still share flat interiors, and the mix of branches and periods is illustrative.
 

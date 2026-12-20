@@ -1,0 +1,403 @@
+# HK trading names for the compressed course, not an address directory.
+# [interior]  main | secondary lettering | enamel / lightbox palette
+[7]
+ASICS|亞瑟士|navy
+PUMA|FOREVER FASTER|red
+Reebok|銳步|white
+MIZUNO|美津濃|blue
+SKECHERS|舒適科技|navy
+VANS|OFF THE WALL|black
+FILA|SPORTSWEAR|white
+UNDER ARMOUR|SPORTSWEAR|black
+CONVERSE|ALL STAR|black
+Onitsuka Tiger|鬼塚虎|yellow
+HOKA|RUNNING|blue
+SALOMON|SPORTSTYLE|black
+ANTA|安踏|red
+李寧|LI-NING|white
+DESCENTE|ATHLETIC|black
+Dr. Martens|AIRWAIR|yellow
+Clarks|ORIGINALS|green
+Timberland|OUTDOOR|ochre
+The North Face|戶外用品|red
+Columbia|SPORTSWEAR|navy
+Patagonia|OUTDOOR|indigo
+LACOSTE|法國鱷魚|green
+LE COQ SPORTIF|法國公雞|navy
+GEOX|RESPIRA|black
+BIRKENSTOCK|德國涼鞋|blue
+Crocs|COMFORT|lime
+Merrell|HIKING|ochre
+Brooks|RUNNING|blue
+KEEN|OUTDOOR|yellow
+Decathlon|迪卡儂|blue
+允利|WAN LEE SPORTS|navy
+Champion|SPORTSWEAR|indigo
+K-SWISS|TENNIS|white
+MOUNTAIN HARDWEAR|戶外裝備|black
+Teva|SANDALS|black
+[1]
+中原電器|CHUNG YUEN|red
+友和|YOHO|aqua
+衛訊|WILSON|red
+數碼通|SmarTone|red
+中國移動香港|CHINA MOBILE|blue
+香港寬頻|HKBN|orange
+電訊盈科|PCCW|indigo
+永成攝影|WING SHING|black
+萬成攝影|MAN SHING|white
+星際城市|SIM CITY|blue
+DC FEVER|攝影器材|charcoal
+小米之家|XIAOMI|orange
+SONY|索尼|black
+BOSE|音響|black
+Panasonic|樂聲牌|blue
+SAMSUNG|三星電子|navy
+PHILIPS|飛利浦|blue
+Canon|佳能|white
+Nikon|尼康|yellow
+FUJIFILM|富士攝影|green
+RICOH|理光|white
+Nintendo|任天堂|red
+LOG-ON|生活館|charcoal
+Lenovo|聯想|red
+ASUS|華碩|navy
+Acer|宏碁|lime
+Microsoft|微軟|white
+Dyson|生活科技|black
+GoPro|SPORT CAMERA|black
+LG|電子產品|wine
+3 香港|THREE|white
+csl|電訊服務|gold
+HKT|香港電訊|blue
+友訊|D-LINK|aqua
+Nothing|PHONE|white
+[12]
+永隆銀行|CMB WING LUNG BANK|red
+交通銀行|BANK OF COMMUNICATIONS|blue
+上海商業銀行|SHANGHAI COMMERCIAL BANK|red
+中信銀行國際|CNCBI|red
+創興銀行|CHONG HING BANK|red
+大新銀行|DAH SING BANK|blue
+中國建設銀行|CHINA CONSTRUCTION BANK|blue
+南洋商業銀行|NANYANG COMMERCIAL BANK|red
+大眾銀行|PUBLIC BANK|white
+富邦銀行|FUBON BANK|aqua
+中國工商銀行|ICBC|red
+花旗銀行|CITI|blue
+星展銀行|DBS|red
+大華銀行|UOB|navy
+集友銀行|CHIYU BANK|white
+中國農業銀行|AGRICULTURAL BANK|green
+上海浦東發展銀行|SPDB|blue
+招商銀行|CHINA MERCHANTS BANK|red
+[13]
+周大生|CHOW TAI SENG|wine
+金至尊|3D GOLD|purple
+景福珠寶|KING FOOK|gold
+謝利源|TSE LEE YUEN|wine
+鎮金店|JUST GOLD|gold
+金伯利|KIMBERLEY|black
+太子珠寶鐘錶|PRINCE|black
+東方表行|ORIENTAL WATCH|wine
+喜運佳|HALewinner|gold
+時間廊|CITY CHAIN|black
+點睛品|EMPHASIS|black
+PANDORA|丹麥珠寶|pink
+TISSOT|天梭表|black
+OMEGA|歐米茄|wine
+SEIKO|精工表|navy
+CASIO|卡西歐|blue
+Swatch|瑞士名錶|white
+CITIZEN|星辰表|blue
+Swarovski|施華洛世奇|charcoal
+[18]
+卓悅|BONJOUR|pink
+彩豐行|CHOI FUNG HONG|green
+卡萊美|COLOURMIX|pink
+松本清|MATSUMOTO KIYOSHI|yellow
+華潤堂|CR CARE|red
+位元堂|WAI YUEN TONG|wine
+余仁生|EU YAN SANG|red
+北京同仁堂|TONG REN TANG|black
+京都念慈菴|NIN JIOM|wine
+樓上|UPPER CLUB|yellow
+盞記|NEST HOUSE|red
+官燕棧|IMPERIAL BIRD'S NEST|wine
+健康工房|HEALTHWORKS|green
+海天堂|HOI TIN TONG|black
+鴻福堂|HUNG FOOK TONG|green
+無印良品|MUJI|wine
+FANCL|無添加|aqua
+Kiehl’s|SINCE 1851|black
+L’OCCITANE|歐舒丹|yellow
+THE BODY SHOP|護膚用品|green
+SK-II|美肌|wine
+SHISEIDO|資生堂|black
+innisfree|自然護膚|green
+LANEIGE|蘭芝|blue
+CLINIQUE|倩碧|white
+LANCÔME|蘭蔻|black
+ETUDE|化妝品|pink
+雪花秀|SULWHASOO|white
+DHC|健康生活|blue
+L’Oréal|巴黎|black
+安利|AMWAY|blue
+健怡坊|HEALTH PLUS|green
+龍豐藥房|LUNG FUNG|blue
+裕華國貨|YUE HWA|red
+[14]
+亮視點|LENSCRAFTERS|blue
+眼鏡市場|MEGANE ICHIBA|green
+巴黎眼鏡|PARIS MIKI|navy
+愛視美|EYESMATE|red
+大明眼鏡|TAI MING|gold
+JINS|眼鏡|red
+OWNDAYS|眼鏡|black
+Zoff|眼鏡|blue
+Ray-Ban|SUNGLASSES|red
+Oakley|EYEWEAR|black
+GUCCI|EYEWEAR|gold
+[0]
+惠康|WELLCOME|red
+百佳|PARKnSHOP|blue
+佳寶食品|KAI BO|red
+大生生活超市|DS GROCERIES|yellow
+華潤萬家|VANGUARD|red
+零食物語|OKASHI LAND|orange
+優之良品|AJI ICHIBAN|purple
+奇華餅家|KEE WAH|wine
+榮華餅家|WING WAH|red
+價真棧|PRIZE MART|orange
+日本城|JAPAN HOME|orange
+一田超市|YATA|green
+AEON|永旺|purple
+DON DON DONKI|驚安之殿堂|yellow
+7-ELEVEN|七仔|green
+Circle K|OK 便利店|red
+Marks & Spencer|FOOD|black
+GODIVA|比利時朱古力|gold
+SOGO|崇光|blue
+city’super|生活食品|green
+[19]
+商務印書館|THE COMMERCIAL PRESS|navy
+三聯書店|JOINT PUBLISHING|red
+中華書局|CHUNG HWA|green
+田園書屋|THE FIELD|green
+序言書室|HONG KONG READER|wine
+樂文書店|LOVE MAN BOOKS|blue
+學林書局|HOK LAM|green
+天地圖書|COSMOS BOOKS|blue
+大眾書局|POPULAR|red
+誠品書店|ESLITE BOOKSTORE|black
+Page One|書店|black
+榆林書店|ELM BOOKSTORE|green
+森記圖書|SEN KEE|ochre
+[3]
+美心西餅|MAXIM’S CAKES|orange
+聖安娜餅屋|SAINT HONORÉ|green
+東海堂|AROME|navy
+皇后餅店|QUEEN’S|wine
+泰昌餅家|TAI CHEONG|green
+恆香老餅家|HANG HEUNG|wine
+檀島咖啡餅店|HONOLULU|ochre
+華星冰室|CAPITAL CAFÉ|black
+滿記甜品|HONEYMOON|orange
+發記甜品|LUCKY DESSERT|yellow
+松記糖水|CHUNG KEE|wine
+佳佳甜品|KAI KAI|green
+聰嫂甜品|CHUNG SO|purple
+糖朝|THE SWEET DYNASTY|gold
+糖百府|TONG PAK FU|orange
+金鳳茶餐廳|KAM FUNG|green
+金記冰室|KAM KEE|green
+八月堂|HAZUKIDO|black
+一芳|TAIWAN FRUIT TEA|green
+天仁茗茶|TEN REN’S TEA|green
+貢茶|GONG CHA|wine
+茶百道|CHA BAI DAO|blue
+喜茶|HEYTEA|white
+奈雪的茶|NAIXUE|green
+鹿角巷|THE ALLEY|black
+老虎堂|TIGER SUGAR|black
+黑丸|GRASS JELLY|purple
+快樂檸檬|HAPPY LEMON|yellow
+茶木|TEAWOOD|green
+大苑子|DA YUNG’S|green
+CoCo|都可茶飲|orange
+Pacific Coffee|太平洋咖啡|wine
+Starbucks|星巴克|green
+Caffè Habitu|咖啡|ochre
+Häagen-Dazs|雪糕|wine
+Blue Bottle|咖啡|aqua
+Pret A Manger|三文治|wine
+[6]
+海皇粥店|OCEAN EMPIRE|blue
+太興|TAI HING|wine
+一粥麵|SUPER SUPER|red
+銀龍茶餐廳|NGAN LUNG|blue
+金裝燉奶佬|MILK CAFÉ|aqua
+紅茶冰室|RED TEA CAFÉ|red
+華嫂冰室|MRS TANG|green
+蘭芳園|LAN FONG YUEN|green
+翠園|JADE GARDEN|green
+稻香|TAO HEUNG|wine
+煌府|THE PALACE|gold
+海港酒家|VICTORIA HARBOUR|wine
+鴻星海鮮酒家|SUPER STAR|red
+聯邦酒樓|FEDERAL|red
+東海海鮮酒家|EAST OCEAN|blue
+利苑酒家|LEI GARDEN|green
+添好運|TIM HO WAN|green
+點點心|DIMDIMSUM|red
+一點心|ONE DIM SUM|red
+點心到|DIM SUM HERE|yellow
+蓮香樓|LIN HEUNG|gold
+龍門冰室|LUNG MUN|green
+澳門冰室|MACAU CAFÉ|aqua
+康記麵家|HONG KEE|wine
+沾仔記|TSIM CHAI KEE|gold
+池記|CHEE KEI|green
+正斗|TASTY|gold
+何洪記|HO HUNG KEE|green
+新斗記|XIN DA JI|red
+文記車仔麵|MAN KEE|red
+榮記粉麵|WING KEE|green
+蛇王芬|SER WONG FUN|yellow
+陳勤記|CHAN KAN KEE|ochre
+再興燒臘|JOY HING|red
+一樂燒鵝|YAT LOK|red
+深井陳記|CHAN KEE|wine
+太平館餐廳|TAI PING KOON|ochre
+肥姐小食店|FEI JIE|orange
+十八座狗仔粉|BLOCK 18|red
+魚蛋王|FISHBALL KING|yellow
+媽咪雞蛋仔|MAMMY PANCAKE|yellow
+嘉樂冰廳|KA LOK|white
+金滿庭|MODERN CHINA|gold
+翡翠拉麵|CRYSTAL JADE|green
+南小館|THE DINING ROOM|red
+上海姥姥|SHANGHAI LAO LAO|red
+上海婆婆|SHANGHAI PO PO|ochre
+八方雲集|BAFANG|orange
+鼎泰豐|DIN TAI FUNG|red
+小肥羊|LITTLE SHEEP|green
+牛角|GYU-KAKU|black
+牛大人|MASTER BEEF|black
+大家食|DAI GA SIK|orange
+南記粉麵|NAM KEE|green
+米線陣|MIXIAN SENSE|wine
+魚米家|FISHFUL SEASON|blue
+板長壽司|ITACHO SUSHI|black
+爭鮮|SUSHI EXPRESS|orange
+元氣壽司|GENKI SUSHI|yellow
+千両|SEN-RYO|black
+壽司郎|SUSHIRO|red
+丸龜製麵|MARUGAME|white
+一蘭|ICHIRAN|red
+一風堂|IPPUDO|red
+豚王|BUTAO|black
+北海道牧場|HOKKAIDO|aqua
+松屋|MATSUYA|yellow
+すき家|SUKIYA|red
+大阪王將|OSAKA OHSHO|orange
+和民|WATAMI|red
+Pepper Lunch|胡椒廚房|black
+MOS BURGER|摩斯漢堡|green
+BURGER KING|漢堡王|orange
+Pizza Hut|必勝客|red
+PIZZAEXPRESS|意式薄餅|blue
+SUBWAY|三文治|green
+Jollibee|快樂蜂|red
+Five Guys|漢堡包|red
+Shake Shack|漢堡餐廳|green
+Outback|澳洲牛扒|wine
+The Spaghetti House|意粉屋|red
+Oliver’s Super Sandwiches|三文治|green
+[15]
+梁添刀廠|LEUNG TIM|red
+德昌森記|TAK CHEONG|gold
+成記廚具|SHING KEE|blue
+雙立人|ZWILLING|red
+億世家|EC HOME|red
+宜家家居|IKEA|blue
+實惠|PRICERITE|red
+[11]
+佐丹奴|GIORDANO|navy
+堡獅龍|BOSSINI|green
+班尼路|BALENO|red
+G2000|時裝|black
+UNIQLO|優衣庫|red
+GU|時裝|blue
+Levi’s|牛仔褲|red
+H&M|時裝|white
+ZARA|時裝|black
+ESPRIT|思捷|red
+Bauhaus|牛仔服|black
+BAPE|潮流服飾|green
+izzue|時裝|aqua
+[vertical]
+美都餐室|MIDO CAFÉ|green
+鳳城酒家|FUNG SHING|red
+中國冰室|CHINA CAFÉ|aqua
+新樂酒樓|SHAMROCK|gold
+龍皇酒家|DRAGON KING|wine
+銀都戲院|SILVER|red
+金聲戲院|GOLDEN|blue
+好景商場|HO KING|red
+荷李活商業中心|HOLLYWOOD|blue
+旺角廣場|MONG KOK|gold
+富榮賓館|FU WING|red
+九龍賓館|KOWLOON|blue
+嘉應賓館|KA YING|red
+明愛賓館|CARITAS|green
+香港賓館|HONG KONG|aqua
+仕德福酒店|STANFORD|blue
+帝京酒店|ROYAL PLAZA|gold
+帝盛酒店|DORSETT|blue
+紅茶館酒店|BRIDAL TEA|red
+香港旺角薈賢居|LODGEWOOD|green
+永安旅遊|WING ON|orange
+東瀛遊|EGL TOURS|red
+美麗華旅遊|MIRAMAR|green
+康泰旅行社|HONG THAI|red
+中國旅行社|CTS|blue
+縱橫遊|WWPKG|aqua
+新華旅遊|SUNFLOWER|red
+中原地產|CENTALINE|red
+美聯物業|MIDLAND|blue
+利嘉閣|RICACORP|aqua
+香港置業|HK PROPERTY|red
+世紀廿一|CENTURY 21|gold
+英皇教育|KING’S|red
+現代教育|MODERN|blue
+遵理學校|BEACON|green
+學而思|TAL|blue
+大眾教室|POPULAR|orange
+快圖美|FOTOMAX|red
+天祥攝影|TIN CHEUNG|black
+美亞保險|AIG|blue
+友邦保險|AIA|red
+宏利保險|MANULIFE|green
+永明金融|SUN LIFE|gold
+保誠保險|PRUDENTIAL|red
+安盛保險|AXA|blue
+康健醫務|TOWN HEALTH|green
+卓健醫療|QUALITY|aqua
+海馬牌|SEA HORSE|blue
+仁愛堂|YAN OI|green
+工聯會|FTU|red
+澳門鉅記|KOI KEI|wine
+順豐速運|SF EXPRESS|red
+嘉里物流|KERRY|orange
+香港郵政|POST|green
+香港教協|HKPTU|orange
+環球唱片|UNIVERSAL|blue
+中環財務|FINANCE|red
+大眾財務|PUBLIC|blue
+安信信貸|UA|red
+邦民財務|PROMISE|green
+日本命力|MEKA|blue
+親民藥房|CHAN MAN|aqua
+金都商場|GOLDEN|red
+恒旺中心|HANG WONG|green

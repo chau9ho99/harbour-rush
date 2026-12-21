@@ -106,5 +106,10 @@ if round_no>=3:
 if(Zf.visible){
  const display23=""")
     replace('contact(-58.25,-120,2.59,6.4,.67);','for(const p of taxis26)contact(p.x,p.z,1.47,2.911,.745);contact(-58.25,-120,2.59,6.4,.67);')
+if round_no>=4:
+    replace('function linkStep26(dt){',read('junction.js')+'function linkStep26(dt){')
+    splice(' // Approach either side of the box slowly',' const dv=ze(goal-b.speed',' goal=priority26(b,goal);\n')
+    replace('function Ny(n){linkStep26(n);if(Lh-', 'function Ny(n){if(Lh-')
+    replace('Uy(e);reserve16()}for(let e of zn){','Uy(e);reserve16()}linkStep26(n);for(let e of zn){')
 (root/'index.html').write_text(source)
 print(f'{round_no} · {len(source.encode()):,} bytes')

@@ -33,7 +33,39 @@ function checkBridge(){
    }
    walks.push({route:j,count:m,minY:f(low),maxY:f(high),meanDisplacement1_5s:f(drift/m),minDistance:f(gap)})
  }
- return {hz,players,contact,walks,cabs:taxis26,clearance:f(over26.top-.721-.111/2)}
+ // Check northbound and southbound conflicts, including where the rear
+ // of the bus swings out on the U-turn. Use enclosing axis-aligned boxes.
+ hl(false);
+ const crossing={duration:480,passages:0,overlaps:0,minAxisGap:100,delayed:0,times:[]};
+ let previous=0;
+ for(let k=1;k<=crossing.duration*hz;k++){
+   Ny(dt);
+   const b=stands14[0],z=b.z+363;
+   if(z*previous<0){
+      crossing.passages++;
+      crossing.times.push({sec:f(k*dt),x:f(b.x),speed:f(b.speed)})
+   }
+   previous=z;
+   if(Math.abs(z)>18)continue;
+   const c=Math.abs(Math.cos(b.h)),s=Math.abs(Math.sin(b.h));
+   const width=1.275*c+5.5*s,length=5.5*c+1.275*s;
+   for(const a of zn){
+      const v=Pt(a.d,a.offset),dx=Math.abs(v.x-b.x),dz=Math.abs(v.z-b.z);
+      if(a.brakeFor==='footbridge'&&a.braking)crossing.delayed++;
+      if(dx>14||dz>14)continue;
+      const u=Math.abs(Math.cos(v.h)),w=Math.abs(Math.sin(v.h));
+      const gap=Math.max(dx-width-u*a.w-w*a.l,dz-length-w*a.w-u*a.l);
+      if(gap<=0)crossing.overlaps++;
+      if(gap<crossing.minAxisGap){
+        crossing.minAxisGap=gap;
+        crossing.closest={sec:f(k*dt),bus:[f(b.x),f(b.z)],other:[f(v.x),f(v.z)],kind:a.kind};
+      }
+   }
+ }
+ crossing.minAxisGap=f(crossing.minAxisGap);
+ crossing.vehicleSecondsYielding=f(crossing.delayed/hz);
+ delete crossing.delayed;
+ return {hz,players,contact,walks,crossing,cabs:taxis26,clearance:f(over26.top-.721-.111/2)}
 }
 (async()=>{
  const [,,file,path]=process.argv;
@@ -57,6 +89,7 @@ function checkBridge(){
    for(const run of result.players)assert(run.maxLateralDrift<.02&&run.z<-354&&run.maxDamage===0);
    for(const w of result.walks)assert(w.minDistance>.45&&w.meanDisplacement1_5s>.5);
    assert(result.clearance>4.4&&result.contact.z>-320&&Math.max(...result.contact.damage)>0);
+   assert(result.crossing.overlaps===0&&result.crossing.passages>=12&&result.crossing.vehicleSecondsYielding>0);
    console.log('PASS');
  }finally{await br.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

@@ -1,0 +1,260 @@
+{
+  "hz": 120,
+  "players": [
+    {
+      "time": 0,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 5,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 10,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 14,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 16,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 18,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 20,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 23,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 40,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 51,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 57,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 63,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 76,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    }
+  ],
+  "contact": {
+    "z": -319.839,
+    "speed": 0.12,
+    "damage": [
+      0.257,
+      0,
+      0,
+      0
+    ]
+  },
+  "walks": [
+    {
+      "route": 0,
+      "count": 16,
+      "minY": 6.27,
+      "maxY": 6.27,
+      "meanDisplacement1_5s": 1.694,
+      "minDistance": 1.152
+    },
+    {
+      "route": 1,
+      "count": 10,
+      "minY": 0.238,
+      "maxY": 6.286,
+      "meanDisplacement1_5s": 1.246,
+      "minDistance": 0.98
+    },
+    {
+      "route": 2,
+      "count": 8,
+      "minY": 0.181,
+      "maxY": 6.286,
+      "meanDisplacement1_5s": 1.375,
+      "minDistance": 1.278
+    },
+    {
+      "route": 3,
+      "count": 5,
+      "minY": 0.181,
+      "maxY": 6.286,
+      "meanDisplacement1_5s": 0.669,
+      "minDistance": 1.278
+    }
+  ],
+  "crossing": {
+    "duration": 480,
+    "passages": 14,
+    "overlaps": 0,
+    "minAxisGap": 0.731,
+    "times": [
+      {
+        "sec": 23.167,
+        "x": -7.528,
+        "speed": 6.964
+      },
+      {
+        "sec": 33.5,
+        "x": 6.933,
+        "speed": 6.978
+      },
+      {
+        "sec": 89.475,
+        "x": -7.528,
+        "speed": 6.964
+      },
+      {
+        "sec": 100.692,
+        "x": 6.933,
+        "speed": 6.978
+      },
+      {
+        "sec": 156.667,
+        "x": -7.528,
+        "speed": 6.964
+      },
+      {
+        "sec": 167,
+        "x": 6.933,
+        "speed": 6.978
+      },
+      {
+        "sec": 222.975,
+        "x": -7.528,
+        "speed": 6.964
+      },
+      {
+        "sec": 233.308,
+        "x": 6.933,
+        "speed": 6.978
+      },
+      {
+        "sec": 289.283,
+        "x": -7.528,
+        "speed": 6.964
+      },
+      {
+        "sec": 300.458,
+        "x": 6.933,
+        "speed": 6.978
+      },
+      {
+        "sec": 356.433,
+        "x": -7.528,
+        "speed": 6.964
+      },
+      {
+        "sec": 366.767,
+        "x": 6.933,
+        "speed": 6.978
+      },
+      {
+        "sec": 422.742,
+        "x": -7.528,
+        "speed": 6.964
+      },
+      {
+        "sec": 433.075,
+        "x": 6.933,
+        "speed": 6.978
+      }
+    ],
+    "closest": {
+      "sec": 297.725,
+      "bus": [
+        6.695,
+        -375.584
+      ],
+      "other": [
+        0.21,
+        -368.465
+      ],
+      "kind": "taxi"
+    },
+    "vehicleSecondsYielding": 56
+  },
+  "cabs": [
+    {
+      "x": -2.697,
+      "z": -348.73,
+      "h": 0.006
+    },
+    {
+      "x": -2.734,
+      "z": -342.678,
+      "h": -0.012
+    },
+    {
+      "x": -2.63,
+      "z": -336.941,
+      "h": 0.022
+    },
+    {
+      "x": -2.792,
+      "z": -331.266,
+      "h": -0.028
+    },
+    {
+      "x": -2.639,
+      "z": -324.436,
+      "h": 0.012
+    }
+  ],
+  "clearance": 5.483,
+  "version": "26.4.0-nathan"
+}

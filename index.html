@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="26.3.0-nathan"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="26.4.0-nathan"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
 <style>
 *{box-sizing:border-box}body{font-variant-numeric:tabular-nums;margin:0;background:#121427;color:white;overflow:hidden;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hud{z-index:2}#loading{position:absolute;top:48%;width:100%;text-align:center;font-weight:bold;letter-spacing:normal;color:#ffdb54}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -10455,6 +10455,39 @@ function linkPosition26(b){
  }
  b.steer=0
 }
+// Mong Kok Road crosses the local service twice, on either side of its
+// northern turnaround. Reserve the strip the deck sweeps across. Stop
+// short of the first lane, including on the curved return approach.
+function priority26(bus,goal){
+ const s=bus.station;
+ const north=s>122&&s<169.22, south=s>171.92&&s<211.55;
+ if(!north&&!south)return goal;
+ const stopAt=north?138.10:178.43;
+ const remain=stopAt-s;
+ const strip=fn[10].s-Hs+fn[10].x+(north?7.37:-7.37);
+ function racer(at,speed){
+   const delta=qs(strip-at);
+   return delta> -7.5&&delta<10+Math.max(0,speed)*6.15
+ }
+ // Once the deck enters the crossing, hold the approaches until its
+ // rear clears. The player always retains manual driving controls.
+ const stopSpeed=Math.min(goal,Math.sqrt(7.7*Math.max(0,remain-.27)));
+ if(remain>0&&tt&&(racer(ae.d,ae.v)||ts&&racer(ei,I.v)))return stopSpeed;
+ let busy=false;
+ for(const a of zn){
+   const toLine=qs(strip-a.d)*a.dir;
+   const span=3.64+a.l;
+   if(toLine>span+48||toLine< -span)continue;
+   const front=toLine-span, speed=Math.abs(a.speed);
+   // Already committed vehicles get to finish their crossing. Others
+   // obey a braking curve, retaining any lower car-following target.
+   const late=speed*speed/(a.tram?7:13)+.055*speed;
+   if(front<=late){busy=true;continue}
+   const brake=Math.sqrt((a.tram?5.4:8.18)*Math.max(0,front-1.17));
+   if(brake<a.target){a.target=brake;a.brakeFor='footbridge'}
+ }
+ return busy&&remain>0?stopSpeed:goal
+}
 function linkStep26(dt){
  const b=stands14[0],s=b.station;
  b.hold=Math.max(0,b.hold-dt);
@@ -10465,16 +10498,7 @@ function linkStep26(dt){
  if(forward>0&&forward<31&&Math.abs(dx*fe(b.h)+dz*ne(b.h))<2.35){
     goal=Math.min(goal,Math.sqrt(7*Math.max(0,forward-9.3)))
  }
- // Approach either side of the box slowly when a vehicle has priority.
- if(b.z< -329&&b.z> -351){
-   const xing=fn[10].s-Hs+fn[10].x-b.x;
-   function crossing(d,dir,v,l){
-     const gap=qs(xing-d)*dir;
-     if(gap> -l-3.2&&gap<l+3.2+Math.abs(v)*4.4)goal=Math.min(goal,Math.sqrt(6*Math.max(0,b.z+348.6)))
-   }
-   for(const a of zn)crossing(a.d,a.dir,a.speed,a.l);
-   if(tt)crossing(ae.d,1,ae.v,2.8)
- }
+ goal=priority26(b,goal);
  const dv=ze(goal-b.speed,-5.4*dt,1.91*dt);
  b.braking=dv<-.55*dt||!!b.hold;
  b.speed+=dv;
@@ -11094,7 +11118,7 @@ function reserve16(){
 function Uy(n){let e=n.dir,t=se(n.speed),i=1e4,r=0,s="",o=!0,a=-e*(se(n.lane)>4?2.24:6.49);function l(f,h,d,p,x,g,m){let S=e*qs(f-n.d),v=S-d-n.l,_=t-x*e,C=p+n.w+.47;se(a-h)<C&&S>-(d+n.l+7+Fe(0,-_)*1.75)&&v<10+Fe(0,_)*2&&(o=!1),!(S<=0||et(se(h-n.offset),se(h-n.lane))>=C&&!m)&&v<i&&(i=v,r=e*x,s=g)}for(let f of zn)f!==n&&f.dir===e&&l(f.d,f.offset,f.l,f.w,f.speed,"queue",f.goal===n.lane);ts&&l(ei,nr,2.35,.87,I.v*fe(I.h-I.slip-Pt(ei).h),"taxi",!1),tt&&l(ae.d,ae.o,2.8,1,ae.v,"rival",!1);let c=se(n.home.v),u=i<7+t*1.28+Fe(0,t-r)**2/12;if(!n.queue9&&n.kind==="taxi"&&!n.cool&&!n.signal&&o&&(u&&r<c-1.7&&i>7||!u&&se(n.lane)<4&&n.changes)&&(n.goal=a,n.signal=e*Math.sign(a-n.lane),n.wait=.58,n.cool=6),n.wait>0&&!o&&(n.goal=n.lane,n.signal=0,n.wait=0),(u||i<3+t*.66+Fe(0,c-r)/.83)&&(c=et(c,Fe(0,r+.83*(i-3-t*.66)),Math.sqrt(Fe(0,12*(i-2)+Fe(0,r)**2))),s==="taxi"&&i<12&&t>4&&t-r>3&&!ll&&(n.horns++,ll=5.5,Ad("horn",.55,ze((n.offset-nr)/8,-1,1)))),n.tram){let f=e*(n.stop-n.d);!n.hold&&f<.38&&t<1.6&&(n.hold=3.8,n.stops++,n.stop=km(n));let h=n.hold?0:Math.sqrt(Fe(0,4.4*f));h<c&&(s="stop",c=h)}if(n.stop26){
   const dock=approach26(n,c);
   if(dock<c){s="boarding";c=dock}
- }n.brakeFor=c<t-.24||c<.3?s:"",n.target=c<.28||r<.25&&i<4.75?0:c}function Ny(n){linkStep26(n);if(Lh-=n,ll=Fe(0,ll-n),cl=Fe(0,cl-n),Lh<=0){Lh+=.1;for(let e of zn)Uy(e);reserve16()}for(let e of zn){if(e.cool=Fe(0,e.cool-n),e.hold=Fe(0,e.hold-n),e.wait>0&&(e.wait=Fe(0,e.wait-n),e.wait||(e.lane=e.goal,e.changes++)),e.signal&&!e.wait){let o=e.lane-e.offset;e.offset+=ze(o*2.7,-2.35,2.35)*n,se(o)<.06&&(e.signal=0,e.offset=e.lane)}let t=se(e.speed),i=ze(e.target-t,-n*(e.tram?4:7.6),n*(e.kind==="taxi"?3.5:2.1));e.braking=i<-n*.55||t<.35,e.speed=(t+i)*e.dir;let r=Pt(e.d),s=e.speed*n/(r.bend?1-e.offset*r.scale/r.radius:1);e.d+=s,e.stop26&&lateral26(e),e.tram||(e.turn+=wi(Pt(e.d).h-r.h),e.travel+=se(e.speed)*n)}}function Fy(){let n=Pt(ae.d),e=n.bend,t=Sn;for(let l of fn)l.r&&(t=et(t,Bn(l.s-ae.d-Hs,Sn)));const ahead16=nextBend16(ae.d);
+ }n.brakeFor=c<t-.24||c<.3?s:"",n.target=c<.28||r<.25&&i<4.75?0:c}function Ny(n){if(Lh-=n,ll=Fe(0,ll-n),cl=Fe(0,cl-n),Lh<=0){Lh+=.1;for(let e of zn)Uy(e);reserve16()}linkStep26(n);for(let e of zn){if(e.cool=Fe(0,e.cool-n),e.hold=Fe(0,e.hold-n),e.wait>0&&(e.wait=Fe(0,e.wait-n),e.wait||(e.lane=e.goal,e.changes++)),e.signal&&!e.wait){let o=e.lane-e.offset;e.offset+=ze(o*2.7,-2.35,2.35)*n,se(o)<.06&&(e.signal=0,e.offset=e.lane)}let t=se(e.speed),i=ze(e.target-t,-n*(e.tram?4:7.6),n*(e.kind==="taxi"?3.5:2.1));e.braking=i<-n*.55||t<.35,e.speed=(t+i)*e.dir;let r=Pt(e.d),s=e.speed*n/(r.bend?1-e.offset*r.scale/r.radius:1);e.d+=s,e.stop26&&lateral26(e),e.tram||(e.turn+=wi(Pt(e.d).h-r.h),e.travel+=se(e.speed)*n)}}function Fy(){let n=Pt(ae.d),e=n.bend,t=Sn;for(let l of fn)l.r&&(t=et(t,Bn(l.s-ae.d-Hs,Sn)));const ahead16=nextBend16(ae.d);
  ae.nextRadius16=Math.abs(ahead16.r);
  let i=e?Math.sign(n.radius)*.93:-1.93-1.64*ahead16.dir*Cr(80-t,0,55),r=ae.v,s=-1/0,o=ae.goal,a=55;for(let l=0;l<5;l++){let h=function(d,p,x,g,m,S){let v=qs(d-ae.d),_=r-m;if(v<-30||v>164)return;let C=(x+1.13)/Math.max(.5,n.scale),A=v-2.8-g;if(se(p-c)<C&&v>0){let w=A-2.5;if(w<Fe(12,_*2.22+6)){let P=m<0?0:Math.sqrt(Fe(0,m*m+26*w));u=et(u,P,Fe(0,m+w*.73)),f-=Fe(0,r-m+3)*Cr(2.4-w/Fe(3,_),0,1.75)}}if(p>et(ae.o,c)-C&&p<Fe(ae.o,c)+C&&se(p-ae.o)>C-.2){let w=se(p-ae.o)/5.15;v>-(g+5+Fe(0,-_)*w)&&A<2+Fe(0,_)*w&&(f-=100)}},c=[i,-2.28,-6.28,1.8,5.95][l],u=55,f=-se(c-i)*.62-se(c-ae.o)*.28-(se(c-ae.goal)>1?.96:0)-(c>3?2.6:0);ts&&h(ei,nr,.85,2.35,I.v*fe(I.h-I.slip-n.h),!0);for(let d of zn)h(d.d,d.offset,d.w,d.l,d.speed,!1);f-=Fe(0,46-u)*1.1,f>s&&(s=f,o=c,a=u)}ae.goal=o,ae.cap=a,ae.turn=t}function Oy(n){let e=ae.d,t=ae.o;ae.think-=n,ae.think<=0&&(ae.think+=.075,Fy());let i=Pt(ae.d),r=ae.v,s=ze((ei-ae.d)/110,-1,1),o=34.2+s*2.9,a=Math.min(27.5,Math.sqrt((i.bend?Math.abs(i.radius):ae.nextRadius16)*8.85))+s*.6,l=et(o,ae.cap,i.bend?a:Math.sqrt(a*a+28*Fe(0,ae.turn-6))),c=ze((ae.goal-ae.o)*2.65,-5.35,5.35),u=0;function f(p,x,g,m,S){let v=qs(p-e),_=v-g-2.8,C=(x-ae.o)*i.scale;if(!(v<-g-4||v>135)){if(se(C)<m+1.16&&v>0){let A=se(ae.goal-x)*i.scale>m+1.16,w=(m+1.16-se(C))/4.7+.18;(!A||_<Fe(0,r-S)*w+1.8)&&(l=et(l,Math.sqrt(Fe(0,S*Fe(0,S)+31*(_-1.3))),Fe(0,S+(_-1.2)*1.14)),_<1.4&&(u=Fe(u,1)))}_<.28&&v>-g-3.2&&c*C>0&&se(C)<m+1.42&&(c=0)}}ts&&f(ei,nr,2.35,.85,I.v*fe(I.h-I.slip-i.h));for(let p of zn)f(p.d,p.offset,p.l,p.w,p.speed);ae.lat+=ze(c-ae.lat,-n*15,n*15),ae.o+=ae.lat*n*et(1,r/9),ae.v=ze(r+ze(l-r,-n*(u?20:15.4),n*(9.4-r*.081)),0,46.1);let h=Math.sqrt(Fe(0,ae.v**2-ae.lat**2))*n;ae.d+=h/(i.bend?1-ae.o*i.scale/i.radius:1);let d=wi(Pt(ae.d).h-i.h);bd+=d,Oa.value.y+=Math.hypot(ae.d-e-(t+ae.o)*.5*d,ae.o-t)}function By(n,e,t,i,r){let s=se(I.v),o=I.v>=0,a=e&&!t,l=t?o&&I.v>.06?-14.7:-4.6:a?o?7.72:12:0,c=I.v*(.038+.00211*s),u=(!a&&!t?1.16:0)+(i?a?11.6:8.4:0)+4.3*se(I.slip),f=I.v+(l-c)*n;I.v=ze(Math.sign(f)*Fe(0,se(f)-u*n),-9.4,52),Oa.value.x+=I.v*n;let h=I.slip*r<-.055,d=h?11:r?7.7-2.2*Cr(s,14,48):10;I.steer+=(r-I.steer)*(1-Math.exp(-n*d));let p=I.steer*(.73+.27*se(I.steer)),x=ze(I.v/7,-1,1),g=15.8-1.9*Cr(s,30,50)-(t?2:0),m=p*(1.76-.0195*s)*x,S=se(m)*s/g,v=Cr(S,.83,1.86),_=i?Cr(s,4,15):0,C=g/Fe(s,5),A=Math.sign(m)*et(se(m),C*(1+.24*v)),w=A*(1-.12*v)+_*(p*.83+I.slip*.36);h&&!i&&se(I.slip)>.1&&(w-=I.slip*4.4),I.yaw+=(w-I.yaw)*et(1,n*(h?10:7.5));let P=ze(.045*A*s/16+v*p*.068+_*(p*.76+I.slip*.41),-.85,.85),T=(P-I.slip)*(1-Math.exp(-n*(h?6.2:i?4.8:3.35)));se(P)>se(I.slip)&&I.yaw*T>0&&(T=Math.sign(T)*et(se(T),se(I.yaw)*n*(i?.88:.4))),I.slip+=T,s<4&&(I.slip*=Math.exp(-n*7)),I.h+=I.yaw*n,Sd+=I.yaw*n,I.x+=ne(I.h-I.slip)*I.v*n,I.z-=fe(I.h-I.slip)*I.v*n;let M=ze(I.yaw*I.v*.004,-.078,.078);I.leanV+=((M-I.roll)*81-12*I.leanV)*n,I.roll+=I.leanV*n;let L=ze((l-c-Math.sign(I.v)*u)*.0031,-.043,.031);I.pitchV+=((L-I.pitch)*122-14*I.pitchV)*n,I.pitch+=I.pitchV*n,I.spring+=(-I.bounce*164-14*I.spring)*n,I.bounce+=I.spring*n}function J0(n,e,t,i,nx,nz){rs>0||n<1.8||(rs=.43,zm++,Iy=n,nd=e,ks=panelImpact25(n,e,t,i,nx,nz),$i=ze(.105+n*.011,.12,.41),I.spring=-et(.98,.24+n*.037),I.pitchV-=.34,Gy(t,i,e,n),Ad("hit",et(1,.26+n/20),e*.52))}function zy(){let n=Bs(I.x,I.z);let road=fn.indexOf(n.b);Rr=road;
 let e=se(I.v),t=ne(I.h-I.slip)*I.v,i=-fe(I.h-I.slip)*I.v;function r(l){let edge=(l.b.inner?l.b.width:edge16(l.b,l.t))-1.08;

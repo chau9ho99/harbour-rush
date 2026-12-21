@@ -1,0 +1,152 @@
+{
+  "build": "26.1.0-nathan",
+  "sha256": "2c1fde9d18a7f85822d6f3ce58a38ab49d3c5278fd2d81067fe4ba525fac79e2",
+  "title": "Road markings",
+  "description": "Approach lettering faces each direction of traffic. The yellow stopping bays break the solid white bus lane divider on Nathan Road.",
+  "frames": {
+    "r1-carLane.jpg": {
+      "title": "彌敦道北行",
+      "caption": "Northbound towards Argyle Street. The running lanes lead past the bus lane.",
+      "calls": 67,
+      "triangles": 131936,
+      "gl": 0,
+      "eye": [
+        -6.74,
+        3.492,
+        -154.93
+      ],
+      "target": [
+        -8.35,
+        0.824,
+        -166.83
+      ],
+      "fov": 56,
+      "buffer": [
+        1230,
+        738
+      ],
+      "quality": 0,
+      "version": "26.1.0-nathan"
+    },
+    "r1-bayHigh.jpg": {
+      "title": "巴士站",
+      "caption": "Northbound bay just beyond Nelson Street.",
+      "calls": 74,
+      "triangles": 171585,
+      "gl": 0,
+      "eye": [
+        -9.11,
+        7.38,
+        -100.12
+      ],
+      "target": [
+        -8.21,
+        0.3,
+        -116.18
+      ],
+      "fov": 57,
+      "buffer": [
+        1230,
+        738
+      ],
+      "quality": 0,
+      "version": "26.1.0-nathan"
+    },
+    "r1-south.jpg": {
+      "title": "南行站位",
+      "caption": "Southbound bay on the opposite carriageway.",
+      "calls": 73,
+      "triangles": 133993,
+      "gl": 0,
+      "eye": [
+        10.67,
+        2.06,
+        -69.2
+      ],
+      "target": [
+        8.58,
+        0.327,
+        -52.169
+      ],
+      "fov": 58,
+      "buffer": [
+        1230,
+        738
+      ],
+      "quality": 0,
+      "version": "26.1.0-nathan"
+    },
+    "r1-north.jpg": {
+      "title": "旺角道方向",
+      "caption": "Second northbound bay with the old pedestrian overpass beyond.",
+      "calls": 66,
+      "triangles": 98923,
+      "gl": 0,
+      "eye": [
+        -11.09,
+        2.01,
+        -286.62
+      ],
+      "target": [
+        -8.87,
+        1.43,
+        -301.1
+      ],
+      "fov": 53,
+      "buffer": [
+        1230,
+        738
+      ],
+      "quality": 0,
+      "version": "26.1.0-nathan"
+    },
+    "r1-chase.jpg": {
+      "title": "開車",
+      "caption": "Chase camera at the grid.",
+      "calls": 88,
+      "triangles": 190210,
+      "gl": 0,
+      "eye": [
+        -0.7900000000000003,
+        2.49,
+        -146.7
+      ],
+      "target": [
+        -2.24,
+        0.28,
+        -166
+      ],
+      "fov": 57,
+      "buffer": [
+        1230,
+        738
+      ],
+      "quality": 0,
+      "version": "26.1.0-nathan"
+    },
+    "r1-m-chase.jpg": {
+      "title": "手機橫向",
+      "caption": "Chase camera in an emulated mobile viewport.",
+      "calls": 71,
+      "triangles": 189357,
+      "gl": 0,
+      "eye": [
+        -0.7900000000000003,
+        2.49,
+        -146.7
+      ],
+      "target": [
+        -2.24,
+        0.28,
+        -166
+      ],
+      "fov": 57,
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "version": "26.1.0-nathan"
+    }
+  }
+}

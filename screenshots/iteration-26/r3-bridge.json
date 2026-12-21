@@ -1,0 +1,169 @@
+{
+  "hz": 120,
+  "players": [
+    {
+      "time": 0,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 5,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 10,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 14,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 16,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 18,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 20,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 23,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 40,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 51,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 57,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 63,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    },
+    {
+      "time": 76,
+      "duration": 4.175,
+      "z": -354.369,
+      "maxLateralDrift": 0,
+      "maxDamage": 0
+    }
+  ],
+  "contact": {
+    "z": -319.839,
+    "speed": 0.12,
+    "damage": [
+      0.257,
+      0,
+      0,
+      0
+    ]
+  },
+  "walks": [
+    {
+      "route": 0,
+      "count": 16,
+      "minY": 6.27,
+      "maxY": 6.27,
+      "meanDisplacement1_5s": 1.694,
+      "minDistance": 1.152
+    },
+    {
+      "route": 1,
+      "count": 10,
+      "minY": 0.238,
+      "maxY": 6.286,
+      "meanDisplacement1_5s": 1.246,
+      "minDistance": 0.98
+    },
+    {
+      "route": 2,
+      "count": 8,
+      "minY": 0.181,
+      "maxY": 6.286,
+      "meanDisplacement1_5s": 1.375,
+      "minDistance": 1.278
+    },
+    {
+      "route": 3,
+      "count": 5,
+      "minY": 0.181,
+      "maxY": 6.286,
+      "meanDisplacement1_5s": 0.669,
+      "minDistance": 1.278
+    }
+  ],
+  "cabs": [
+    {
+      "x": -2.697,
+      "z": -348.73,
+      "h": 0.006
+    },
+    {
+      "x": -2.734,
+      "z": -342.678,
+      "h": -0.012
+    },
+    {
+      "x": -2.63,
+      "z": -336.941,
+      "h": 0.022
+    },
+    {
+      "x": -2.792,
+      "z": -331.266,
+      "h": -0.028
+    },
+    {
+      "x": -2.639,
+      "z": -324.436,
+      "h": 0.012
+    }
+  ],
+  "clearance": 5.483,
+  "version": "26.3.0-nathan"
+}

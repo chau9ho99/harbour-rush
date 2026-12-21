@@ -1,0 +1,623 @@
+{
+  "build": "26.3.0-nathan",
+  "sha256": "24723a4ac1ee2fd61baec795b524df833d990f70481fc13f317fadf6e9753b4f",
+  "title": "Mong Kok Road footbridge",
+  "description": "From the grid, choose Free Roam and drive north on Nathan Road. Keep straight through Argyle Street and use the middle lane past the taxi queue. These views retain the game’s rain and night lighting.",
+  "frames": {
+    "r3-nathan.jpg": {
+      "title": "彌敦道",
+      "caption": "Bus stop, yellow bay, queue and covered bridge on the northbound approach.",
+      "calls": 54,
+      "triangles": 79710,
+      "gl": 0,
+      "eye": [
+        -8.476,
+        6.413,
+        -281.89
+      ],
+      "target": [
+        -4.891,
+        1.034,
+        -314.63
+      ],
+      "fov": 37.5,
+      "buffer": [
+        1060,
+        1060
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-stairsRef.jpg": {
+      "title": "旺角道",
+      "caption": "Closer to the stairs, with five taxis waiting beside the central refuge.",
+      "calls": 54,
+      "triangles": 87030,
+      "gl": 0,
+      "eye": [
+        -6.22,
+        7.36,
+        -306.59
+      ],
+      "target": [
+        -4.238,
+        2.52,
+        -333.991
+      ],
+      "fov": 39,
+      "buffer": [
+        1060,
+        1060
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-drive_2.8.jpg": {
+      "title": "駕駛視角",
+      "caption": "Free Roam chase view after 2.8 seconds of acceleration from the test approach.",
+      "seconds": 2.8,
+      "buses": [
+        {
+          "x": -6.49027753425351,
+          "z": -93.1200000000099,
+          "speed": 7.9,
+          "hold": 0
+        },
+        {
+          "x": 6.49,
+          "z": -101.57014689766402,
+          "speed": -7.844651765760622,
+          "hold": 0
+        },
+        {
+          "x": -8.180006729397336,
+          "z": -280.37999999999846,
+          "speed": 8.1,
+          "hold": 0
+        }
+      ],
+      "calls": 62,
+      "triangles": 148064,
+      "gl": 0,
+      "eye": [
+        -4.531683183695668,
+        2.49,
+        -314.0783158451412
+      ],
+      "target": [
+        -5.36,
+        0.28,
+        -333.7333183803826
+      ],
+      "fov": 58.794735039275906,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-m-drive_2.8.jpg": {
+      "title": "手機橫向",
+      "caption": "The same approach with the emulated mobile layout.",
+      "seconds": 2.8,
+      "buses": [
+        {
+          "x": -6.49027753425351,
+          "z": -93.1200000000099,
+          "speed": 7.9,
+          "hold": 0
+        },
+        {
+          "x": 6.49,
+          "z": -101.57014689766402,
+          "speed": -7.844651765760622,
+          "hold": 0
+        },
+        {
+          "x": -8.180006729397336,
+          "z": -280.37999999999846,
+          "speed": 8.1,
+          "hold": 0
+        }
+      ],
+      "calls": 53,
+      "triangles": 142445,
+      "gl": 0,
+      "eye": [
+        -4.531683183695668,
+        2.49,
+        -314.0783158451412
+      ],
+      "target": [
+        -5.36,
+        0.28,
+        -333.7333183803826
+      ],
+      "fov": 58.794735039275906,
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-crossing_7.jpg": {
+      "title": "有蓋天橋",
+      "caption": "The stepped flights, headlights and covered span from the running lane.",
+      "seconds": 7,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -121.43054269355252,
+          "speed": 3.2530555464514435,
+          "hold": 0
+        },
+        {
+          "x": 7.181936432319766,
+          "z": -68.22105988870862,
+          "speed": -7.983935157735108,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -308.88908008581205,
+          "speed": 3.1409733000852333,
+          "hold": 0
+        }
+      ],
+      "calls": 62,
+      "triangles": 128432,
+      "gl": 0,
+      "eye": [
+        -4.623,
+        2.753,
+        -320.751
+      ],
+      "target": [
+        -4.962,
+        5.81,
+        -346.233
+      ],
+      "fov": 53,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-span_5.jpg": {
+      "title": "旺角道交界",
+      "caption": "Southbound view from the other side of the intersection.",
+      "seconds": 5,
+      "buses": [
+        {
+          "x": -8.517160651096068,
+          "z": -110.49426526119714,
+          "speed": 7.842652612491143,
+          "hold": 0
+        },
+        {
+          "x": 6.49,
+          "z": -84.16473858353311,
+          "speed": -7.952670838366868,
+          "hold": 0
+        },
+        {
+          "x": -8.815481199567632,
+          "z": -298.1463353783512,
+          "speed": 7.619225486106029,
+          "hold": 0
+        }
+      ],
+      "calls": 66,
+      "triangles": 126248,
+      "gl": 0,
+      "eye": [
+        6.116,
+        3.081,
+        -374.936
+      ],
+      "target": [
+        0.076,
+        5.682,
+        -349.365
+      ],
+      "fov": 56,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-walkC_7.jpg": {
+      "title": "橋上行人 · 7 s",
+      "caption": "Two pedestrian streams behind the glass.",
+      "seconds": 7,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -121.43054269355252,
+          "speed": 3.2530555464514435,
+          "hold": 0
+        },
+        {
+          "x": 7.181936432319766,
+          "z": -68.22105988870862,
+          "speed": -7.983935157735108,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -308.88908008581205,
+          "speed": 3.1409733000852333,
+          "hold": 0
+        }
+      ],
+      "calls": 65,
+      "triangles": 145802,
+      "gl": 0,
+      "eye": [
+        -5.473,
+        7.317,
+        -357.733
+      ],
+      "target": [
+        -3.114,
+        7.12,
+        -349.142
+      ],
+      "fov": 50,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-walkC_11.jpg": {
+      "title": "橋上行人 · 11 s",
+      "caption": "Same camera four seconds later.",
+      "seconds": 11,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 3.5999999999998775
+        },
+        {
+          "x": 8.948,
+          "z": -47.21111114024734,
+          "speed": -0.8773672539116529,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 3.591666666666544
+        }
+      ],
+      "calls": 65,
+      "triangles": 143414,
+      "gl": 0,
+      "eye": [
+        -5.473,
+        7.317,
+        -357.733
+      ],
+      "target": [
+        -3.114,
+        7.12,
+        -349.142
+      ],
+      "fov": 50,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-stairway_5.jpg": {
+      "title": "西面樓梯",
+      "caption": "Handrails, roof seams and split flights on the west pavement.",
+      "seconds": 5,
+      "buses": [
+        {
+          "x": -8.517160651096068,
+          "z": -110.49426526119714,
+          "speed": 7.842652612491143,
+          "hold": 0
+        },
+        {
+          "x": 6.49,
+          "z": -84.16473858353311,
+          "speed": -7.952670838366868,
+          "hold": 0
+        },
+        {
+          "x": -8.815481199567632,
+          "z": -298.1463353783512,
+          "speed": 7.619225486106029,
+          "hold": 0
+        }
+      ],
+      "calls": 60,
+      "triangles": 131050,
+      "gl": 0,
+      "eye": [
+        -13.755,
+        1.583,
+        -322.75
+      ],
+      "target": [
+        -12.643,
+        3.109,
+        -331.166
+      ],
+      "fov": 58,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-escalator_3.jpg": {
+      "title": "扶手電梯",
+      "caption": "Moving steps and riders at the east landing.",
+      "seconds": 3,
+      "buses": [
+        {
+          "x": -6.5025609816671235,
+          "z": -94.70000000000437,
+          "speed": 7.9,
+          "hold": 0
+        },
+        {
+          "x": 6.49,
+          "z": -99.99880852844763,
+          "speed": -7.860562004403076,
+          "hold": 0
+        },
+        {
+          "x": -8.182557969463415,
+          "z": -281.99999999999835,
+          "speed": 8.1,
+          "hold": 0
+        }
+      ],
+      "calls": 60,
+      "triangles": 123298,
+      "gl": 0,
+      "eye": [
+        12.241,
+        1.957,
+        -326.964
+      ],
+      "target": [
+        12.71,
+        3.567,
+        -334.046
+      ],
+      "fov": 63,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-carLane.jpg": {
+      "title": "巴士線",
+      "caption": "White bilingual stencils and arrows at the Argyle Street approach.",
+      "calls": 65,
+      "triangles": 128278,
+      "gl": 0,
+      "eye": [
+        -6.74,
+        3.492,
+        -154.93
+      ],
+      "target": [
+        -8.35,
+        0.824,
+        -166.83
+      ],
+      "fov": 56,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-overpass_11.jpg": {
+      "title": "的士站",
+      "caption": "Rank lights and wet-road reflections below the bridge.",
+      "seconds": 11,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 3.5999999999998775
+        },
+        {
+          "x": 8.948,
+          "z": -47.21111114024734,
+          "speed": -0.8773672539116529,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 3.591666666666544
+        }
+      ],
+      "calls": 64,
+      "triangles": 129317,
+      "gl": 0,
+      "eye": [
+        -5.205,
+        2.726,
+        -313.274
+      ],
+      "target": [
+        -1.965,
+        4.848,
+        -340.663
+      ],
+      "fov": 46,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-flyer_11.jpg": {
+      "title": "機場巴士",
+      "caption": "A21 at bay A by Nelson Street.",
+      "seconds": 11,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 3.5999999999998775
+        },
+        {
+          "x": 8.948,
+          "z": -47.21111114024734,
+          "speed": -0.8773672539116529,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 3.591666666666544
+        }
+      ],
+      "calls": 73,
+      "triangles": 135307,
+      "gl": 0,
+      "eye": [
+        -10.186,
+        1.619,
+        -132.989
+      ],
+      "target": [
+        -11.065,
+        2.177,
+        -127.935
+      ],
+      "fov": 56,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-localBus_12.jpg": {
+      "title": "九巴",
+      "caption": "Southbound 1A at bay B.",
+      "seconds": 12,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 2.599999999999881
+        },
+        {
+          "x": 8.948,
+          "z": -47.12559085648172,
+          "speed": 0,
+          "hold": 5.599999999999955
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 2.5916666666665478
+        }
+      ],
+      "calls": 81,
+      "triangles": 151385,
+      "gl": 0,
+      "eye": [
+        5.295,
+        3.041,
+        -34.06
+      ],
+      "target": [
+        9.556,
+        1.754,
+        -49.545
+      ],
+      "fov": 51,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-chase.jpg": {
+      "title": "開車",
+      "caption": "Chase view at the grid.",
+      "calls": 86,
+      "triangles": 186620,
+      "gl": 0,
+      "eye": [
+        -0.7900000000000003,
+        2.49,
+        -146.7
+      ],
+      "target": [
+        -2.24,
+        0.28,
+        -166
+      ],
+      "fov": 57,
+      "buffer": [
+        1180,
+        708
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    },
+    "r3-m-chase.jpg": {
+      "title": "手機起步",
+      "caption": "Grid in landscape touch emulation.",
+      "calls": 70,
+      "triangles": 186053,
+      "gl": 0,
+      "eye": [
+        -0.7900000000000003,
+        2.49,
+        -146.7
+      ],
+      "target": [
+        -2.24,
+        0.28,
+        -166
+      ],
+      "fov": 57,
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "version": "26.3.0-nathan"
+    }
+  }
+}

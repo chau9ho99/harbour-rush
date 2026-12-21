@@ -27,13 +27,43 @@ function capture(view){
     highStop:[-4.676,7.322,-104.502,-9.269,.884,-120.869,58],
     approach:[-4.5,2.5,-318.85,-2.41,5.92,-349.91,55],
     stairs:[-8.85,3.056,-320.7,-11.2,4.71,-341.32,54],
+    roadBridge:[-5.22,2.18,-298.404,-3.8,4.895,-349.6,44],
+    busBridge:[-5.09,7.24,-286.61,-4.621,1.37,-311.41,43],
+    reference:[-5.97,8.862,-290.64,-5.662,1.62,-320.426,40],
+    nathan:[-8.476,6.413,-281.89,-4.891,1.034,-314.63,37.5],
+    stationRoad:[-7.082,7.311,-281.61,-5.3,.831,-317.81,39],
+    stairsView:[-6.82,7.41,-298.24,-4.17,1.32,-328.3,32],
+    stairsRef:[-6.22,7.36,-306.59,-4.238,2.52,-333.991,39],
+    streetPhoto:[-6.319,8.016,-285.37,-5.19,1.26,-317.32,41],
+    stopSteps:[-8.928,6.628,-284.202,-4.667,1.574,-314.82,38],
+    sidewalk:[-5.562,6.672,-287.378,-3.779,1.269,-313.83,44],
+    fromHigh:[-6.94,9.148,-280.624,-5.971,1.463,-315.42,34],
+    overpass:[-5.205,2.726,-313.274,-1.965,4.848,-340.663,46],
+    walkA:[-11.386,7.817,-348.91,.564,7.311,-349.403,58],
+    walkB:[-11.511,7.98,-346.472,-1.808,7.432,-350.626,63],
+    walkC:[-5.473,7.317,-357.733,-3.114,7.12,-349.142,50],
+    crossing:[-4.623,2.753,-320.751,-4.962,5.81,-346.233,53],
+    walkway:[-12.405,7.918,-348.361,1.88,7.641,-349.975,63],
+    rank:[-5.204,2.015,-309.224,-1.503,2.773,-331.47,50],
+    centre:[-4.728,2.149,-315.264,.024,2.439,-328.451,57],
+    span:[6.116,3.081,-374.936,.076,5.682,-349.365,56],
+    deck:[.45,8.028,-348.61,-8.24,6.921,-347.14,60],
+    escalator:[12.241,1.957,-326.964,12.71,3.567,-334.046,63],
+    glass:[-5.268,6.146,-363.48,-1.672,7.4,-349.219,52],
+    stairway:[-13.755,1.583,-322.75,-12.643,3.109,-331.166,58],
     above:[-6.811,8.51,-346.51,-5.977,.46,-308.11,50]
  };
  const v=views[name];
- if(when){
+ if(when&&name!=="drive"){
     for(let k=0;k<Math.round(Number(when)*120);k++)Ny(1/120)
  }
- if(name==='chase'){
+ if(name==='drive'){
+   // Begin on the northbound approach. Let the production driving
+   // controller accelerate the cab to the bridge. Keep the chase HUD.
+   hl(false);menu23.hidden=true;tm.hidden=true;Zf.visible=true;il.visible=false;Na.style.visibility='visible';bn=true;Rn=0;sn=0;ni=0;
+   Gm({x:-5.36,z:-293,h:0});
+   for(let k=0;k<Math.round(Number(when)*120);k++){sn+=1/120;ky(1/120,true,false,false,0)}
+ } else if(name==='chase'){
    hl(true);menu23.hidden=true;tm.hidden=true;Zf.visible=true;il.visible=true;Na.style.visibility='visible';tt=true;bn=true;Rn=0;sn=4;ni=1;
  } else {
    if(!v)throw Error('Unknown view '+name);

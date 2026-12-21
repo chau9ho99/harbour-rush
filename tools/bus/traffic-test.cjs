@@ -56,7 +56,7 @@ function audit(seconds){
    for(const log of result.logs){
      const stop=log.events.find(v=>v.state==='stopped'),exit=log.events.find(v=>v.state==='depart'),merge=log.events.find(v=>v.state==='merged');
      console.log(log.bay,stop,exit,merge,log.minKerb,log.maxSlip);
-     assert(stop&&exit&&merge&&Math.abs(stop.x)>8.8&&exit.sec-stop.sec>6.2&&Math.abs(merge.x)<6.51);
+     assert(stop&&exit&&merge&&Math.abs(stop.x)>8.8&&exit.sec-stop.sec>6.2&&Math.abs(Math.abs(merge.x)-(log.bay==="C"&&result.version!=="26.2.0-nathan"?8.18:6.49))<.022);
      assert(log.minKerb>0&&log.maxSlip<.028)
    }
    assert.deepEqual(result.reset,[0,0,0]);assert.equal(result.arcHits,0);

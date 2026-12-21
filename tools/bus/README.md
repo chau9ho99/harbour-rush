@@ -9,3 +9,11 @@ Three 27.44 m bays are centred at z = −121.10 and −308.70 on the northbound 
 [Game frames](../../screenshots/iteration-26/) include the first chase camera and street-level review views. The measured counts are single WebGL frames. The landscape mobile run uses Chromium touch and viewport emulation on the same software renderer. It cannot establish phone FPS. Existing stops and the old bridge remain visible in round one.
 
 To repeat example captures, install playwright-core and Chromium. From the repository root run `node tools/bus/capture.cjs index.html frames carLane bayHigh south north chase m-chase`. Set CHROMIUM to select an executable and W=1230 to reproduce the desktop viewport. The capture harness substitutes a manual frame step for the animation loop in the browser response only. The shipped page contains no review camera API.
+
+## R2 · Three stopping services
+
+Run `python3 tools/bus/build.py 2` to include the road markings and stops. The 1536 × 1024 WebP produced by `boards.py` supplies both sides of the flags, shelter displays, timetables, and the vehicle LED panels in one shared draw. The red and yellow A21 calls at bay A and a southbound bus at B. A separate service covers C north of the race turn. The existing night lighting and wet road are retained. These are game routes with illustrative times and stops, not a passenger travel guide.
+
+From the root run `node tools/bus/traffic-test.cjs index.html timings.json 100`. This runs the traffic controller for 100 simulated seconds at 120 Hz, holding the player at the grid. It checks the inward movement, zero-speed dwell, return to the running lane, body corner clearance on the approach, the north loop turnaround and reset. The crossing logic is approximate. The minimum calculated side clearance excludes the mirrors. Other traffic can delay a call. Doors stay closed and the waiting people do not board. Bus routes are compressed to fit the game's streets and not all services on each plate are simulated.
+
+To reproduce the three same-camera game frames use `W=1220 node tools/bus/capture.cjs index.html frames arrival_5 arrival_10 arrival_18`. The suffix in each filename gives elapsed traffic time in seconds. The bus transforms come from the game simulation.

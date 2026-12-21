@@ -1,5 +1,6 @@
 // Browser-only review of the game at street level. No hooks in the release.
-function capture(name){
+function capture(view){
+ const [name,when]=view.split('_');
  hl(false);menu23.hidden=true;tm.hidden=true;Zf.visible=false;il.visible=false;Na.style.visibility='hidden';bi=0;sn=0;
  const views={
     lane:[-10.91,1.695,-155.4,-8.851,1.063,-168.45,53],
@@ -10,17 +11,33 @@ function capture(name){
     south:[10.67,2.06,-69.2,8.58,.327,-52.169,58],
     carLane:[-6.74,3.492,-154.93,-8.35,.824,-166.83,56],
     overview:[-5.21,12.84,-150.29,-5.27,.427,-127.41,56],
-    pole:[-10.54,1.63,-125.6,-11.606,2.777,-120.39,55],
+    pole:[-10.305,1.572,-132.803,-11.907,2.367,-127.882,58],
+    flyer:[-10.186,1.619,-132.989,-11.065,2.177,-127.935,56],
+    sign:[-10.221,2.972,-130.722,-11.473,3.166,-128.511,53],
+    bus:[-6.51,3.08,-100.3,-9.742,1.89,-120.732,52],
+    queue:[-7.003,1.589,-132.7,-12.605,1.873,-123.402,52],
+    wait:[-7.742,1.784,-119.55,-11.922,1.762,-124.902,55],
+    local:[9.958,1.967,-36.826,11.968,1.958,-43.803,54],
+    arrival:[-4.227,2.448,-134.438,-9.444,1.622,-124.48,50],
+    airport:[-11.607,1.626,-133.805,-10.479,2.192,-125.41,54],
+    boarding:[-11.141,1.71,-120.934,-10.832,1.914,-127.954,62],
+    panel:[-11.384,1.651,-120.374,-12.93,1.601,-120.929,64],
+    localBus:[5.295,3.041,-34.06,9.556,1.754,-49.545,51],
+    booth:[-9.247,1.956,-320.601,-11.013,2.24,-314.681,59],
+    highStop:[-4.676,7.322,-104.502,-9.269,.884,-120.869,58],
     approach:[-4.5,2.5,-318.85,-2.41,5.92,-349.91,55],
     stairs:[-8.85,3.056,-320.7,-11.2,4.71,-341.32,54],
     above:[-6.811,8.51,-346.51,-5.977,.46,-308.11,50]
  };
  const v=views[name];
+ if(when){
+    for(let k=0;k<Math.round(Number(when)*120);k++)Ny(1/120)
+ }
  if(name==='chase'){
    hl(true);menu23.hidden=true;tm.hidden=true;Zf.visible=true;il.visible=true;Na.style.visibility='visible';tt=true;bn=true;Rn=0;sn=4;ni=1;
  } else {
    if(!v)throw Error('Unknown view '+name);
-   Object.assign(I,{x:v[0],z:v[2],h:0,v:0});sn=7;bn=true
+   Object.assign(I,{x:v[0],z:v[2],h:0,v:0});sn=when?Number(when):7;bn=true
  }
  j0(1/60);
  if(v){
@@ -28,7 +45,7 @@ function capture(name){
    rn.fov=v[6];rn.updateProjectionMatrix();rn.lookAt(Os)
  }
  Q0();if(!v)em();
- return {calls:Xh,triangles:qh,gl:Mi.getContext().getError(),eye:rn.position.toArray(),target:Os.toArray(),fov:rn.fov,buffer:[Mi.domElement.width,Mi.domElement.height],quality:quality12}
+ return {...(when?{seconds:Number(when),buses:[...zn.filter(b=>b.stop26).slice(0,2).map(b=>({x:Pt(b.d,b.offset).x,z:Pt(b.d).z,speed:b.speed,hold:b.hold})),{x:stands14[0].x,z:stands14[0].z,speed:stands14[0].speed,hold:stands14[0].hold}]}:{}),calls:Xh,triangles:qh,gl:Mi.getContext().getError(),eye:rn.position.toArray(),target:Os.toArray(),fov:rn.fov,buffer:[Mi.domElement.width,Mi.domElement.height],quality:quality12}
 }
 const fs=require('fs'),{chromium}=require('playwright-core');
 (async()=>{
@@ -39,7 +56,7 @@ const fs=require('fs'),{chromium}=require('playwright-core');
  try{
  let orig=fs.readFileSync(src,'utf8');
  const version=orig.match(/harbour-rush-build" content="([^"]+)"/)[1];
- const lens='window.painted26=()=>!!Yo.stencils26.value.image.naturalWidth;window.take22='+capture+';})();';
+ const lens='window.painted26=()=>!!Yo.stencils26.value.image.naturalWidth && (typeof signs26==="undefined"||!!signs26.im.naturalWidth);window.take22='+capture+';})();';
  let html=orig.replace('requestAnimationFrame(ld);})();',()=>lens);
  for(let mobile of [false,true]){
  let group=l.filter(n=>n.startsWith('m-')===mobile);if(!group.length)continue;

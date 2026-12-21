@@ -1,0 +1,506 @@
+{
+  "build": "26.2.0-nathan",
+  "sha256": "522953367363417c59beb735e74f783f3c63c0c2ac6b425743fd04ff01c5b055",
+  "title": "Three working stops",
+  "description": "The A21 and 1A displays follow the buses into the bay. Each stop has its own flag, canopy, queue and timetable. Routes and times are illustrative. The game models the vehicle stop, with passengers waiting outside.",
+  "frames": {
+    "r2-flyer_11.jpg": {
+      "title": "往機場",
+      "caption": "Cityflyer A21 at the Nelson Street flag.",
+      "seconds": 11,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 3.5999999999998775
+        },
+        {
+          "x": 8.948,
+          "z": -47.21111114024734,
+          "speed": -0.8773672539116529,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 3.591666666666544
+        }
+      ],
+      "calls": 73,
+      "triangles": 134467,
+      "gl": 0,
+      "eye": [
+        -10.186,
+        1.619,
+        -132.989
+      ],
+      "target": [
+        -11.065,
+        2.177,
+        -127.935
+      ],
+      "fov": 56,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-booth_10.jpg": {
+      "title": "旺角道",
+      "caption": "Northbound KMB 1A with its red and white stop flag.",
+      "seconds": 10,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 4.5999999999999055
+        },
+        {
+          "x": 8.948,
+          "z": -49.22588075060685,
+          "speed": -3.294396636513393,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 4.591666666666572
+        }
+      ],
+      "calls": 73,
+      "triangles": 138121,
+      "gl": 0,
+      "eye": [
+        -9.247,
+        1.956,
+        -320.601
+      ],
+      "target": [
+        -11.013,
+        2.24,
+        -314.681
+      ],
+      "fov": 59,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-queue_2.jpg": {
+      "title": "排隊候車",
+      "caption": "Waiting area, seat rails and canopy before the bus arrives.",
+      "seconds": 2,
+      "buses": [
+        {
+          "x": -6.49,
+          "z": -86.80000000003201,
+          "speed": 7.9,
+          "hold": 0
+        },
+        {
+          "x": 6.49,
+          "z": -107.81884727252873,
+          "speed": -7.760666419340977,
+          "hold": 0
+        },
+        {
+          "x": -6.49,
+          "z": -273.8999999999989,
+          "speed": 8.1,
+          "hold": 0
+        }
+      ],
+      "calls": 74,
+      "triangles": 116138,
+      "gl": 0,
+      "eye": [
+        -7.003,
+        1.589,
+        -132.7
+      ],
+      "target": [
+        -12.605,
+        1.873,
+        -123.402
+      ],
+      "fov": 52,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-panel_4.jpg": {
+      "title": "時間表",
+      "caption": "Game timetable under the shelter.",
+      "seconds": 4,
+      "buses": [
+        {
+          "x": -7.21695002272823,
+          "z": -102.59999999997672,
+          "speed": 7.9,
+          "hold": 0
+        },
+        {
+          "x": 6.49,
+          "z": -92.10365472113153,
+          "speed": -7.91876279283608,
+          "hold": 0
+        },
+        {
+          "x": -7.201038147404458,
+          "z": -290.0999999999978,
+          "speed": 8.1,
+          "hold": 0
+        }
+      ],
+      "calls": 58,
+      "triangles": 85414,
+      "gl": 0,
+      "eye": [
+        -11.384,
+        1.651,
+        -120.374
+      ],
+      "target": [
+        -12.93,
+        1.601,
+        -120.929
+      ],
+      "fov": 64,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-arrival_5.jpg": {
+      "title": "進站 · 5 s",
+      "caption": "A21 steers towards the kerb.",
+      "seconds": 5,
+      "buses": [
+        {
+          "x": -8.517160651096068,
+          "z": -110.49426526119714,
+          "speed": 7.842652612491143,
+          "hold": 0
+        },
+        {
+          "x": 6.49,
+          "z": -84.16473858353311,
+          "speed": -7.952670838366868,
+          "hold": 0
+        },
+        {
+          "x": -8.523870818407863,
+          "z": -298.1463353783512,
+          "speed": 7.619225486106029,
+          "hold": 0
+        }
+      ],
+      "calls": 81,
+      "triangles": 135829,
+      "gl": 0,
+      "eye": [
+        -4.227,
+        2.448,
+        -134.438
+      ],
+      "target": [
+        -9.444,
+        1.622,
+        -124.48
+      ],
+      "fov": 50,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-arrival_10.jpg": {
+      "title": "停站 · 10 s",
+      "caption": "Same camera. A21 is stationary and traffic passes.",
+      "seconds": 10,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 4.5999999999999055
+        },
+        {
+          "x": 8.948,
+          "z": -49.22588075060685,
+          "speed": -3.294396636513393,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 4.591666666666572
+        }
+      ],
+      "calls": 75,
+      "triangles": 117959,
+      "gl": 0,
+      "eye": [
+        -4.227,
+        2.448,
+        -134.438
+      ],
+      "target": [
+        -9.444,
+        1.622,
+        -124.48
+      ],
+      "fov": 50,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-arrival_18.jpg": {
+      "title": "離站 · 18 s",
+      "caption": "Same camera. The bus is pulling back into traffic.",
+      "seconds": 18,
+      "buses": [
+        {
+          "x": -8.147815977687763,
+          "z": -135.6467788810105,
+          "speed": 7.140000000000024,
+          "hold": 0
+        },
+        {
+          "x": 8.948,
+          "z": -46.95409085648225,
+          "speed": -0.8399999999999995,
+          "hold": 0
+        },
+        {
+          "x": -8.322951145364003,
+          "z": -322.1831487091561,
+          "speed": 6.5258333333333045,
+          "hold": 0
+        }
+      ],
+      "calls": 76,
+      "triangles": 135589,
+      "gl": 0,
+      "eye": [
+        -4.227,
+        2.448,
+        -134.438
+      ],
+      "target": [
+        -9.444,
+        1.622,
+        -124.48
+      ],
+      "fov": 50,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-boarding_10.jpg": {
+      "title": "車站月台",
+      "caption": "From under the canopy, looking up the queue.",
+      "seconds": 10,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 4.5999999999999055
+        },
+        {
+          "x": 8.948,
+          "z": -49.22588075060685,
+          "speed": -3.294396636513393,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 4.591666666666572
+        }
+      ],
+      "calls": 74,
+      "triangles": 151045,
+      "gl": 0,
+      "eye": [
+        -11.141,
+        1.71,
+        -120.934
+      ],
+      "target": [
+        -10.832,
+        1.914,
+        -127.954
+      ],
+      "fov": 62,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-localBus_12.jpg": {
+      "title": "南行",
+      "caption": "Southbound 1A at bay B.",
+      "seconds": 12,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 2.599999999999881
+        },
+        {
+          "x": 8.948,
+          "z": -47.12559085648172,
+          "speed": 0,
+          "hold": 5.599999999999955
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 2.5916666666665478
+        }
+      ],
+      "calls": 79,
+      "triangles": 148941,
+      "gl": 0,
+      "eye": [
+        5.295,
+        3.041,
+        -34.06
+      ],
+      "target": [
+        9.556,
+        1.754,
+        -49.545
+      ],
+      "fov": 51,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-bus_11.jpg": {
+      "title": "北行",
+      "caption": "Northbound view of the stop markings behind the A21.",
+      "seconds": 11,
+      "buses": [
+        {
+          "x": -8.948,
+          "z": -123.47902888101089,
+          "speed": 0,
+          "hold": 3.5999999999998775
+        },
+        {
+          "x": 8.948,
+          "z": -47.21111114024734,
+          "speed": -0.8773672539116529,
+          "hold": 0
+        },
+        {
+          "x": -8.948,
+          "z": -311.0076591258234,
+          "speed": 0,
+          "hold": 3.591666666666544
+        }
+      ],
+      "calls": 74,
+      "triangles": 170345,
+      "gl": 0,
+      "eye": [
+        -6.51,
+        3.08,
+        -100.3
+      ],
+      "target": [
+        -9.742,
+        1.89,
+        -120.732
+      ],
+      "fov": 52,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-chase.jpg": {
+      "title": "賽車視角",
+      "caption": "Chase view on the start grid.",
+      "calls": 84,
+      "triangles": 184006,
+      "gl": 0,
+      "eye": [
+        -0.7900000000000003,
+        2.49,
+        -146.7
+      ],
+      "target": [
+        -2.24,
+        0.28,
+        -166
+      ],
+      "fov": 57,
+      "buffer": [
+        1220,
+        732
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    },
+    "r2-m-chase.jpg": {
+      "title": "手機橫向",
+      "caption": "Emulated mobile chase view on the same grid.",
+      "calls": 67,
+      "triangles": 183153,
+      "gl": 0,
+      "eye": [
+        -0.7900000000000003,
+        2.49,
+        -146.7
+      ],
+      "target": [
+        -2.24,
+        0.28,
+        -166
+      ],
+      "fov": 57,
+      "buffer": [
+        1055,
+        488
+      ],
+      "quality": 0,
+      "version": "26.2.0-nathan"
+    }
+  }
+}

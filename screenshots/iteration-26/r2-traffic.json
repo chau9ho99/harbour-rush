@@ -1,0 +1,194 @@
+{
+  "seconds": 100,
+  "hz": 120,
+  "arcHits": 0,
+  "reset": [
+    0,
+    0,
+    0
+  ],
+  "logs": [
+    {
+      "bay": "A",
+      "events": [
+        {
+          "state": "cruise",
+          "sec": 2.1,
+          "x": -6.49,
+          "z": -87.59,
+          "speed": 7.9,
+          "stops": 0
+        },
+        {
+          "state": "approach",
+          "sec": 2.983,
+          "x": -6.5,
+          "z": -94.568,
+          "speed": 7.9,
+          "stops": 0
+        },
+        {
+          "state": "stopped",
+          "sec": 8.175,
+          "x": -8.948,
+          "z": -123.479,
+          "speed": 0,
+          "stops": 1
+        },
+        {
+          "state": "depart",
+          "sec": 14.6,
+          "x": -8.948,
+          "z": -123.479,
+          "speed": 0,
+          "stops": 1
+        },
+        {
+          "state": "merged",
+          "sec": 19.775,
+          "x": -6.491,
+          "z": -149.535,
+          "speed": 7.9,
+          "stops": 1
+        }
+      ],
+      "minKerb": 0.068,
+      "maxSlip": 0.012
+    },
+    {
+      "bay": "B",
+      "events": [
+        {
+          "state": "cruise",
+          "sec": 5.142,
+          "x": 6.49,
+          "z": -83.038,
+          "speed": 7.958,
+          "stops": 0
+        },
+        {
+          "state": "approach",
+          "sec": 6.017,
+          "x": 6.5,
+          "z": -76.067,
+          "speed": 7.974,
+          "stops": 0
+        },
+        {
+          "state": "stopped",
+          "sec": 11.183,
+          "x": 8.948,
+          "z": -47.126,
+          "speed": 0,
+          "stops": 1
+        },
+        {
+          "state": "depart",
+          "sec": 17.6,
+          "x": 8.948,
+          "z": -47.126,
+          "speed": 0,
+          "stops": 1
+        },
+        {
+          "state": "merged",
+          "sec": 22.758,
+          "x": 6.491,
+          "z": -21.064,
+          "speed": 8,
+          "stops": 1
+        }
+      ],
+      "minKerb": 0.068,
+      "maxSlip": 0.012
+    },
+    {
+      "bay": "C",
+      "events": [
+        {
+          "state": "cruise",
+          "sec": 2.158,
+          "x": -6.49,
+          "z": -275.182,
+          "speed": 8.1,
+          "stops": 0
+        },
+        {
+          "state": "approach",
+          "sec": 3.017,
+          "x": -6.5,
+          "z": -282.135,
+          "speed": 8.1,
+          "stops": 0
+        },
+        {
+          "state": "stopped",
+          "sec": 8.217,
+          "x": -8.948,
+          "z": -311.008,
+          "speed": 0,
+          "stops": 1
+        },
+        {
+          "state": "depart",
+          "sec": 14.592,
+          "x": -8.948,
+          "z": -311.008,
+          "speed": 0.016,
+          "stops": 1
+        },
+        {
+          "state": "merged",
+          "sec": 19.925,
+          "x": -6.491,
+          "z": -337.134,
+          "speed": 8.1,
+          "stops": 1
+        },
+        {
+          "state": "cruise",
+          "sec": 73.783,
+          "x": -6.49,
+          "z": -275.149,
+          "speed": 8.1,
+          "stops": 1
+        },
+        {
+          "state": "approach",
+          "sec": 74.65,
+          "x": -6.501,
+          "z": -282.169,
+          "speed": 8.1,
+          "stops": 1
+        },
+        {
+          "state": "stopped",
+          "sec": 79.842,
+          "x": -8.948,
+          "z": -311.006,
+          "speed": 0,
+          "stops": 2
+        },
+        {
+          "state": "depart",
+          "sec": 86.217,
+          "x": -8.948,
+          "z": -311.006,
+          "speed": 0.016,
+          "stops": 2
+        },
+        {
+          "state": "merged",
+          "sec": 91.55,
+          "x": -6.491,
+          "z": -337.132,
+          "speed": 8.1,
+          "stops": 2
+        }
+      ],
+      "minKerb": 0.068,
+      "maxSlip": 0.012
+    }
+  ],
+  "version": "26.2.0-nathan"
+}

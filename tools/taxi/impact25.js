@@ -43,6 +43,12 @@ SHADING_25
     vec2 coord=vec2(local.z`).replace('gl_FragColor=vec4(haze(c,wp),alpha);',`
 FINISH_25
     gl_FragColor=vec4(haze(c,wp),alpha);`);
+   // Broaden the reflection lobe where the Cycles roughness bake shows
+   // exposed undercoat. The bare finish keeps the original environment LOD.
+   if(!i)mat.fragmentShader=mat.fragmentShader
+      .replace('vec3 refl=kind==18.?','blur+=2.8*chalk25;vec3 refl=kind==18.?')
+      .replace('kind==2.?.21:.285','kind==2.?.21+.412*chalk25:.285+.413*chalk25')
+      .replace('float rim=pow(f,3.);','refl*=1.-.37*chalk25;float rim=pow(f,3.);');
    if(i){
       mat.vertexShader='attribute float section25;varying float pane25;\n'+mat.vertexShader.replace('rest25=factory25;','rest25=factory25;pane25=section25;');
       mat.fragmentShader='varying float pane25;\n'+mat.fragmentShader

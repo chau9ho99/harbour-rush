@@ -2,6 +2,9 @@
 // node tools/taxi/capture.cjs index.html /tmp/taxi-proof front0 front25 front50 front75 front100 m-front100
 // Test code is appended inside the IIFE only in the intercepted test response.
 function capture(name){
+ const coordinates=si.high.children[0].geometry.attributes.uv.array;
+ if(coordinates.some(u=>u<0||u>1||!Number.isFinite(u))||!coordinates.some(u=>u>.5))
+    throw Error('Cab atlas coordinates must be decoded before use');
  hl();Zf.visible=true;Na.style.visibility='visible';bi=0;sn=0;
  menu23.hidden=true;tm.hidden=true;
  function showroom25(key,level){

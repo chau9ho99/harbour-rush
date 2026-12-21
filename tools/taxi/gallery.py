@@ -4,7 +4,7 @@ Use --before path/to/previous to include the original v24.4 measurements.
 """
 from pathlib import Path
 from html import escape
-import re, json, hashlib, shutil, argparse
+import re, json, hashlib, shutil, argparse, zipfile
 root=Path(__file__).resolve().parents[2]
 doc=root/'docs/taxi-renders'
 build=(root/'index.html').read_bytes()
@@ -12,6 +12,7 @@ version=re.search(b'harbour-rush-build" content="([^"]+)"',build[:256])[1].decod
 parser=argparse.ArgumentParser()
 parser.add_argument('--import-shots',type=Path)
 parser.add_argument('--before',type=Path)
+parser.add_argument('--pack',action='store_true',help='Also package an offline gallery')
 args=parser.parse_args()
 measure=doc/'r4-metrics.json'
 old=json.loads(measure.read_text()) if measure.exists() else {}
@@ -93,3 +94,22 @@ for k,v in parts.items():
 assert set(re.findall(r'\bsrc="([^"]+)"',s))=={p.name for p in doc.iterdir() if p.suffix in ('.jpg','.png')}
 (doc/'index.html').write_text(s)
 print(version,len(frames),'final WebGL frames,',len(archive),'earlier frames,',len(studio)+1,'Cycles views')
+
+if args.pack:
+    # Keep the inspection page and editable cab together. The offline link
+    # back to the playable game is absolute, and all picture links are local.
+    bundle=root/'downloads'/('Harbour-Rush-'+version.split('-')[0]+'-taxi.zip')
+    bundle.parent.mkdir(exist_ok=True)
+    page=s.replace('href="../../"','href="https://chau9ho99.github.io/harbour-rush/"').replace('../../tools/taxi/','model/')
+    page=re.sub(r'<a href="[^"]+?-taxi.zip" download>[^<]+?</a>','',page)
+    with zipfile.ZipFile(bundle,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as zi:
+        zi.writestr('index.html',page)
+        for item in sorted(doc.iterdir()):
+            if item.suffix in ('.png','.jpg','.json','.blend'):zi.write(item,item.name)
+        for key in ['comfort.glb','panel-bake.png','fracture.png','cab-trim.png']:
+            zi.write(root/'tools/taxi'/key,'model/'+key)
+    with zipfile.ZipFile(bundle,'r') as zi:
+        assert zi.testzip() is None
+        for link in re.findall(r'(?:href|src)="([^"]+)"',page):
+            if not link.startswith(('https://','#')):assert link in zi.namelist(),link
+    print(bundle.name,bundle.stat().st_size,hashlib.sha256(bundle.read_bytes()).hexdigest())

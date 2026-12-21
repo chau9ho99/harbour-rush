@@ -388,7 +388,7 @@ def export():
         start=len(data)
         f=struct.Struct('<'+fmt)
         for row in rows:data.extend(f.pack(*row))
-        views.append(dict(buffer=0,byteOffset=start,byteLength=len(data)-start))
+        views.append(dict(buffer=0,byteOffset=start,byteLength=len(data)-start,target=34963 if typename=="SCALAR" and typ==5123 else 34962))
         q=dict(bufferView=len(views)-1,type=typename,componentType=typ,count=len(rows))
         if normal:q['normalized']=True
         if bounds:q.update(min=list(map(min,zip(*rows))),max=list(map(max,zip(*rows))))
@@ -404,18 +404,33 @@ def export():
                 v=(fromB(me.vertices[me.loops[l].vertex_index].co),tuple(round(n*127) for n in fromB(ns[l].vector))+(0,),tuple(uv[l].uv),rgb+(k,),(group,))
                 idx.append((vs.setdefault(v,len(vs)),))
         p,n,u,c,g=zip(*vs)
-        a=dict(POSITION=put(p,'3f','VEC3',5126,bounds=True),NORMAL=put(n,'4b','VEC4',5120,True),TEXCOORD_0=put(u,'2f','VEC2',5126),_PAINT=put(c,'4B','VEC4',5121,True),_PART=put(g,'B','SCALAR',5121))
+        # Each vertex field starts on a four-byte boundary. Storing UVs as
+        # UNORM16 pays for the aligned section ID with no new geometry.
+        texcoords=[(round(uv[0]*65535),round(uv[1]*65535)) for uv in u]
+        a=dict(POSITION=put(p,'3f','VEC3',5126,bounds=True),NORMAL=put(n,'4b','VEC4',5120,True),
+               TEXCOORD_0=put(texcoords,'2H','VEC2',5123,True),
+               _PAINT=put(c,'4B','VEC4',5121,True),_PART=put(g,'f','SCALAR',5126))
+        # Expose just the RGB of paint, leaving the fourth byte as the
+        # game's finish type. Standard viewers see a painted, glazed cab.
+        pigment=acs[a['_PAINT']]
+        views[pigment['bufferView']]['byteStride']=4
+        a['COLOR_0']=len(acs)
+        acs.append(dict(pigment,type='VEC3'))
         # The reader uses 4-byte packed normals. glTF reads the first 3 bytes.
         acs[a['NORMAL']]['type']='VEC3'
         views[acs[a['NORMAL']]['bufferView']]['byteStride']=4
-        meshes.append(dict(name=obj.name,primitives=[dict(attributes=a,indices=put(idx,'H','SCALAR',5123))]))
+        meshes.append(dict(name=obj.name,primitives=[dict(attributes=a,material=int(obj is objects[1]),indices=put(idx,'H','SCALAR',5123))]))
         print('EXPORT',obj.name,len(p),len(idx)//3,flush=True)
     while len(data)%4:data.append(0)
     nodes=[dict(mesh=0,name='HK 1986 body'),dict(mesh=1,name='Laminated glass')]
     for s in (1,-1):
         for z in (F,R):
             nodes.append(dict(mesh=2,translation=[s*.716,.316,z],rotation=[0,int(s<0),0,int(s>0)]))
-    doc=json.dumps(dict(asset=dict(version='2.0',generator='Harbour Rush Blender '+bpy.app.version_string),meshes=meshes,buffers=[dict(byteLength=len(data))],bufferViews=views,accessors=acs,nodes=nodes,scenes=[dict(nodes=list(range(len(nodes))))],scene=0,extensionsUsed=['KHR_mesh_quantization'],extensionsRequired=['KHR_mesh_quantization']),separators=(',',':')).encode()
+    materials=[
+        dict(name='Taxi',doubleSided=True,pbrMetallicRoughness=dict(metallicFactor=.21,roughnessFactor=.37)),
+        dict(name='Window',doubleSided=True,alphaMode='BLEND',pbrMetallicRoughness=dict(baseColorFactor=[.34,.48,.59,.33],metallicFactor=.04,roughnessFactor=.156))
+    ]
+    doc=json.dumps(dict(materials=materials,asset=dict(version='2.0',generator='Harbour Rush Blender '+bpy.app.version_string),meshes=meshes,buffers=[dict(byteLength=len(data))],bufferViews=views,accessors=acs,nodes=nodes,scenes=[dict(nodes=list(range(len(nodes))))],scene=0,extensionsUsed=['KHR_mesh_quantization'],extensionsRequired=['KHR_mesh_quantization']),separators=(',',':')).encode()
     doc+=b' '*(-len(doc)%4)
     (here/'comfort.glb').write_bytes(struct.pack('<4s4I',b'glTF',2,28+len(doc)+len(data),len(doc),0x4e4f534a)+doc+struct.pack('<I4s',len(data),b'BIN\0')+data)
 if arg.export:export()

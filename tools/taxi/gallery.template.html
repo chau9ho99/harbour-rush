@@ -26,7 +26,7 @@ section{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25em .98em}sectio
 <div><span class="overline">Hong Kong red taxi　/　{{VERSION}}</span><h1>HK 1986</h1>
 <p>Follow one cab from a wet night in Mong Kok through five stages of collision damage. Compare the same impact from the same camera at every stage.</p>
 <a class="cta" href="#stages">Compare damage ↓</a>
-<nav><a href="HK-1986.blend" download>Blender file</a><a href="../../tools/taxi/comfort.glb" download>Game mesh</a><a href="#studio">Cycles</a><a href="#results">Measurements</a></nav></div>
+<nav><a href="../../downloads/Harbour-Rush-25.4.1-taxi.zip" download>All images ↓ ZIP</a><a href="HK-1986.blend" download>Blender file</a><a href="../../tools/taxi/comfort.glb" download>Game mesh</a><a href="#studio">Cycles</a><a href="#results">Measurements</a></nav></div>
 <figure><a href="wet.png"><img src="wet.png" width="1200" height="720" alt="Red and silver Crown Comfort taxi with wet bodywork, shop lights and reflections"></a><figcaption>After the rain　/　旺角<small>Blender Cycles · 80 samples · 1,200 × 720 · offline photography set</small></figcaption></figure>
 </div>
 <h2 id="stages"><i>01</i>In the game</h2>
@@ -52,7 +52,7 @@ section{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25em .98em}sectio
 <p>Each cell shows draw calls / triangles from the complete frame including the road reflection and post-processing. The 100% column is a front hit after the spark burst. Mobile uses Chromium touch emulation at 844 × 390. These measurements do not establish frame rates on a physical phone.</p>
 <div class="table"><table><thead><tr><th>Camera</th><th>24.4 · 0%</th><th>25.4 · 0%</th><th>25.4 · 100%</th></tr></thead><tbody>{{PERF}}</tbody></table></div>
 <p class="fine">Measurements use the same eye position and buffer dimensions for each comparison. The stage viewer locks the camera for each impact. Capture times and severity are set by the capture script.</p>
-<nav><a href="r4-metrics.json">Measurements and build hash</a><a href="collision-tests.json">Desktop contact tests</a><a href="collision-mobile.json">Mobile contact tests</a></nav>
+<nav><a href="r4-metrics.json">Measurements and build hash</a><a href="collision-tests.json">Desktop contact tests</a><a href="collision-mobile.json">Mobile contact tests</a><a href="mesh-check.json">GLB validation</a></nav>
 <h3>Limitations</h3>
 <p>The cab is a dimensional study with simplified pillars, wheel vents and driver. The same fold pattern moves with the point of impact. Repeated hits in a single zone share a weighted centre. The door ink and sill can stretch, the glass stays in place, the bumper does not swing and the vapour uses overlapping translucent sprites. Low-sample studio images show grain.</p>
 <h3 id="archive">Earlier captures</h3>{{HISTORY}}

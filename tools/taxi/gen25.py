@@ -9,12 +9,14 @@ def rep(a,b):
  assert s.count(a)==1,(a[:100],s.count(a))
  s=s.replace(a,b)
 def enc(f):return base64.b64encode(P('tools/taxi/'+f).read_bytes()).decode()
-rep('24.4.0-harbour','25.'+rd+'.0-crown')
+rep('24.4.0-harbour','25.'+rd+('' if '.' in rd else '.0')+'-crown')
 rep('Md=[-1.39,1.39];Qh(si,"taxi",.72,Md,.318,.194)','Md=[-1.37,1.31];Qh(si,"taxi",.716,Md,.316,.185)')
-rep('function fleetPart(source){','function fleetPart(source){')
+rep("g.setAttribute(key,new je(read(index,Float32Array),key==='uv'?2:3))","""const packed=key==='uv'&&file.accessors[index].componentType===5123;
+    const values=packed?Float32Array.from(read(index,Uint16Array),v=>v/65535):read(index,Float32Array);
+    g.setAttribute(key,new je(values,key==='uv'?2:3))""")
 s=re.sub(r'fitFleet\(fleetPart\(".*?"\),fleetPart',lambda m:'fitFleet(fleetPart("'+enc('comfort.glb')+'"),fleetPart',s,count=1)
 rep("g.setAttribute('normal',new je(normal,3));g.setAttribute('paint',new je(colors,4));","""g.setAttribute('normal',new je(normal,3));g.setAttribute('paint',new je(colors,4));
-  if(a._PART!==undefined)g.setAttribute('section25',new je(read(a._PART,Uint8Array),1));""")
+  if(a._PART!==undefined)g.setAttribute('section25',new je(read(a._PART,Float32Array),1));""")
 a=s.index('let coatMaterial13;function coatTaxi(){')
 b=s.index('fitFleet(fleetPart(',a)
 s=s[:a]+'''let coatMaterial13;

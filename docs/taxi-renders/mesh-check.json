@@ -1,0 +1,128 @@
+{
+  "sha256": "de138a673c8bdedc8f64e94017f1c458944fc0f9644fa79a15ebb98455c1d243",
+  "bytes": 487292,
+  "parts": [
+    {
+      "part": "HK_1986_body",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 11052
+    },
+    {
+      "part": "Laminated_glass",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 300
+    },
+    {
+      "part": "wheel_instance_0",
+      "position": [
+        0.716,
+        0.316,
+        -1.37
+      ],
+      "triangles": 1872
+    },
+    {
+      "part": "wheel_instance_1",
+      "position": [
+        0.716,
+        0.316,
+        1.31
+      ],
+      "triangles": 1872
+    },
+    {
+      "part": "wheel_instance_2",
+      "position": [
+        -0.716,
+        0.316,
+        -1.37
+      ],
+      "triangles": 1872
+    },
+    {
+      "part": "wheel_instance_3",
+      "position": [
+        -0.716,
+        0.316,
+        1.31
+      ],
+      "triangles": 1872
+    }
+  ],
+  "assembledTriangles": 18840,
+  "dimensions": [
+    2.0439999103546143,
+    1.69750000500679,
+    4.786117792129517
+  ],
+  "report": {
+    "mimeType": "model/gltf-binary",
+    "validatorVersion": "2.0.0-dev.3.10",
+    "validatedAt": "2026-12-20T21:17:50.582Z",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 3,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+        }
+      ],
+      "truncated": false
+    },
+    "info": {
+      "version": "2.0",
+      "generator": "Harbour Rush Blender 4.3.2",
+      "extensionsUsed": [
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "KHR_mesh_quantization"
+      ],
+      "resources": [
+        {
+          "pointer": "/buffers/0",
+          "mimeType": "application/gltf-buffer",
+          "storage": "glb",
+          "byteLength": 482628
+        }
+      ],
+      "animationCount": 0,
+      "materialCount": 2,
+      "hasMorphTargets": false,
+      "hasSkins": false,
+      "hasTextures": false,
+      "hasDefaultScene": true,
+      "drawCallCount": 3,
+      "totalVertexCount": 14403,
+      "totalTriangleCount": 13224,
+      "maxUVs": 1,
+      "maxInfluences": 0,
+      "maxAttributes": 6
+    }
+  }
+}

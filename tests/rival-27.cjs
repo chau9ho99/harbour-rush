@@ -1,0 +1,69 @@
+// Run from repository root. Exercise the game's actual fixed-step AI in Chromium.
+const fs=require('node:fs'), assert=require('node:assert/strict');
+const {chromium}=require('playwright-core');
+function inspect(){
+ window.rivalTest=()=>{
+  hl(true);
+  bn=true;
+  const dt=1/120, contacts=new Set(), count=zn.length;
+  let peak=0,elapsed=0;
+  for(;elapsed<240&&ae.d<Sn;elapsed+=dt){
+   ni+=dt; Ny(dt); Oy(dt);
+   peak=Math.max(peak,ae.v);
+   for(const car of zn){
+    if(Math.abs(qs(car.d-ae.d))<car.l+2.8&&Math.abs(car.offset-ae.o)*Pt(ae.d).scale<car.w+1)
+     contacts.add([Math.round(ae.d/10),car.kind,Math.round(ae.o),Math.round(car.offset),Math.round(car.speed)].join('/'));
+   }
+  }
+  const lap={peak,elapsed,contacts:[...contacts],distance:ae.d,length:Sn,count};
+  // Place a slow car on the normal line and repeat with all exits blocked.
+  function pass(blocked,player){
+   const straight=fn.slice(0,track16).filter(s=>!s.r).sort((a,b)=>b.l-a.l)[0];
+   const start=straight.s-Hs+15;
+   Object.assign(ae,{d:start,v:39,o:-2.24,goal:-2.24,lat:0,think:0});
+   ts=false;ei=start+player;
+   zn.length=0;
+   for(const offset of blocked?[-6.35,-2.24,2.24,6.35]:[-2.24])
+    zn.push({offset,d:start+90,w:1,l:2.5,speed:9});
+   let minGap=Infinity,maxStep=0,firstMove=null;
+   for(let frame=0;frame<600;frame++){
+    const before=ae.o;
+    for(const car of zn)car.d+=car.speed*dt;
+    Oy(dt);
+    maxStep=Math.max(maxStep,Math.abs(ae.o-before));
+    if(firstMove===null&&Math.abs(ae.o+2.24)>.1)firstMove=zn[0].d-ae.d;
+    for(const car of zn){
+     if(Math.abs(ae.o-car.offset)*Pt(ae.d).scale<car.w+1)
+      minGap=Math.min(minGap,Math.abs(car.d-ae.d)-car.l-2.8);
+    }
+   }
+   return {lead:ae.d-zn[0].d,minGap,maxStep,firstMove,speed:ae.v};
+  }
+  return {lap,open:pass(false,300),behind:pass(false,-300),blocked:pass(true,300)};
+ };
+}
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+ try{
+  const page=await browser.newPage({viewport:{width:360,height:600}});
+  page.on('pageerror',console.error);
+  const html=fs.readFileSync('index.html','utf8').replace('requestAnimationFrame(ld);})();',()=> '('+inspect+')();})();');
+  await page.route('http://127.0.0.1:8787/**',route=>{
+   const path=new URL(route.request().url()).pathname;
+   if(path==='/')return route.fulfill({body:html,contentType:'text/html'});
+   if(path.startsWith('/assets/'))return route.fulfill({path:'.'+path});
+   return route.fulfill({status:204});
+  });
+  await page.goto('http://127.0.0.1:8787/');
+  await page.waitForFunction(()=>window.rivalTest!==undefined,null,{timeout:120000});
+  const report=await page.evaluate(()=>window.rivalTest());
+  console.log(report);
+  const {lap,open,behind,blocked}=report;
+  assert(lap.distance>=lap.length&&lap.elapsed<160&&lap.peak===49);
+  assert.deepEqual(lap.contacts,[]);
+  assert.deepEqual(open,behind);
+  assert(open.lead>6&&open.firstMove>45&&open.minGap>0);
+  assert(blocked.lead<0&&blocked.minGap>0&&blocked.speed<15);
+  assert(Math.max(open.maxStep,blocked.maxStep)<=5.35/120+1e-9);
+ }finally{await browser.close()}
+})();

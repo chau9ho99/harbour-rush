@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="27.4.0-night"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="28.1.0-street-life"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
 <style>
 *{box-sizing:border-box}body{font-variant-numeric:tabular-nums;margin:0;background:#121427;color:white;overflow:hidden;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hud{z-index:2}#loading{position:absolute;top:48%;width:100%;text-align:center;font-weight:bold;letter-spacing:normal;color:#ffdb54}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -6260,6 +6260,7 @@ const trainer21=(()=>{
 
 // Street shops. Depth coordinates increase from the back wall toward the kerb.
 // The shell stays in the city batches. Only fittings and glass use close-range bins.
+const windows28=[],bowls28=[],shopClock28={value:0};
 const fit21=[],local21=[],egg21=new gr(.5,6,4);
 function room21(cx,cz,yaw,width,h,brand,tile,lot,baySide=0){
  const sport=tile===7,streetShoe=sport&&baySide!==0;
@@ -6298,6 +6299,9 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot,baySide=0){
    box(entry+s*.911,1.45,.458,.058,2.39,.077,metal,912);
    box(entry+s*.109,1.355,.536,.035,.588,.054,0xd4cfc2,912);
    const n=(s*half+entry+s)/2,w=half-entry*s-1;
+   // Register the broader display pane, not the doorway, for passing shoppers.
+   if(!baySide&&!lobby&&Math.abs(S)>.9&&s===(entry>0?-1:entry<0?1:lot%2?1:-1))
+     windows28.push({x:X(n,glazing),z:Z(n,glazing),width:w*k,tile,lot});
    box(n,.382,glazing-.067,w,.239,.295,metal);
    box(n,1.754,glazing-.016,.043,2.55,.096,metal,912);
  }
@@ -6645,6 +6649,9 @@ function room21(cx,cz,yaw,width,h,brand,tile,lot,baySide=0){
        box(a,.65,d,.127,.776,.132,0x373431);
        box(a,1.042,d,1.252,.067,.845,0xebd4ac);
        orb(a,1.118,d+.05,.312,.119,.304,0xeae3d8);
+       // Steam from hot meals only, never the cold dessert or sushi displays.
+       if(z===0&&tile===6&&(brand<100&&brand!==39||brand>=522&&brand<=577||brand>=583&&brand<=592))
+         bowls28.push([X(a,d+.05),Z(a,d+.05)]);
        orb(a,1.169,d+.05,.296,.025,.295,brand===39?0xffecd1:brand===15?0xf5ad19:0x87451e);
        if(!quick||brand===15){
          for(let k=0;k<3;k++)orb(a-.081+.062*k,1.189,d+.091+.023*(k%2),.068,.039,.059,
@@ -7295,7 +7302,7 @@ function district14(lights){
           }
         }
         E(face(1.64),lintel+.026,mid,.93,.081,signW+.25,0x3a3e42,912);
-        E(face(1.55),lintel-.067,mid,.093,.065,signW*(whiteLED?.82:.57),glow,100)
+        E(face(1.55),lintel-.067,mid,.093,.065,signW*(whiteLED?.82:.57),glow,lot%4===0?1871+(k%29)*.01:100)
       }else Ti(face(1.32),cy,mid,signW,head,909,yaw);
       if(!quiet)lights.push([face(3),mid,6.3,6.1,whiteLED?'#71d5ff':tile===2?'#ff8b42':'#fabb81',.626]);
     }
@@ -7717,6 +7724,79 @@ function marketArt() {
   return ss(ctx)
 }
 // Shopfronts, projecting lightboxes and curbside dining share the street renderer.
+// Kitchen vapour is anchored to the actual pots and bowls. Only nearby
+// sources submit quads, with a single draw for all the visible plumes.
+function kitchenEffects28(){
+ const steam=Ml(vl,new tn({transparent:true,depthWrite:false,uniforms:{clock:shopClock28},
+   vertexShader:`
+     varying vec2 v;varying float seed,brightness;
+     void main(){
+       v=uv;
+       vec4 src=instanceMatrix[3];
+       seed=mod(src.x*1.37+src.z*2.85,6.283);
+       vec4 p=viewMatrix*src;
+       p.xy+=position.xy*vec2(instanceMatrix[0].x,instanceMatrix[1].y);
+       brightness=instanceMatrix[2].z;
+       gl_Position=projectionMatrix*p;
+     }`,
+   fragmentShader:`
+     varying vec2 v;varying float seed,brightness;uniform float clock;
+     void main(){
+       float y=v.y,x=v.x-.5;
+       float phase=clock*2.73+seed;
+       float curl=.114*sin(8.*y-phase)+.066*sin(14.*y-phase*1.36+seed);
+       x-=(curl+.108*sin(.61*phase))*y;
+       float spread=.045+.143*y;
+       float a=x+.068*sin(y*6.-phase*.74+3.)*(y+.32);
+       float b=x-.079*cos(y*9.-phase*.87)*(1.-y);
+       float body=exp(-a*a/(spread*spread))+.47*exp(-b*b/(spread*spread*.45));
+       float plume=.82+.18*sin(17.*y-phase*2.6+4.*x);
+       float fade=smoothstep(.0,.09,y)*(1.-smoothstep(.14,1.,y));
+       gl_FragColor=vec4(.76,.85,.96,body*plume*fade*brightness);
+     }`}),bowls28.length+3);
+ steam.layers.set(1);
+ const matrix=new bt();
+ const fan=Pr(di,()=>{
+   const blade=new gr(.5,9,5);
+   for(let i=0;i<3;i++){
+     const angle=2*le*i/3;
+     E(.164*ne(angle),.164*fe(angle),0,.151,.286,.049,0xb3a695,912,new An().setFromAxisAngle(Ie(0,0,1),-angle),blade);
+   }
+   E(0,0,.014,.129,.129,.109,0x392e23,912,0,blade)
+ });
+ fan.layers.set(1);fan.rotation.order='YXZ';
+ // Kitchen wall unit and aquarium pedestal share a rotor. Their visibility
+ // ranges never intersect, so the same blade mesh can serve both cages.
+ const motors=[[-58.94,2.292,-118.6,-le/2,.84,6.7],[111.976,.687,-404.96,le/2,1,5.3]];
+ function emit(x,y,z,height,opacity){
+   matrix.makeScale(height*.86,height,opacity);
+   matrix.setPosition(x,y+.5*height,z);
+   steam.setMatrixAt(steam.count++,matrix)
+ }
+ return function animateKitchen(nearKitchen){
+   const time=shopClock28.value=reduced23.matches?-1:sn;
+   const eye=rn.position;
+   fan.visible=false;
+   for(const [x,y,z,yaw,size,rate] of motors){
+     if((x-eye.x)**2+(z-eye.z)**2>20**2)continue;
+     fan.visible=true;fan.position.set(x,y,z);fan.scale.setScalar(size);
+     fan.rotation.y=yaw;fan.rotation.z=Math.max(time,0)*rate;
+   }
+   steam.count=0;
+   if(nearKitchen){
+     const d2=(eye.x+58.768)**2+(eye.z+117.02)**2;
+     if(d2<32**2)for(let j=0;j<3;j++)
+       emit(-58.768,1.5,-117.68+.66*j,1.26,.51*(1-Cr(d2,20**2,32**2)));
+   }
+   const far=rm||zi<.72?16:22;
+   for(const [x,z] of bowls28){
+     const d2=(x-eye.x)**2+(z-eye.z)**2;
+     if(d2<far*far)emit(x,1.19,z,.64,.30*(1-Cr(d2,far*far*.5,far*far)));
+   }
+   submit17(steam)
+ }
+}
+
 function buildMarket(){
   const lights=[],steel=0x65727b,half=Math.PI/2;
   const colors=[0xff291e,0x12d9ff,0xff7515,0xf32894];
@@ -7849,6 +7929,15 @@ function buildMarket(){
        piece(x+.105,1.057,z+s*.272,.069,.017,.069,0xbc6c16)
       }
     }
+    // A caged wall fan above the cooking counter, fixed to the canopy rail.
+    const ring28=t=>[200.45,2.292+.276*ne(t),51.4+.276*fe(t)];
+    box(200.65,2.56,51.4,.102,.644,.099,steel);
+    box(200.607,2.292,51.4,.252,.161,.161,steel);
+    for(let i=0;i<16;i++){
+      const a=i*le/8;
+      beam(ring28(a),ring28(a+le/8),.018,0xc3c6c2);
+      if(i<8)beam(ring28(a),ring28(a+le),.009,steel)
+    }
     box(200.676,.626,53.043,1.08,.971,2.21,0x9e3623);
     box(200.676,1.123,53.043,1.137,.075,2.27,0xe4ad78);
     for(let j=0;j<10;j++)box(200.126,.639,52.112+.206*j,.04,.87,.025,0xf78b27);
@@ -7874,15 +7963,8 @@ function buildMarket(){
     }
   });
   kitchen.layers.set(1);
-  const steam=new Kt(vl,new tn({transparent:true,blending:_a,depthWrite:false,uniforms:{clock:hd},
-    vertexShader:`varying vec2 v;void main(){v=uv;vec4 p=modelViewMatrix*vec4(0.,0.,0.,1.);p.xy+=position.xy*vec2(2.,1.34);gl_Position=projectionMatrix*p;}`,
-    fragmentShader:`varying vec2 v; uniform float clock; void main(){
-      float h=v.y;float x=v.x*3.-.5+.17*h*sin(11.*h-clock*3.+v.x*6.);
-      float dist=abs(fract(x+.5)-.5);float k=1.-smoothstep(0.,.18+.44*h,dist);
-      gl_FragColor=vec4(1.,.91,.76,k*(.53+.18*sin(16.*h+4.*x-clock*4.))*(1.-h)*smoothstep(.0,.055,h));}`}));
-  steam.position.set(200.67,2.14,52.98);steam.layers.set(1);di.add(steam);
   kitchen.geometry.translate(-259.45,0,-170);
-  steam.position.add(Ie(-259.45,0,-170));
+  const animateKitchen=kitchenEffects28();
   const parking=[[-58.26,-318,Math.PI,-1],[-58.26,-327,Math.PI,-1],[-58.26,-336,Math.PI,-1],...stops15];
   const parkedMatrix=new bt();
   return {lights,parking,parkedMatrix,parked:{parked:true},
@@ -7891,10 +7973,21 @@ function buildMarket(){
        return parking.some(([x,z])=>Math.abs(a.x-x)<1.36&&Math.abs(a.z-z)<5.43)||
          scooters15.some(([x,,z])=>Math.abs(a.x-x)<1.42&&Math.abs(a.z-z)<2.34)
     },
-    tick(){kitchen.visible=steam.visible=Math.abs(rn.position.x+58)<40&&Math.abs(rn.position.z+120)<58},
+    tick(){
+      kitchen.visible=Math.abs(rn.position.x+58)<40&&Math.abs(rn.position.z+120)<58;
+      animateKitchen(kitchen.visible)
+    },
     install(){
-      zf.uniforms.ledger22={value:ledgerTex22};zf.uniforms.stock16={value:null};zf.uniforms.loaded16={value:0};zf.uniforms.interiors15={value:null};zf.uniforms.open15={value:0};zf.uniforms.shop14={value:frontage14()};zf.uniforms.marketMap={value:marketArt()};zf.uniforms.marketTime=hd;
+      zf.uniforms.ledger22={value:ledgerTex22};zf.uniforms.stock16={value:null};zf.uniforms.loaded16={value:0};zf.uniforms.interiors15={value:null};zf.uniforms.open15={value:0};zf.uniforms.shop14={value:frontage14()};zf.uniforms.marketMap={value:marketArt()};zf.uniforms.marketTime=shopClock28;
       zf.fragmentShader=`uniform sampler2D ledger22,tenement23,services23;
+uniform float marketTime;
+float tube28(float offset){
+  if(marketTime<0.)return 1.;
+  float t=mod(marketTime+offset,13.7);
+  float dip=1.-smoothstep(.0,.166,abs(t-.24));
+  float echo=1.-smoothstep(.0,.112,abs(t-.546));
+  return 1.-.18*dip-.073*echo;
+}
 vec3 signColor22(float id,vec2 s){
   bool tall=id>1699.5;
   float k=floor(id+.5)-(tall?1700.:1300.);
@@ -7905,8 +7998,12 @@ vec3 signColor22(float id,vec2 s){
   vec3 rgb=texture2D(ledger22,vec2(uv.x,1.-uv.y)).rgb;
   return rgb*(.945+.049*s.y+.036*cos(21.*s.x+k));
 }
-`+'uniform sampler2D stock16,marketMap,shop14,interiors15;uniform float loaded16; uniform float open15; uniform float marketTime;\n'+zf.fragmentShader.replace('if(ink.a>599.){',`
+`+'uniform sampler2D stock16,marketMap,shop14,interiors15;uniform float loaded16; uniform float open15;\n'+zf.fragmentShader.replace('if(ink.a>599.){',`
 
+      // A small, infrequent ballast dip. A negative clock disables the effect.
+      if(abs(ink.a-1871.)<.4){
+        gl_FragColor=vec4(haze(ink.rgb*tube28(fract(ink.a)*42.),wp),1.);return;
+      }
       // Five floors per wall panel, with different widths for offices and flats.
       // Vary the row, orientation and the night lighting independently. Sample with
       // continuous derivatives so floor boundaries do not smear at oblique angles.
@@ -8182,7 +8279,7 @@ vec3 signColor22(float id,vec2 s){
         vec2 tex=tile<8.?vec2((tile+.008+.984*st.x)/8.,.5+.5*st.y):tile<16.?vec2((tile-8.+.009+.982*st.x)/8.,.126+.373*st.y):vec2((mod(tile,4.)+.008+.984*st.x)/4.,(3.-floor((tile-8.)/4.)+.01+.98*st.y)/8.);
         vec3 art=texture2D(marketMap,tex).rgb;
         float lamp=tile<8.?1.094:tile>19.?.93:.96;
-        if(tile==5.||tile==16.)lamp*=1.-.49*step(.91,sin(2.19*marketTime+tile))*step(.48,sin(37.*marketTime));
+        if(tile==5.||tile==16.)lamp*=tube28(tile*.87);
         gl_FragColor=vec4(haze(art*lamp,wp),1.);return;
       }
       if(ink.a>599.){`);
@@ -10614,6 +10711,7 @@ const by=new tn({uniforms:{time:hd,pools:Yo.pools,tubes:Yo.neonField,night:Gs},s
  uniform float time;
  attribute vec4 paint;
  attribute vec4 wardrobe24;
+ attribute vec3 motion28;
  varying vec3 tint15,point15,norm15;
  varying vec4 cloth24;
  void main(){
@@ -10623,12 +10721,36 @@ const by=new tn({uniforms:{time:hd,pools:Yo.pools,tubes:Yo.neonField,night:Gs},s
    float gait=.726+fract(tone*17.1)*.777;
    float active15=step(.0,instanceColor.r);
    float t=time*(3.181+gait*2.049)+17.34*key;
-   float step15=sin(t)*active15*(.38+.62*abs(wardrobe24.w));
+   bool routed=motion28.y>0.;
+   if(routed)active15=motion28.z;
+   // Each arm swings forward as the opposite foot lands.
+   float step15=routed?cos(6.283185*motion28.x)*active15:
+     sin(t)*active15*(.38+.62*abs(wardrobe24.w));
    float h=paint.a;
    float sign15=sign(position.x),swing15=step15*sign15;
    vec3 col=paint.rgb;
    // Gait, a softer knee and a different break in the stride by person.
-   if(h==1.||h==2.){
+   // A stride is one cycle per measured distance. Hold the planted shoe
+   // against the pavement for half a cycle, then lift and recover it.
+   if(routed){
+     float phase=fract(motion28.x+step(.0,position.x)*.5);
+     float dz=(phase-.25-smoothstep(.5,1.,phase))*motion28.y*active15;
+     float stance=mod(motion28.x,.5)-.25;
+     float drop=.72*stance*stance*motion28.y*motion28.y*active15*active15;
+     if(h==1.||h==2.){
+       float lift=max(0.,-sin(6.283185*phase));
+       lift*=.112*lift*active15;
+       if(h==2.||p.y<.23){
+         p.z+=dz;p.y+=lift;
+       }else if(p.y<.64){
+         // Bend each knee towards the toe, keeping both links the same length.
+         vec2 leg=vec2(dz,-.748+lift+drop);
+         float len2=dot(leg,leg);
+         vec2 knee=.5*leg+vec2(leg.y,-leg.x)*sqrt(max(0.,.1428/len2-.25));
+         p.zy+=knee+vec2(.025,.416);
+       }else p.y-=drop;
+     }else p.y-=drop;
+   }else if(h==1.||h==2.){
      float arc=(.278+.098*gait)*swing15;
      float fold=.47*max(0.,sign15*cos(t))*active15;
      if(p.y<.43){
@@ -10674,7 +10796,11 @@ const by=new tn({uniforms:{time:hd,pools:Yo.pools,tubes:Yo.neonField,night:Gs},s
    if(h==9.)col*=.686+1.376*tone;
    if(h==10.)col=mix(vec3(.156,.149,.176),vec3(.341,.383,.414),tone);
    if(h==17.&&action==1.)p=vec3(0.);
-   if(h==11.)col=mix(vec3(.91,.692,.438),vec3(.974,.834,.812),step(.58,tone))*col;
+   if(h==11.){
+      vec3 paper=mix(vec3(.88,.63,.37),vec3(.92,.94,.93),step(.46,tone));
+      if(tone>.78)paper=vec3(.26,.75,.83);
+      col*=paper;
+   }
    if(h==13.)col=mix(vec3(.161,.218,.284),vec3(.864,.289,.176),step(.512,tone));
    if(h==14.)col=mix(vec3(.153,.127,.157),coat*1.187,step(.369,tone));
    if(h==15.)col=coat*.764;
@@ -10693,7 +10819,7 @@ const by=new tn({uniforms:{time:hd,pools:Yo.pools,tubes:Yo.neonField,night:Gs},s
    p.x+=weight*.196*smoothstep(.065,.869,p.y)+(1.-active15)*sin(t*.29)*.021*p.y;
    p.y+=weight*p.x*.195*smoothstep(.769,1.299,p.y);
    if(h==1.||h==2.)p.x+=sign15*(tone-.5)*.146*(1.-smoothstep(.094,.81,p.y));
-   p.y+=smoothstep(.02,1.,p.y)*(.015-.016*cos(2.*t))*active15;
+   if(!routed)p.y+=smoothstep(.02,1.,p.y)*(.015-.016*cos(2.*t))*active15;
    tint15=col;
    cloth24=vec4(position,h==0.?cut:-1.);
    point15=(instanceMatrix*vec4(p,1.)).xyz;
@@ -10756,7 +10882,7 @@ function cast15(style){
   form(0,1.575,.043,.211,.221,.183,hair,9);
   form(0,1.548,-.144,.035,.042,.033,c,7);
   E(0,1.505,-.142,.041,.007,.011,0x7c4c41,8);
-  // Door-side bodywork shares the four existing near rigs. The extra
+  // Handheld accessories share the four existing near rigs. The extra
   // pieces collapse for outfits which don't use them.
   E(.294,.54,-.087,.143,.326,.326,0xfff8f3,11);
   E(.294,.663,-.087,.148,.065,.329,0x852919,11);
@@ -10831,26 +10957,36 @@ const br=cast15(0),walkers15=[br,cast15(1),cast15(2),cast15(3)];
 const feet15=Ml(new Yr,hm,148);
 feet15.layers.set(1);feet15.renderOrder=2;
 const hats8=Pr(new pn(),()=>{
- // Ribs meet the hem of a domed canopy. The left grip is shared with the
- // walker pose, and the shaft begins just below the wrist.
- const x=-.174,z=-.291;
- E(x,1.674,z,.019,.988,.019,0x6d7274);
- E(x,1.215,z,.041,.232,.041,0x1a1823);
- E(x,2.187,z,.042,.129,.042,0x14161f);
- E(x,1.832,z,1.32,.683,1.32,Ct,0,0,new gr(.5,12,4,0,2*le,le*.027,le*.439));
+ // A standard 1.06 m canopy sits over the head. Only the grip follows the
+ // hand to the left, so passing walkers don't sweep into the opposite lane.
+ const x=-.014,z=-.055;
+ Kn(Ie(-.176,1.22,-.328),Ie(x,2.112,z),.018,.018,0x949da1);
+ E(-.176,1.203,-.328,.041,.188,.041,0x1a1823);
+ E(x,2.141,z,.035,.085,.035,0x191c23);
+ E(x,1.828,z,1.06,.574,1.06,Ct,0,0,new gr(.5,12,5,0,2*le,0,le*.47));
  for(let j=0;j<12;j++){
     const a=j*le/6,b=(j+1)*le/6;
-    const end=t=>Ie(x+.655*fe(t),1.868,z+.655*ne(t));
-    Kn(end(a),end(b),.015,.022,0xe7e3d9);
-    Kn(Ie(x+.398*fe(a),2.091,z+.398*ne(a)),end(a),.01,.013,0x342c35)
+    const end=t=>Ie(x+.527*fe(t),1.855,z+.527*ne(t));
+    Kn(end(a),end(b),.012,.014,0xe7e3d9);
+    Kn(Ie(x+.318*fe(a),2.055,z+.318*ne(a)),end(a),.011,.011,0xbcbac0)
  }
 });
-const cover8=new qr(hats8.geometry,new tn({uniforms:{night:Gs},vertexShader:`
- varying vec3 c;attribute vec4 paint;
- void main(){vec4 p=instanceMatrix*vec4(position,1.);
- c=paint.rgb*instanceColor*(.754+.29*normal.y+.14*normal.z+.11*normal.x);
- gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:ud+`
- varying vec3 c;void main(){gl_FragColor=vec4(c*(1.-night*.36),1.);}`}),48);
+const cover8=new qr(hats8.geometry,new tn({uniforms:{night:Gs,pools:Yo.pools},side:Nn,vertexShader:`
+ varying vec3 c;attribute vec4 paint;uniform sampler2D pools;
+ void main(){
+   vec4 p=instanceMatrix*vec4(position,1.);
+   float height=length(instanceMatrix[1].xyz);
+   p.y+=max(0.,1.86*(1.-height))*smoothstep(1.27,1.85,position.y);
+   vec3 n=normalize(mat3(instanceMatrix)*normal);
+   vec3 v=normalize(cameraPosition-p.xyz);
+   vec2 uv=vec2(0.,1.)+vec2(1.,-1.)*(p.xz+vec2(144.,490.))/vec2(448.,752.);
+   vec3 light=texture2D(pools,uv).rgb;
+   float shine=pow(max(0.,dot(n,normalize(v+vec3(.43,.91,.23)))),12.);
+   vec3 cloth=position.y<1.8?paint.rgb:paint.rgb*instanceColor;
+   c=cloth*(.57+.28*n.y+.21*n.z+.16*n.x+.36*light)+(.09+.13*light)*shine;
+   gl_Position=projectionMatrix*viewMatrix*p;
+ }`,fragmentShader:ud+`
+ varying vec3 c;void main(){gl_FragColor=vec4(c*(gl_FrontFacing?1.:.53),1.);}`}),48);
 cover8.frustumCulled=false;cover8.layers.set(1);di.add(cover8);cover8.setColorAt(0,new ut());br.setColorAt(0,new ut());
 const bag8=Pr(di,()=>{
  E(.342,.391,.466,.356,.57,.292,0x92513b);
@@ -10977,7 +11113,7 @@ for(let i=Um.length-1;i>=0;i--)if(market.obstructed(Um[i]))Um.splice(i,1);
    if(x>179&&z>-70&&z< -41||x<179&&z>-53&&z< -46)continue;
    shopper(x,z,i%2?0:le,i%3===0)
  }
-  // Assemble loose single-file queues by the boarding end. Keep other
+ // Assemble loose single-file queues by the boarding end. Keep other
  // pedestrians walking in the clear lane along the back of the shelter.
  for(const [j,[d,z]] of stands16.entries()){
    for(let i=Um.length-1;i>=0;i--){
@@ -10995,7 +11131,7 @@ for(let i=Um.length-1;i>=0;i--)if(market.obstructed(Um[i]))Um.splice(i,1);
      const id=Um.length,idx=(k+j*3)%10;
      Um.push({x:d*(x+.057*ne(j*4+k)),z:z+d*(u+.073*fe(j*5+k)),id,party24:true,
        h:(d===1?le:0)+b,size:.876+(idx*7%11)*.019,c:coats26[idx],
-       wait:true,pose:(idx*3)%4,phone:idx===2||idx===5,bag:false,carry:idx===1||idx===8,umbrella:k===9})
+       queue28:j,rank28:k,wait:true,pose:(idx*3)%4,phone:idx===2||idx===5,bag:false,carry:idx===1||idx===8,umbrella:k===9})
    }
  }
  deckPeople26();
@@ -11051,11 +11187,142 @@ for(let i=Um.length-1;i>=0;i--)if(market.obstructed(Um[i]))Um.splice(i,1);
     a.col15.setRGB(...xl(a.c));if(a.wait)a.col15.r*=-1;
  }
 }
+// Street life • paths are measured in metres from the kerb. Break the circuits
+// at junctions, loading bays, market stalls, station entrances and the footbridge.
+// Only repurpose the incidental passers-by. Keep fitted scenes and transit riders.
+function planWalks28(people){
+ const walks=[];
+ const blocks=[
+   // avenue, side, north and south turn centres, offsets of both footways
+   [0,-1,-168.8,-131.1,1.66,3.14],[0,1,-174.2,-161.7,1.27,2.89],
+   [0,1,-148.6,-128.7,1.32,2.89],[0,-1,-106.6,-97.4,1.31,2.96],
+   [0,-1,-254.7,-241.4,1.57,3.07],[0,1,-275.4,-247,1.38,3.02],
+   [0,1,-296.4,-288,1.36,3.02],[0,-1,-303.4,-279,1.59,3.14],
+   [0,-1,-421,-401,1.42,2.98],[0,1,-420,-398,1.41,3.08],
+   [0,-1,29,74,1.28,2.96],[0,1,29,75,1.46,3.07],
+   [60,-1,-175,-96,1.87,3.18],[60,1,-175,-96,1.48,2.96],
+   [60,-1,-74,0,1.42,2.98],[60,1,-74,0,1.44,2.96],
+   [60,1,-286,-233,1.38,3.04],[60,-1,-345,-255,1.42,2.98],
+   [60,-1,-422,-378,1.48,2.97],[60,1,-422,-378,1.48,2.97],
+   [120,-1,-349,-247,1.4,2.88],[120,1,-285,-215,1.42,2.94],
+   [120,1,-421,-377,1.43,2.94],[179,-1,-348,-248,1.46,2.88],
+   [179,1,-285,-239,1.44,2.86],[179,-1,-421,-378,1.43,2.91],
+   [179,1,-421,-378,1.44,2.91],[-64,-1,-348,-293,1.32,2.64],
+   [-64,1,-422,-378,1.27,2.63],[-64,-1,-269,-236,1.33,2.66]
+ ];
+ const extra=[],windows=[];
+ for(const [road,side,lo,hi,outer,inner] of blocks){
+   const edge=road+side*avenues.find(v=>v[0]===road)[1];
+   const pool=people.filter(a=>!a.party24&&!a.wait&&!a.path26&&a.z>lo-2.4&&a.z<hi+2.4&&
+       (a.x-road)*side>0&&(a.x-edge)*side<3.99);
+   if(!pool.length)continue;
+   const span=hi-lo,r=(inner-outer)*.5,half=span+le*r;
+   const route={road,edge,side,lo,hi,outer,inner,span,r,half};
+   walks.push(route);
+   // A common lap duration keeps neighbours in order. Browsers make up their
+   // pause by walking a little faster, never by changing position off camera.
+   const period=2*half/(1.09+.23*pool[0].tint24);
+   const count=Math.min(pool.length,Math.max(2,Math.floor(period/5.35)));
+   const spacing=period/count;
+   const shops=windows28.filter(({x,z})=>Math.abs((x-edge)*side-4.1)<.71&&
+       z>lo+2.8&&z<hi-2.8);
+   for(let j=0;j<count;j++){
+     const a=pool[j],browse=shops.length&&j%3===1&&span>14;
+     const delay=browse?1.84+.43*a.hair24:0;
+     const speed=2*half/(period-delay);
+     const stop=browse?(half+shops[j%shops.length].z-lo)/speed:0;
+     const offset=(j+.19+.3*pool[0].key24+.15*(a.key24-.5))*spacing;
+     const cycles=Math.round(2*half/(1.31*a.width24));
+     a.walk28={route,period,offset,speed,delay,stop,cycles};
+     a.pace24=speed;a.wait=false;a.phone=false;a.bag=false;
+     a.umbrella=!browse&&road!==-64&&(j%5===0||road===0&&count>=7&&j===2);
+     a.carry=!a.umbrella&&(browse||j%4===2);
+     if(a.carry&&a.pose===3)a.pose=0;
+   }
+   // Groups stand against the glass, with room for both through lanes.
+   extra.push(...pool.slice(count));
+   if(road===0||road===60)for(const shop of shops){
+     const room=(shop.x-edge)*side-inner;
+     if(room>1.1)windows.push({shop,side,lane:edge+side*inner,room});
+   }
+ }
+ // Redistribute the duplicate rows originally placed in the pedestrian precinct.
+ const retired=new Set(extra);
+ for(let i=people.length-1;i>=0;i--)if(retired.has(people[i]))people.splice(i,1);
+ for(const {shop,side,lane,room} of windows){
+   const {width,tile,lot}=shop;
+   const popular=tile===6||tile===12||tile===13||tile===7;
+   const count=popular&&width>2.34&&lot%3!==1?3:width>1.62&&(lot+tile)%4!==0?2:1;
+   const gap=Math.min(.79+.042*(lot%4),(width-.68)/Math.max(1,count-1));
+   for(let i=0;i<count&&extra.length;i++){
+     const a=extra[extra.length-1],d=i-(count-1)*.5;
+     const x=lane+side*(.76+Math.min(.18,Math.max(0,room-1.21))*a.hair24);
+     const z=shop.z+d*gap;
+     if(nearFixture16(x,z)||market.obstructed({x,z})||curbCut15(x,z,.4))continue;
+     extra.pop();
+     a.x=x;a.z=z;
+     a.h=side*(le/2-Math.sign(d)*(.27+.56*a.key24)+.15*(a.hair24-.5));
+     a.wait=true;a.col15.r=-Math.abs(a.col15.r);a.bag=false;
+     a.umbrella=false;a.phone=d>=0&&a.key24>.71;a.carry=d<0||!a.phone&&a.hair24<.32;
+     a.friend28=side*(d?Math.sign(d):count===1?0:a.key24-.5);
+     people.push(a);
+   }
+ }
+ return walks
+}
+const walks28=planWalks28(Um);
+
+// Integrate the linear speed ramps either side of a window stop. The distance
+// and heading are continuous through both semicircles and the lap seam.
+function walk28(a,time,out){
+ const {route,period,offset,speed,delay,stop,cycles}=a.walk28;
+ const {edge,lo,hi,side,span,half,r,outer,inner}=route;
+ const t=Bn(time+offset,period),ramp=.72;
+ let progress=t,pace=1,look=0;
+ if(delay){
+   const u=t-stop+ramp/2;
+   if(u>0&&u<ramp){progress-=u*u/(2*ramp);pace=1-u/ramp}
+   else if(u>=ramp&&u<=delay){progress=stop;pace=0}
+   else if(u>delay&&u<delay+ramp){progress=stop+(u-delay)**2/(2*ramp);pace=(u-delay)/ramp}
+   else if(u>=delay+ramp)progress-=delay;
+   look=Cr(u,0,ramp+.15)*(1-Cr(u,delay-.15,delay+ramp));
+ }
+ const distance=progress*speed,back=distance>=half;
+ const d=back?distance-half:distance;
+ const angle=Math.max(0,d-span)/r,sign=back?-1:1;
+ const drift=.061*ne(.53*d+a.phase24)*Cr(d,0,2)*Cr(span-d,0,2);
+ const lane=(back?inner:outer)+sign*r*(1-fe(angle))+drift;
+ out.x=edge+side*lane;
+ out.z=(back?lo:hi)-sign*(Math.min(span,d)+r*ne(angle));
+ out.h=side*((back?le:0)+angle-look*1.39);
+ out.phase=distance*cycles/(2*half)+a.key24;
+ out.stride=2*half/(cycles*a.width24);
+ out.pace=pace;
+ return out
+}
+
+// Read the dwell clocks from the bus simulation. A delayed turn ripples down
+// each queue when its bus docks. Passengers stay on the pavement throughout.
+const dwell28=[0,0,0],step28={};
+function watchStops28(){
+ dwell28[0]=dwell28[1]=0;
+ for(const bus of zn)if(bus.stop26&&bus.hold>0){
+   const i=bus.dir>0?0:1;
+   dwell28[i]=Math.max(dwell28[i],bus.hold)
+ }
+ dwell28[2]=stands14[0].hold;
+}
+function queueTurn28(a){
+ const remaining=dwell28[a.queue28];
+ return Cr(6.5-remaining,.13*a.rank28,.13*a.rank28+.94)*Cr(remaining,0,1.25)
+}
+
 const farPeople15=(()=>{
  const geo=Pr(new pn,()=>{
    iy([[.727,.179,.123,.124,.06],[1.324,.21,.146,.127,.063],[1.401,.116,.122,.105,.024]],0xffffff,0);
    E(0,1.539,0,.222,.317,.247,0x644638,7,0,new gr(.5,5,3));
    E(0,1.631,.014,.228,.136,.261,0x201e1c,9);
+   E(.294,.54,-.087,.145,.326,.326,0xfff8f3,11);
    for(let s of [-1,1]){
      E(.101*s,.414,.023*s,.134,.821,.149,0x1c222d,1);
      E(.233*s,1.088,0,.103,.557,.126,0xffffff,3)
@@ -11066,28 +11333,44 @@ const farPeople15=(()=>{
 const crowd15=[...walkers15,farPeople15,cover8,feet15];
 for(const batch of [...walkers15,farPeople15]){
  const w=new vs(new Float32Array(batch.instanceMatrix.count*4),4);
- w.setUsage(af);batch.geometry.setAttribute('wardrobe24',w)
+ w.setUsage(af);batch.geometry.setAttribute('wardrobe24',w);
+ const motion=new vs(new Float32Array(batch.instanceMatrix.count*3),3);
+ motion.setUsage(af);batch.geometry.setAttribute('motion28',motion)
 }
 const face15=Ie(),scale15=Ie(),man15=Ie(),shadow15=new An().setFromAxisAngle(Ie(1,0,0),-le/2);
 function wy(){
  for(let batch of crowd15)batch.count=0;
- bag8.visible=false;
+ bag8.visible=false;watchStops28();
  rn.getWorldDirection(face15);
  const eco=rm||zi<.74,near=eco?20:28,range=eco?65:87;
  const slope=1.07*Math.tan(rn.fov*le/360)*rn.aspect;
  for(let a of Um){
    const walking=a.path26?arcWalk26(a.path26,a.time26+sn*a.path26.pace):null;
-   const dx=(walking?walking[0]:a.x)-rn.position.x,dz=(walking?walking[2]:a.z)-rn.position.z,r=dx*dx+dz*dz;
+   const route=a.walk28?.route;
+   if(route&&(Math.abs(route.edge-rn.position.x)>range+4||
+       rn.position.z<route.lo-range-1||rn.position.z>route.hi+range+1))continue;
+   const walk=route?walk28(a,sn,step28):null;
+   const dx=(walk?walk.x:walking?walking[0]:a.x)-rn.position.x;
+   const dz=(walk?walk.z:walking?walking[2]:a.z)-rn.position.z,r=dx*dx+dz*dz;
    const forw=dx*face15.x+dz*face15.z;
    if(r>range*range||forw<-3.2||Math.abs(dx*face15.z-dz*face15.x)>slope*(forw+Math.abs(face15.y)*rn.position.y)+4.)continue;
    // Two slow U-turns instead of snapping around at the change of direction.
    const phase=sn*a.pace24/a.walk24+a.phase24,along=ne(phase),vel=fe(phase);
    const u=a.wait?0:along*a.walk24;
    const yaw24=a.wait?.095*ne(phase*.93):Math.atan2(.124*along,vel);
-   const h=walking?walking[3]:a.h+yaw24;
+   let h=walk?walk.h:walking?walking[3]:a.h+yaw24;
+   if(a.friend28){
+     const converse=Cr(ne(sn*.71+Math.floor(a.z+.5)),.12,.93);
+     h-=a.friend28*.39*converse;
+   }
+   if(a.queue28!=null){
+     const road=-stands16[a.queue28][0]*le/2;
+     h+=wi(road-h)*queueTurn28(a)*(.71+.2*a.key24);
+   }
    const batch=r<near*near?walkers15[a.pose]:farPeople15;
    if(batch.count>=batch.instanceMatrix.count)continue;
-   let x=walking?walking[0]:a.x+ne(a.h)*u,z=walking?walking[2]:a.z-fe(a.h)*u;
+   let x=walk?walk.x:walking?walking[0]:a.x+ne(a.h)*u;
+   let z=walk?walk.z:walking?walking[2]:a.z-fe(a.h)*u;
    if(Math.abs(x-60)<5.018&&z<21){
       x=60+(x<60?-1:1)*(5.074+(a.id%5)*.161);
       if(across.some(([q,w])=>Math.abs(q-z)<w+1.26))continue;
@@ -11099,17 +11382,21 @@ function wy(){
       if(curbCut15(179+side*4.3,z,.326))continue;
       x=179+side*Math.min(6.718,Math.max(4.798,Math.abs(x-179)));
    }
-   if(!walking&&nearFixture16(x,z)){
+   if(!walk&&!walking&&nearFixture16(x,z)){
      const road=avenues.reduce((a,b)=>Math.abs(x-a[0])<Math.abs(x-b[0])?a:b);
      x+=(x>road[0]?1:-1)*.782
    }
    const paving=walking?walking[1]:(Math.abs(x-120)<5.59||Math.abs(x-179)<4.29)?.005:Math.abs(x-60)<4?.112:.144;
    const wide=a.width24;
    Zn.compose(man15.set(x,paving,z),ka.setFromAxisAngle(as,-h),scale15.set(wide,a.size,wide));
+   batch.geometry.attributes.motion28.setXYZ(batch.count,walk?walk.phase:0,walk?walk.stride:0,walk?walk.pace:0);
    batch.geometry.attributes.wardrobe24.setXYZW(batch.count,a.key24,a.cut24,
      (a.umbrella?3:a.phone?2:a.carry?1:0)+a.tint24,vel);
    batch.setMatrixAt(batch.count,Zn);batch.setColorAt(batch.count++,a.col15);
    if(a.umbrella&&r<2704&&cover8.count<48){
+     const dz=walk?(Bn(walk.phase,.5)-.25)*walk.stride*walk.pace:0;
+     man15.y=paving-.72*dz*dz*a.size;
+     Zn.compose(man15,ka,scale15.set(1,a.size,1));
      cover8.setMatrixAt(cover8.count,Zn);
      cover8.setColorAt(cover8.count++,Wy.setRGB(...xl([0xd94a42,0x344e83,0xe2a534,0x822b48,0x53898c,0xbdd1d7,0x33333c][Math.floor(a.key24*7)])))
    }
@@ -11120,7 +11407,9 @@ function wy(){
    }
  }
  for(let batch of crowd15){
-   stream17(batch.geometry.attributes.wardrobe24,batch.count);submit17(batch)
+   stream17(batch.geometry.attributes.wardrobe24,batch.count);
+   stream17(batch.geometry.attributes.motion28,batch.count);
+   submit17(batch)
  }
 }
 
@@ -13159,10 +13448,7 @@ else if(id==71.){
     round(p,.191,2.86,.454,.062,iron,2);
     round(p,.433,2.882,.059,.481,iron,2);
     round(p,.686,2.885,.171,.223,0x776b53,2,half);
-    for(let j=0;j<3;j++){
-       let f=(j*2/3+.116)*le;
-       box(p+.17*ne(f),.687+.17*fe(f),2.886,.142,.271,.049,0x524f47,2,0,0,-f,orb17)
-    }
+    // kitchenEffects28 turns the three blades inside this fixed guard.
     for(let n=0;n<2;n++){
        let r=n?.327:.183,points=[];
        for(let k=0;k<=18;k++)points.push([p+r*ne(k*le/9),.686+r*fe(k*le/9),3.018-n*.043]);

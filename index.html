@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="27.3.0-streets"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="27.4.0-night"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
 <style>
 *{box-sizing:border-box}body{font-variant-numeric:tabular-nums;margin:0;background:#121427;color:white;overflow:hidden;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hud{z-index:2}#loading{position:absolute;top:48%;width:100%;text-align:center;font-weight:bold;letter-spacing:normal;color:#ffdb54}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -6851,7 +6851,7 @@ function fitRooms21(){
       float mask=smoothstep(-.08,.14,q.y)*(1.-smoothstep(.86,1.02,q.y));
       float rim=1.-smoothstep(0.,.013,min(min(st.x,st.y),1.-max(st.x,st.y)));
       vec3 colour=light*.75+vec3(.056,.112,.13)+shops*(.49+f*.25)*mask;
-      gl_FragColor=vec4(colour+rim*.175,.154+.395*f+.117*rim);
+      gl_FragColor=vec4(colour+rim*.175,.102+.405*f+.117*rim);
     }`});
  // Flush one room at a time to compact CPU storage. Only windows in a
  // 3 × 3 cell neighbourhood can contribute, even at maximum draw distance.
@@ -6992,6 +6992,23 @@ function block23(mx,z,w,d,H,cut,k,side,tower,age,kind,front){
    // Projected stair flight enclosure and the vertical curtain-wall fins.
    E(x-side*depth*.506,(end+roof)/2,z-len*.3,.46,roof-end,1.47,0x7f8587);
    for(let i=0;i<s;i++)E(x+depth*((i+.5)/s-.5),(end+roof)/2,z+len*.5+.115,.22,roof-end,.296,0x656e73);
+ }
+ // Walk-up stair windows sit behind projecting concrete surrounds.
+ // Use the lot number so the street's random sequence stays unchanged.
+ if(!tower&&z>-425&&z<88){
+   const axis=z+(k%2?1:-1)*(d*.5-1.86);
+   for(let floor=0;floor<5;floor++){
+     const y=5.84+level*(floor+.51);
+     if(y+1>roof)break;
+     E(front-side*.086,y,axis,.18,2.08,2.39,0x222930,912);
+     const lit=(k*7+floor*3)%5;
+     E(front-side*.19,y,axis,.04,1.81,2.12,
+       [0x263947,0xf3bd7a,0x364450,0x1b2b37,0xadd6de][lit],1870);
+     for(const dir of [-1,1]){
+       E(front-side*.22,y,axis+dir*1.13,.46,1.97,.14,0x9b9588,912);
+       E(front-side*.26,y+dir*.975,axis,.58,.13,2.48,0xafa895,912);
+     }
+   }
  }
  parapet23(x,z,depth,len,roof,k,tower);
  return roof
@@ -7191,7 +7208,24 @@ function district14(lights){
       }
       if(w-bay>.15){
         let service=at-Math.sign(off)*bay*.5;
-        Ti(sx,lintel*.5+.11,service,w-bay-.03,lintel-.22,(lot%4===1?905:909),yaw);
+        const width=w-bay;
+        if(open21&&width>1.72&&lot%4!==1){
+          // Apartment entrance between the glazed shops. The step runs
+          // from the folding gate to the same line as the shop threshold.
+          const amber=lot%3!==0;
+          E(face(.19),lintel/2,service,.16,lintel,width-.04,0x15202b,912);
+          E(face(.32),1.52,service,.06,2.43,width-.31,0x473e32,912);
+          E(face(.74),.275,service,.98,.12,width-.13,0x948e83,912);
+          for(const dir of [-1,1])
+            E(face(.68),lintel/2,service+dir*(width/2-.135),.97,lintel,.23,0x968779,912);
+          for(let i=-3;i<=3;i++)
+            E(face(.41),1.49,service+i*(width-.48)/7,.09,2.32,.042,0x92989a,912);
+          for(const y of [.45,1.34,2.54])
+            E(face(.45),y,service,.086,.056,width-.34,0x756f65,912);
+          E(face(.67),2.86,service,1.01,.19,width-.23,metal,912);
+          E(face(.92),2.746,service,.19,.046,width*.62,amber?0xffcc85:0xc6eaff,1153);
+          lights.push([face(1.27),service,2.55,width*.76,amber?'#ffb862':'#96cfff',.61,'entry']);
+        }else Ti(sx,lintel*.5+.11,service,width-.03,lintel-.22,(lot%4===1?905:909),yaw);
         E(face(.85),lintel*.5,mid-Math.sign(off)*bay*.5,.93,lintel,.117,metal,912)
       }
       E(face(.84),.198,at,.84,.115,w,0x78746a,912);
@@ -7343,7 +7377,7 @@ function district14(lights){
       }
       const tint=({0:0x9cb1a7,1:0xe4b464,2:0xf17e12,3:0xeba775,6:0x0a74d1,7:0xff621a})[variant]||[0xff391c,0x1ac8d4,0xff922a][id];
       ji(cx,cy,pos+.237,wx*1.94,h*1.28,tint);
-      lights.push([cx-side*wx/2,pos,6,6,['#ef1818','#05aeef','#ec590f'][id]])
+      lights.push([cx-side*wx/2,pos,6,6,['#ef1818','#05aeef','#ec590f'][id],0,'blade',side])
     }
     if(j%2===0){
       const px=x+side*(w+.32);
@@ -7937,7 +7971,9 @@ vec3 signColor22(float id,vec2 s){
         float face=.78+.17*N.z+.13*N.x+.16*wall;
         float base=(.759-.245*smoothstep(5.8,59.,wp.y))*(.78+.27*smoothstep(5.,15.,wp.y));
         float occlusion=.77+.23*smoothstep(.0,.08,min(v.x,1.-v.x));
-        vec3 skin=raw*ink.rgb*tint*face*base*occlusion;
+        // Shade the underside of each slab without darkening lit rooms.
+        float soffit=1.-.29*smoothstep(.81,1.,v.y);
+        vec3 skin=raw*ink.rgb*tint*face*base*occlusion*soffit;
         vec3 c23=skin+raw*(bulbs*.93)+vec3(.017,.027,.042);
         float far23=smoothstep(47.,129.,distance(cameraPosition,wp));
         float raised23=smoothstep(.385,.77,bright);
@@ -7983,6 +8019,18 @@ vec3 signColor22(float id,vec2 s){
       if(abs(ink.a-62.)<.24&&wp.y<.264){
         vec3 grout=tile8(41.,vec2(fract(wp.x*.239),fract(wp.z*.203)));
         vec3 c=grout*(vec3(.232,.248,.269)+groundLight(wp)*.58+neonLight15(wp)*.43);
+        gl_FragColor=vec4(haze(c,wp),1.);return;
+      }
+      if(abs(ink.a-1870.)<.25){
+        // Three sash lights, a transom and a partially drawn venetian blind.
+        vec2 uv=st;
+        float roll=.32+.57*fract(floor(wp.y/3.12)*.371+floor(wp.x)*.237);
+        float slat=1.-smoothstep(.018,.075,fwidth(uv.y));
+        float shade=mix(1.,.54+.22*slat*cos(uv.y*119.),step(roll,uv.y));
+        float bar=min(abs(fract(uv.x*3.+.5)-.5)/3.,abs(uv.y-.74));
+        float edge=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
+        vec3 c=ink.rgb*shade*(.45+.43*smoothstep(.0,.19,edge));
+        c*=mix(.13,1.,smoothstep(.005,.014+fwidth(uv.x),bar));
         gl_FragColor=vec4(haze(c,wp),1.);return;
       }
       if(ink.a>1149.5&&ink.a<1155.5){
@@ -9758,19 +9806,23 @@ function nightBake15(floor){
   patch(floor,x,z,13,19,clr,.13);
   patch(wall,x,z,16,16,clr,.31)
  }
- for(const [x,z,w,h,tint,store] of market.lights){
+ for(const [x,z,w,h,tint,store,source,side] of market.lights){
+   if(source==='entry'){
+    patch(wall,x,z,w*.64,h,tint,.77);
+    patch(floor,x,z,w,h,tint,store);
+    continue
+   }
    if(store){
     patch(floor,x,z,w,h,tint,store);patch(wall,x,z,w,h,tint,.24);
     patch(floor,x,z,w*1.67,h*1.63,tint,.214);
     continue
    }
    const isShop=tint==='#af8562'||tint==='#977458';
-   const isSign=w===9&&h===8;
-   if(isSign){
-    patch(floor,x,z,11,14,tint,.58);
-    patch(wall,x,z,16,13,tint,.56);
-    const road=avenues.reduce((a,b)=>Math.abs(x-a[0])<Math.abs(x-b[0])?a:b);
-    patch(wall,x+Math.sign(x-road[0])*4.4,z,8.6,7.7,tint,.99);
+   if(source==='blade'){
+    // Keep the brightest wash against the mounting wall, fading over wet paving.
+    patch(floor,x,z,w*1.35,h*.79,tint,.43);
+    patch(wall,x+side*2.1,z,w*.91,h*.86,tint,.74);
+    patch(wall,x,z,w*1.7,h*1.43,tint,.23);
    }else if(isShop){
     const ix=Math.floor(Math.abs(z*.173+x*1.71));
     const led=[1,3,4].includes(ix%7);

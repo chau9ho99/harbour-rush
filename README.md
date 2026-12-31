@@ -1,5 +1,7 @@
 # 旺角飛車 · Harbour Rush
 
+**28.2.0-traffic** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Street traffic, screenshots and test notes](screenshots/iteration-28/)
+
 **Iteration 26.3.0-nathan** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Nathan Road gallery](https://chau9ho99.github.io/harbour-rush/screenshots/iteration-26/) · [Bus tools and test notes](tools/bus/)
 
 **Iteration 25.4.1-crown** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Taxi renders and game captures](https://chau9ho99.github.io/harbour-rush/docs/taxi-renders/) · [Blender tools and notes](tools/taxi/)
@@ -76,7 +78,7 @@ Beat the rival through all checkpoints. The last checkpoint is the finish. A neg
 
 ## Verifying this build
 
-The current marker in `index.html` is `20.5.0-street-fixes`. Archived measurements below are from Iteration 17. The checks in [tests/](tests/) run in Chromium and instrument an in-memory copy. The game itself never loads the tests.
+The build identifier is in the `harbour-rush-build` meta tag in `index.html`. Archived measurements below are from Iteration 17. The checks in [tests/](tests/) run in Chromium and instrument an in-memory copy. The game itself never loads the tests.
 
 With Node 20 or later, a full Git checkout, Chromium and Playwright Core, run these from the repository root. Set `CHROMIUM_PATH` to the Chromium binary if it is outside `/usr/bin/chromium`. The measurements here used Node 24 and Playwright Core 1.62.1.
 

@@ -17,16 +17,16 @@ function inspect(){
   }
   const lap={peak,elapsed,contacts:[...contacts],distance:ae.d,length:Sn,count};
   // Place a slow car on the normal line and repeat with all exits blocked.
-  function pass(blocked,player){
+  function pass(blocked,player,vehicle={w:1,l:2.5,speed:9}){
    const straight=fn.slice(0,track16).filter(s=>!s.r).sort((a,b)=>b.l-a.l)[0];
    const start=straight.s-Hs+15;
    Object.assign(ae,{d:start,v:39,o:-2.24,goal:-2.24,lat:0,think:0});
    ts=false;ei=start+player;
    zn.length=0;
    for(const offset of blocked?[-6.35,-2.24,2.24,6.35]:[-2.24])
-    zn.push({offset,d:start+90,w:1,l:2.5,speed:9});
+    zn.push({offset,d:start+90,w:vehicle.w,l:vehicle.l,speed:vehicle.speed});
    let minGap=Infinity,maxStep=0,firstMove=null;
-   for(let frame=0;frame<600;frame++){
+   for(let frame=0;frame<(vehicle.speed?600:960);frame++){
     const before=ae.o;
     for(const car of zn)car.d+=car.speed*dt;
     Oy(dt);
@@ -39,7 +39,14 @@ function inspect(){
    }
    return {lead:ae.d-zn[0].d,minGap,maxStep,firstMove,speed:ae.v};
   }
-  return {lap,open:pass(false,300),behind:pass(false,-300),blocked:pass(true,300)};
+  const report={lap,open:pass(false,300),behind:pass(false,-300),blocked:pass(true,300)};
+  // Use each production collision envelope against a stationary queue.
+  report.stopped={};
+  for(const [kind,[l,w]] of Object.entries({...sizes282,mini:[3.47,1.04],bus:[5.5,1.275]})){
+    const vehicle={l,w,speed:0};
+    report.stopped[kind]={open:pass(false,300,vehicle),blocked:pass(true,300,vehicle)};
+  }
+  return report;
  };
 }
 (async()=>{
@@ -62,6 +69,11 @@ function inspect(){
   assert(lap.distance>=lap.length&&lap.elapsed<160&&lap.peak===49);
   assert.deepEqual(lap.contacts,[]);
   assert.deepEqual(open,behind);
+  for(const {open,blocked} of Object.values(report.stopped)){
+    assert(open.lead>8&&open.minGap>0&&open.firstMove>45);
+    assert(blocked.lead<0&&blocked.minGap>0&&blocked.speed<.15);
+    assert(Math.max(open.maxStep,blocked.maxStep)<=5.35/120+1e-9);
+  }
   assert(open.lead>6&&open.firstMove>45&&open.minGap>0);
   assert(blocked.lead<0&&blocked.minGap>0&&blocked.speed<15);
   assert(Math.max(open.maxStep,blocked.maxStep)<=5.35/120+1e-9);

@@ -28,7 +28,7 @@ function instrumentation(){
   };
   const throughStart=()=>{for(let n=0;n<=362&&Rn>0;n++)Zy(1/120);return state()};
   const pilot=(()=>{
-    let impacts=0,longestStep=0,maxSpeed=0,cp=[],steps=0,contact=0;
+    let rivalContacts=0,impacts=0,longestStep=0,maxSpeed=0,cp=[],steps=0,contact=0;
     // The long mobile run uses synthetic touch PointerEvents on the visible
     // controls. The separate two-finger check below uses browser touch input.
     let eventCount=0,twoTicks=0,maxFingers=0;
@@ -80,6 +80,10 @@ function instrumentation(){
         }
         const prev=ei,gate=cn;
         Zy(1/120);steps++;
+        const scale=Pt(ae.d).scale;
+        for(const c of zn){
+          if(Math.abs(qs(c.d-ae.d))<c.l+2.8&&Math.abs(c.offset-ae.o)*scale<c.w+1)rivalContacts++;
+        }
         if(!(steps%2))j0(1/60);
         if(rs>0&&!contact)impacts++;
         contact=rs;
@@ -91,7 +95,7 @@ function instrumentation(){
         if(mobileLap){pad(0,null);pad(1,null)}
         else for(const key of ['KeyW','KeyS','KeyA','KeyD'])set(key,false);
       }
-      return {finish:state(),course:cp,timedTicks:steps,traffic:zn.length,impacts,
+      return {finish:state(),course:cp,timedTicks:steps,traffic:zn.length,impacts,rivalContacts,
         touch:mobileLap?{eventCount,twoTicks,maxFingers}:undefined,
         maxSpeedKmh:rounded(maxSpeed,2),longestStep:rounded(longestStep),splitTime:ki(qn[final16]||0)}
     }
@@ -165,6 +169,8 @@ async function desktop(b){
   console.log('RACE',JSON.stringify(result));
   const finishFrame=await shot(p,'finish');
   assert.equal(result.finish.result,'VICTORY');
+  assert.equal(result.rivalContacts,0);
+  assert(result.finish.rivalMetres>result.finish.metres*.8,'Rival stranded in traffic');
   assert.deepEqual(result.course.map(i=>i[0]),[1,2,3,4,5,6,7,8]);
   assert.equal(result.splitTime,result.finish.score);
   assert.deepEqual(result.finish.splits,result.finish.saved);
@@ -183,7 +189,7 @@ async function mobile(b){
   const {p,cdp}=await open(b,true);
   const initial=await p.evaluate(()=>run17.state());
   assert.equal(initial.mobile,true);
-  await p.locator('#go').tap();
+  await p.locator('#start23').tap();
   const start=await p.evaluate(()=>run17.state());
   assert.ok(start.started&&start.countdown>0);
   const go=await p.evaluate(()=>run17.throughStart());
@@ -230,6 +236,8 @@ async function mobile(b){
     if(checkpoint===4||checkpoint===7)frames.push(await shot(p,'touch-gate-'+checkpoint));
   }
   assert.equal(result.finish.result,'VICTORY');
+  assert.equal(result.rivalContacts,0);
+  assert(result.finish.rivalMetres>result.finish.metres*.8,'Rival stranded in traffic');
   assert.equal(result.touch.maxFingers,2);
   assert.ok(result.touch.twoTicks>100);
   assert.deepEqual(result.finish.splits,result.finish.saved);

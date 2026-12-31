@@ -1,5 +1,6 @@
 // Real browser input and fixed physics clocks. Replaces only the initial RAF.
 // From the repository run node tests/menu-23.cjs [capture-folder] [device ...]
+// Set STREET_VIEWS=1 for matched first-person Nathan Road and side-street captures.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
 const out=process.argv[2]||'menu-verification';
@@ -17,7 +18,16 @@ function inspection(){
     orbit23=phase;j0(1/60);Q0();Wm();em();scans13.first();return state()
   }
   function sample(n){orbit23+=n;j0(1/60);em();return state()}
-  window.game23={paint,clock,sample,state};
+  function driver(sideStreet){
+    bi=1;
+    if(sideStreet){
+      Rr=8;
+      ei=fn[Rr].s-Hs+120;
+      cn=Qi.filter(d=>d<=ei).length;
+      Gm(Pt(ei,-2.24));
+    }
+  }
+  window.game23={driver,paint,clock,sample,state};
 }
 const token='requestAnimationFrame(ld);})();';
 assert.equal(src.split(token).length,2);
@@ -79,6 +89,12 @@ async function check(b,mode){
  }
  let shot;
  if(!process.env.NO_SHOTS)shot=await capture('driving');
+ if(process.env.STREET_VIEWS){
+   for(const side of [false,true]){
+     await p.evaluate(side=>game23.driver(side),side);
+     await capture(side?'sai-yeung-choi':'nathan');
+   }
+ }
  report[mode]={initial,idle,moving,free,back,start,countdown,go,motion,shot};
  console.log(mode,'PASS',motion.player,shot?.calls,shot?.triangles);await p.close()
 }

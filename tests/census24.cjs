@@ -10,8 +10,23 @@ async function test(){
   heightScale:[Math.min(...a.map(b=>b.size)),Math.max(...a.map(b=>b.size))],
   walkPace:[Math.min(...a.filter(b=>!b.wait).map(b=>b.pace24)),Math.max(...a.filter(b=>!b.wait).map(b=>b.pace24))]
  });
- const eyes=[[-20.46,-194.243,-20.427,-204],[722.2,-365,722.21,-244],[155.1,-186,152.6,-203],[0,-162,0,-206],[113.1,-404,109,-397]];
+ const eyes=[[-20.46,-194.243,-20.427,-204],[722.2,-365,722.21,-244],[155.1,-186,152.6,-203],[0,-162,0,-206],[113.1,-404,109,-397],[121,-65,121,-35],[115,-48,113,-39]];
  const stats={street:types(street),parties:types(group),inside:Um.length-street.length,checks:0,maxPeople:0};
+ // Check the actual merged stock and trim vertices, including distant stalls.
+ const booths=di.children.filter(m=>m.material?.uniforms?.goods293);
+ if(booths.length){
+   const browsers=street.filter(a=>a.market293);
+   let edge=Infinity;
+   for(const m of booths){
+     const positions=m.geometry.getAttribute('position');
+     for(let i=0;i<positions.count;i++)edge=Math.min(edge,Math.abs(positions.getX(i)-120));
+   }
+   if(booths.length!==2||!(edge>=5.6))throw Error('Stall inside driving lane');
+   if(!browsers.length||browsers.some(a=>Math.abs(a.x-120)<5.84))throw Error('Market shopper placement');
+   stats.market={edge,browsers:browsers.length};
+   rn.position.set(-2.24,1.41,-155);showMarket293();
+   if(booths.some(m=>m.visible))throw Error('Market rendered at opening');
+ }
  for(let [x,z,a,b] of eyes){
    rn.position.set(x,1.63,z);rn.lookAt(a,1.5,b);rn.updateMatrixWorld(true);
    for(let i=0;i<48;i++){

@@ -5,7 +5,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const marks = {
-  map:0, start:0, neon:5320, wet:10, skyline:3350, argyle:113, faYuen:236, nelson:318, market:404,
+  map:0, start:0, neon:5320, wet:10, skyline:3350, argyle:113, faYuen:236, nelson:318, market:404, entry:378, goods:400, canopy:390, crowd:410,
   soy:585, east:784, yimPoFong:856, waterloo:942, dundas:1065,
   choi:1344, north:1662, mongKok:1934, west:2140, harbour:2850,
   ramp:3215, deck:3426, pier:4460, finish:5190
@@ -24,6 +24,18 @@ function capture(){
     if(name==='wet'){
       rn.position.set(-3.4,.39,-166);
       Os.set(-8,1.02,-191);
+      rn.lookAt(Os);rn.updateMatrixWorld(true)
+    }
+    if(name==='canopy'){
+      rn.position.set(125.35,1.23,-52.25);Os.set(127.44,2.42,-51.36);
+      rn.lookAt(Os);rn.updateMatrixWorld(true)
+    }
+    if(name==='goods'||name==='crowd'){
+      if(name==='goods'){
+        rn.position.set(123.11,1.44,-53.9);Os.set(127.4,1.81,-50.66)
+      }else{
+        rn.position.set(115.37,1.54,-48.7);Os.set(113.23,1.67,-39)
+      }
       rn.lookAt(Os);rn.updateMatrixWorld(true)
     }
     if(!$t)Q0();
@@ -47,7 +59,7 @@ function capture(){
     args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']});
   try{
     const mobile=!!process.env.PHONE;
-    const p=await browser.newPage(mobile?{isMobile:true,hasTouch:true,deviceScaleFactor:2,viewport:{width:844,height:390}}:
+    const p=await browser.newPage(mobile?{isMobile:true,hasTouch:true,deviceScaleFactor:2,viewport:process.env.PORTRAIT?{width:390,height:844}:{width:844,height:390}}:
       {viewport:{width:+process.env.WIDTH||1152,height:+process.env.HEIGHT||720}});
     p.setDefaultTimeout(180000);
     p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});

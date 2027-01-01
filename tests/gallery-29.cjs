@@ -5,7 +5,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const marks = {
-  map:0, start:0, neon:5320, wet:10, skyline:3350, argyle:113, faYuen:236, nelson:318, market:404, entry:378, goods:400, canopy:390, crowd:410,
+  map:0, start:0, neon:5320, wet:10, skyline:3350, argyle:113, avenue:62, eastEnd:142, busStop:98, arterial:81, faYuen:236, nelson:318, market:404, entry:378, goods:400, canopy:390, crowd:410,
   soy:585, east:784, yimPoFong:856, waterloo:942, dundas:1065,
   choi:1344, north:1662, mongKok:1934, west:2140, harbour:2850,
   ramp:3215, deck:3426, pier:4460, finish:5190
@@ -25,6 +25,10 @@ function capture(){
       rn.position.set(-3.4,.39,-166);
       Os.set(-8,1.02,-191);
       rn.lookAt(Os);rn.updateMatrixWorld(true)
+    }
+    if(name==='arterial'){
+      rn.position.set(50,3.7,-192);Os.set(126,1.65,-191);rn.fov=31;
+      rn.updateProjectionMatrix();rn.lookAt(Os);rn.updateMatrixWorld(true)
     }
     if(name==='canopy'){
       rn.position.set(125.35,1.23,-52.25);Os.set(127.44,2.42,-51.36);

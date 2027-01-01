@@ -1,0 +1,55 @@
+{
+  "build": "29.4.0-argyle",
+  "busStop": {
+    "calls": 52,
+    "triangles": 83677,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      68.13885142487143,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "argyle": {
+    "calls": 58,
+    "triangles": 92153,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      83.13885142487143,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "eastEnd": {
+    "calls": 50,
+    "triangles": 76947,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      112.13885142487143,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "entry": {
+    "calls": 50,
+    "triangles": 113233,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      121.22304000000001,
+      1.411,
+      -64.72309046261667
+    ],
+    "street": "Tung Choi Street",
+    "gl": 0
+  }
+}

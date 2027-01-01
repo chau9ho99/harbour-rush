@@ -10,20 +10,45 @@ async function test(){
   heightScale:[Math.min(...a.map(b=>b.size)),Math.max(...a.map(b=>b.size))],
   walkPace:[Math.min(...a.filter(b=>!b.wait).map(b=>b.pace24)),Math.max(...a.filter(b=>!b.wait).map(b=>b.pace24))]
  });
- const eyes=[[-20.46,-194.243,-20.427,-204],[722.2,-365,722.21,-244],[155.1,-186,152.6,-203],[0,-162,0,-206],[113.1,-404,109,-397],[121,-65,121,-35],[115,-48,113,-39]];
+ const eyes=[[46,-193,95,-193],[103,-192,154,-192],[-20.46,-194.243,-20.427,-204],[722.2,-365,722.21,-244],[155.1,-186,152.6,-203],[0,-162,0,-206],[113.1,-404,109,-397],[121,-65,121,-35],[115,-48,113,-39]];
  const stats={street:types(street),parties:types(group),inside:Um.length-street.length,checks:0,maxPeople:0};
  // Check the actual merged stock and trim vertices, including distant stalls.
  const booths=di.children.filter(m=>m.material?.uniforms?.goods293);
  if(booths.length){
    const browsers=street.filter(a=>a.market293);
-   let edge=Infinity;
+   let edge=Infinity,setback=Infinity;
+   const checkFootprint=(x,z,road)=>{
+     if(Math.abs(x-road)>10||z< -154||z>98||Math.abs(z+85)<5.8||Math.abs(z-14)<8.7)
+       throw Error('Market display outside inner street '+[x,z,road]);
+     setback=Math.min(setback,z+191-8.3)
+   };
    for(const m of booths){
      const positions=m.geometry.getAttribute('position');
-     for(let i=0;i<positions.count;i++)edge=Math.min(edge,Math.abs(positions.getX(i)-120));
+     for(let i=0;i<positions.count;i++){
+       edge=Math.min(edge,Math.abs(positions.getX(i)-120));
+       checkFootprint(positions.getX(i),positions.getZ(i),120)
+     }
    }
    if(booths.length!==2||!(edge>=5.6))throw Error('Stall inside driving lane');
    if(!browsers.length||browsers.some(a=>Math.abs(a.x-120)<5.84))throw Error('Market shopper placement');
-   stats.market={edge,browsers:browsers.length};
+   let faYuen=0;
+   for(const batch of Nh)for(const a of batch.items){
+     const tile=batch.paint[a.i+3];
+     if(tile>=914&&tile<=925&&!batch.block16){
+        checkFootprint(a.x,a.z,179);faYuen++
+     }
+   }
+   if(!faYuen||marketBays294.length!==50)throw Error('Missing market displays');
+   for(const x of [0,60,120,179]){
+     rn.position.set(x,1.41,-191);showMarket293();
+     if(booths.some(m=>m.visible))throw Error('Market rendered on Argyle');
+   }
+   rn.position.set(121,1.41,-43);showMarket293();
+   if(booths.some(m=>!m.visible))throw Error('Market missing on Tung Choi');
+   const queues=stops294.map(({x,side,half})=>street.filter(a=>a.argyle294&&
+     Math.abs(a.x-x+side*(half+3.8))<3&&(a.z+191)*side>8.3).length);
+   if(queues.some(n=>n<3))throw Error('Missing Argyle passengers '+queues);
+   stats.market={edge,setback,faYuen,queues,browsers:browsers.length};
    rn.position.set(-2.24,1.41,-155);showMarket293();
    if(booths.some(m=>m.visible))throw Error('Market rendered at opening');
  }

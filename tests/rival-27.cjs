@@ -17,6 +17,17 @@ function inspect(){
     }
     return true;
   }
+  // These parked services are off the course. Check them independently
+  // against every moving footprint, including transverse traffic.
+  const bays=stops294.map(b=>({x:b.x,z:-191+b.side*9.74,h:-b.side*Math.PI/2,
+    l:b.mini?3.47:5.5,w:b.mini?1.04:1.275}));
+  const bayContacts=new Set(),directions=new Set();
+  function checkBays(p,l,w,id){
+    if(Math.abs(p.z+191)>20||p.x<26||p.x>161)return;
+    for(const b of bays){
+      if(Math.abs(p.x-b.x)<13&&overlaps({...p,l,w},b))bayContacts.add(id)
+    }
+  }
   let peak=0,elapsed=0,step=0,gates=0;
   const times=[];
   for(;elapsed<240&&ae.d<Sn;elapsed+=dt){
@@ -29,7 +40,11 @@ function inspect(){
    }
    const me={...Pt(ae.d,ae.o),l:2.8,w:1};
    peak=Math.max(peak,ae.v);
+   checkBays(me,me.l,me.w,'rival');
    for(const car of zn){
+    const pos=Pt(car.d,car.offset);
+    checkBays(pos,car.l,car.w,car.idx);
+    if(pos.leg===route29.argyle&&Math.abs(car.speed)>1)directions.add(car.dir);
     if(Math.abs(qs(car.d-ae.d))<17||Math.abs(me.x-60)<17&&Math.abs(me.z+191)<17){
       const other={...Pt(car.d,car.offset),l:car.l,w:car.w};
       if(overlaps(me,other))footprints.add(car.idx)
@@ -38,7 +53,7 @@ function inspect(){
      contacts.add([Math.round(ae.d/10),car.kind,Math.round(ae.o),Math.round(car.offset),Math.round(car.speed)].join('/'));
    }
   }
-  const lap={peak,elapsed,step,times,footprints:[...footprints],contacts:[...contacts],distance:ae.d,length:Sn,count};
+  const lap={bayContacts:[...bayContacts],directions:[...directions],peak,elapsed,step,times,footprints:[...footprints],contacts:[...contacts],distance:ae.d,length:Sn,count};
   // Place a slow car on the normal line and repeat with all exits blocked.
   function pass(blocked,player,vehicle={w:1,l:2.5,speed:9}){
    const straight=fn.slice(0,track16).filter(s=>!s.r).sort((a,b)=>b.l-a.l)[0];
@@ -84,13 +99,15 @@ function inspect(){
    if(path.startsWith('/assets/'))return route.fulfill({path:'.'+path});
    return route.fulfill({status:204});
   });
-  await page.goto('http://127.0.0.1:8787/');
+  await page.goto('http://127.0.0.1:8787/',{timeout:120000});
   await page.waitForFunction(()=>window.rivalTest!==undefined,null,{timeout:120000});
   const report=await page.evaluate(()=>window.rivalTest());
   console.log(JSON.stringify(report,null,2));
   const {lap,open,behind,blocked}=report;
   assert(lap.distance>=lap.length&&lap.elapsed<200&&lap.peak===53);
   assert.equal(lap.count,77);
+  assert.deepEqual(lap.bayContacts,[]);
+  assert.equal(lap.directions.length,2);
   assert.deepEqual(lap.contacts,[]);
   assert.deepEqual(lap.footprints,[]);
   assert.equal(lap.times.length,16);

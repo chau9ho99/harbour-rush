@@ -5,7 +5,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const marks = {
-  map:0, start:0, argyle:113, faYuen:236, nelson:318, market:404,
+  map:0, start:0, neon:5320, wet:10, skyline:3350, argyle:113, faYuen:236, nelson:318, market:404,
   soy:585, east:784, yimPoFong:856, waterloo:942, dundas:1065,
   choi:1344, north:1662, mongKok:1934, west:2140, harbour:2850,
   ramp:3215, deck:3426, pier:4460, finish:5190
@@ -20,6 +20,12 @@ function capture(){
     Gm(p);
     $t=name==='map';
     j0(1/60);rn.updateMatrixWorld(true);
+    // Low detail shot. The planar mirror needs the same aim as the eye.
+    if(name==='wet'){
+      rn.position.set(-3.4,.39,-166);
+      Os.set(-8,1.02,-191);
+      rn.lookAt(Os);rn.updateMatrixWorld(true)
+    }
     if(!$t)Q0();
     em();Wm();
     const canvas=$t?V.canvas:Mi.domElement;

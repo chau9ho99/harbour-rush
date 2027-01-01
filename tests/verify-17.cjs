@@ -62,12 +62,12 @@ function instrumentation(){
       while(steps<120*225&&!$e&&cn<next){
         // Follow the centreline using ordinary digital input. Slow down
         // for short-radius turns and tuck in on the two Nathan Road legs.
-        const bend=nextBend16(ei),road=Pt(ei),tight=Math.abs(road.radius||bend.r)<20;
-        const corner=tight?11.3:25.5,look=Math.max(4.3,Math.abs(I.v)*.36+1.25);
-        const target=Math.min(36,road.bend?corner:Math.sqrt(corner**2+21*Math.max(0,bend.d-6)));
+        const bend=nextBend16(ei),road=Pt(ei),tight=Math.abs(road.radius||bend.r)<30;
+        const corner=tight?Math.sqrt(10.9*Math.abs(road.radius||bend.r)):29,look=Math.max(4.3,Math.abs(I.v)*.36+1.25);
+        const target=Math.min(49,road.bend?corner:Math.sqrt(corner**2+21*Math.max(0,bend.d-6)));
         const d=ei+look,h=Pt(d);
-        let offset=h.leg===0||h.leg===20?-2.3:-1;
-        if(h.leg===10&&Math.abs(h.x)<12)offset=-1.4;
+        let offset=h.leg===0||h.leg===route29.home?-2.3:-1;
+        if(h.leg===route29.mongKok&&Math.abs(h.x)<12)offset=-1.4;
         const p=Pt(d,offset),angle=wi(Math.atan2(p.x-I.x,I.z-p.z)-I.h);
         if(mobileLap){
           pad(0,I.v<target-.2?'KeyW':I.v>target+.6?'KeyS':null);
@@ -159,11 +159,11 @@ async function desktop(b){
   assert.equal(go.elapsed,0);assert.equal(go.countdown,0);
   let result;
   const frames=[];
-  for(let checkpoint=1;checkpoint<=8;checkpoint++){
+  for(let checkpoint=1;checkpoint<=16;checkpoint++){
     result=await p.evaluate(()=>run17.pilot());
     assert.equal(result.finish.checkpoint,checkpoint);
     console.log('Split',checkpoint,result.course.at(-1));
-    if(checkpoint<8)frames.push(await shot(p,'gate-'+checkpoint));
+    if(checkpoint<16)frames.push(await shot(p,'gate-'+checkpoint));
   }
   await p.keyboard.up('w');
   console.log('RACE',JSON.stringify(result));
@@ -171,7 +171,7 @@ async function desktop(b){
   assert.equal(result.finish.result,'VICTORY');
   assert.equal(result.rivalContacts,0);
   assert(result.finish.rivalMetres>result.finish.metres*.8,'Rival stranded in traffic');
-  assert.deepEqual(result.course.map(i=>i[0]),[1,2,3,4,5,6,7,8]);
+  assert.deepEqual(result.course.map(i=>i[0]),Array.from({length:16},(_,i)=>i+1));
   assert.equal(result.splitTime,result.finish.score);
   assert.deepEqual(result.finish.splits,result.finish.saved);
   assert.ok(result.longestStep<1.1);
@@ -229,7 +229,7 @@ async function mobile(b){
   await p.evaluate(()=>{run17.throughStart();run17.render()});
   const frames=[];
   let result;
-  for(let checkpoint=1;checkpoint<=8;checkpoint++){
+  for(let checkpoint=1;checkpoint<=16;checkpoint++){
     result=await p.evaluate(()=>run17.pilot(true));
     console.log('Touch lap',checkpoint,result.course.at(-1));
     assert.equal(result.finish.checkpoint,checkpoint);

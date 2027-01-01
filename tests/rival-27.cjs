@@ -6,16 +6,39 @@ function inspect(){
   hl(true);
   bn=true;
   const dt=1/120, contacts=new Set(), count=zn.length;
-  let peak=0,elapsed=0;
+  // Also test oriented footprints in world space. A transverse vehicle
+  // at Argyle can be more than a kilometre away in lap coordinates.
+  const footprints=new Set();
+  function overlaps(a,b){
+    const dx=a.x-b.x,dz=a.z-b.z,c=Math.abs(Math.cos(a.h-b.h)),s=Math.abs(Math.sin(a.h-b.h));
+    for(const [p,q] of [[a,b],[b,a]]){
+      if(Math.abs(dx*Math.sin(p.h)-dz*Math.cos(p.h))>=p.l+c*q.l+s*q.w||
+        Math.abs(dx*Math.cos(p.h)+dz*Math.sin(p.h))>=p.w+c*q.w+s*q.l)return false;
+    }
+    return true;
+  }
+  let peak=0,elapsed=0,step=0,gates=0;
+  const times=[];
   for(;elapsed<240&&ae.d<Sn;elapsed+=dt){
+   const last=ae.d;
    ni+=dt; Ny(dt); Oy(dt);
+   step=Math.max(step,ae.d-last);
+   if(last<Qi[gates]&&ae.d>=Qi[gates]){
+     times.push([splits16[gates][1],+(elapsed+dt*(Qi[gates]-last)/(ae.d-last)).toFixed(4)]);
+     gates++;
+   }
+   const me={...Pt(ae.d,ae.o),l:2.8,w:1};
    peak=Math.max(peak,ae.v);
    for(const car of zn){
+    if(Math.abs(qs(car.d-ae.d))<17||Math.abs(me.x-60)<17&&Math.abs(me.z+191)<17){
+      const other={...Pt(car.d,car.offset),l:car.l,w:car.w};
+      if(overlaps(me,other))footprints.add(car.idx)
+    }
     if(Math.abs(qs(car.d-ae.d))<car.l+2.8&&Math.abs(car.offset-ae.o)*Pt(ae.d).scale<car.w+1)
      contacts.add([Math.round(ae.d/10),car.kind,Math.round(ae.o),Math.round(car.offset),Math.round(car.speed)].join('/'));
    }
   }
-  const lap={peak,elapsed,contacts:[...contacts],distance:ae.d,length:Sn,count};
+  const lap={peak,elapsed,step,times,footprints:[...footprints],contacts:[...contacts],distance:ae.d,length:Sn,count};
   // Place a slow car on the normal line and repeat with all exits blocked.
   function pass(blocked,player,vehicle={w:1,l:2.5,speed:9}){
    const straight=fn.slice(0,track16).filter(s=>!s.r).sort((a,b)=>b.l-a.l)[0];
@@ -64,10 +87,14 @@ function inspect(){
   await page.goto('http://127.0.0.1:8787/');
   await page.waitForFunction(()=>window.rivalTest!==undefined,null,{timeout:120000});
   const report=await page.evaluate(()=>window.rivalTest());
-  console.log(report);
+  console.log(JSON.stringify(report,null,2));
   const {lap,open,behind,blocked}=report;
-  assert(lap.distance>=lap.length&&lap.elapsed<160&&lap.peak===49);
+  assert(lap.distance>=lap.length&&lap.elapsed<200&&lap.peak===49);
+  assert.equal(lap.count,77);
   assert.deepEqual(lap.contacts,[]);
+  assert.deepEqual(lap.footprints,[]);
+  assert.equal(lap.times.length,16);
+  assert(lap.step<.55);
   assert.deepEqual(open,behind);
   for(const {open,blocked} of Object.values(report.stopped)){
     assert(open.lead>8&&open.minGap>0&&open.firstMove>45);

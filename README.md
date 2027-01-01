@@ -1,5 +1,7 @@
 # 旺角飛車 · Harbour Rush
 
+**29.0.0-circuit** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Route, screenshots and lap checks](Circuit-QA.md)
+
 **28.2.0-traffic** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Street traffic, screenshots and test notes](screenshots/iteration-28/)
 
 **Iteration 26.3.0-nathan** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Nathan Road gallery](https://chau9ho99.github.io/harbour-rush/screenshots/iteration-26/) · [Bus tools and test notes](tools/bus/)
@@ -50,9 +52,11 @@ Build `18.0.0-sign-canyon` uses one embedded 3072² WebP atlas and six spatially
 
 [Route](screenshots/iteration-17/r15-map.jpg) · [Street](screenshots/iteration-17/r15-axis.jpg) · [Harbour](screenshots/iteration-17/r15-quay.jpg) · [Bridge](screenshots/iteration-17/r15-crossing.jpg) · [Two fingers](screenshots/iteration-17/r15-two-finger.jpg) · [Finish](screenshots/iteration-17/r15-finish.jpg)
 
-Race a red taxi against an open-wheel rival in the rain. One lap is **4.17 km**, with seven checkpoints and a timed finish on Nathan Road. Allow about two to three minutes for a competitive run. The lap and splits have their own save slot for this course.
+Race a red taxi against an open-wheel rival in the rain. One lap is **5.30 km** with **16 checkpoints including the finish**. Allow about three minutes for a competitive run. The new course has its own split times and best lap.
 
-Drive north on Nathan Road (彌敦道). Turn right onto Argyle Street (亞皆老街), Tung Choi Street (通菜街) and Shantung Street (山東街), then right again onto Sai Yeung Choi Street South (西洋菜南街). Cross Argyle a second time and turn **left** onto Mong Kok Road (旺角道). Follow the waterfront past the ferry, cross the cable-stayed bridge and follow the south pier back to Nathan Road. Open the route map with **M** or tap the minimap. Free roam also opens Portland Street and Fa Yuen Street.
+From Nathan Road (彌敦道) turn east onto Argyle Street (亞皆老街), south down Fa Yuen Street (花園街), west along Nelson Street (奶路臣街) and south through the Ladies’ Market on Tung Choi Street (通菜街). Cross Shantung Street and take Soy Street (豉油街) east. Follow Yim Po Fong Street (染布房街) to Waterloo Road (窩打老道), then turn west on Dundas Street (登打士街).
+
+Take Sai Yeung Choi Street South (西洋菜南街) north across Soy, Shantung, Nelson and Argyle. Turn left onto Mong Kok Road (旺角道). Only then does the race leave the street grid for West Kowloon, the harbour climb, bridge and South Pier. The finish is back on Nathan Road. Press **M** for the [numbered map](screenshots/iteration-29/circuit/map.jpg).
 
 ## Mong Kok course
 
@@ -62,7 +66,7 @@ The signage spans different years. These shop names are typeset in the game’s 
 
 Street order and approximate centreline offsets are based on [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), used under the Open Database License. The simplified grid in `index.html` is available under the same licence. The grid is rotated to align Nathan Road with the screen. Street widths, turn radii, station exits and building lots are approximations. The model covers selected blocks and omits minor roads. [Mong Kok street photographs](https://en.wikipedia.org/wiki/Mong_Kok) informed the scene. The game contains no copied photographs.
 
-The closed course combines real and historical places. The timed route opens a lane through the shopping street. The block south of Shantung remains pedestrianised in free roam. The harbour links and return are imagined. They bring the [Iteration 9 waterfront](https://github.com/chau9ho99/harbour-rush/tree/0d7359f) into this course with its ferry, wake, skyline and twin cable towers. Street directions, vehicle access and bridge positions differ from real life.
+The closed course combines real and historical places. The timed route opens a lane through the shopping street. The south block of Sai Yeung Choi now carries traffic in both modes, with walkers on the pavements. The harbour links and return are imagined. They bring the [Iteration 9 waterfront](https://github.com/chau9ho99/harbour-rush/tree/0d7359f) into this course with its ferry, wake, skyline and twin cable towers. Street directions, vehicle access and bridge positions differ from real life.
 
 [Previous chase camera](screenshots/iteration-14/before.jpg) · [Same camera in Mong Kok](screenshots/iteration-14/chase.jpg) · [Fa Yuen Street](screenshots/iteration-14/fa-yuen.jpg) · [Portland Street](screenshots/iteration-14/portland.jpg)
 
@@ -84,6 +88,15 @@ With Node 20 or later, a full Git checkout, Chromium and Playwright Core, run th
 
 ```sh
 npm install --no-save --no-package-lock playwright-core@1.62.1
+node tests/circuit-29.cjs
+node tests/rival-27.cjs
+node tests/traffic-28.cjs
+node tests/street-life-28.cjs
+node tests/census24.cjs
+node tools/bus/traffic-test.cjs index.html /tmp/stops.json
+node tools/bus/bridge-test.cjs index.html /tmp/footbridge.json
+node tests/menu-23.cjs /tmp/menu
+node tests/gallery-29.cjs /tmp/gallery
 BENCH=5 node tests/verify-17.cjs
 node tests/profile-17.cjs --landmarks
 ```

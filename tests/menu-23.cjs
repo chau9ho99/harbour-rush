@@ -21,8 +21,8 @@ function inspection(){
   function driver(sideStreet){
     bi=1;
     if(sideStreet){
-      Rr=8;
-      ei=fn[Rr].s-Hs+120;
+      Rr=route29.saiYeungChoi;
+      ei=fn[Rr].s-Hs+fn[Rr].z+122;
       cn=Qi.filter(d=>d<=ei).length;
       Gm(Pt(ei,-2.24));
     }

@@ -8,9 +8,9 @@ function audit(){
   hl(true);bn=true;
   const labels=['Nathan Road','Argyle Street','Fa Yuen Street','Nelson Street','Tung Choi Street',
     'Soy Street','Yim Po Fong Street','Waterloo Road','Dundas Street','Sai Yeung Choi St South',
-    'Mong Kok Road','West Kowloon','Victoria Harbour','Harbour Bridge','South Pier','Nathan Road'];
+    'Fife Street','Tung Choi Street','Mong Kok Road','West Kowloon','Victoria Harbour','Harbour Bridge','South Pier','Nathan Road'];
   const points=[[0,-191],[179,-191],[179,-85],[120,-85],[120,119],[403,119],[415,197],
-    [354,257],[60,257],[60,-363],[-224,-363],[-224,-622],[720,-622],[720,280],[0,280]];
+    [354,257],[60,257],[60,-297],[120,-297],[120,-363],[-224,-363],[-224,-622],[720,-622],[720,280],[0,280]];
   check(track16===labels.length*2-1,'route legs');
   for(let j=0;j<track16;j++){
     const b=fn[j],tail=Ht(b,b.l),next=fn[(j+1)%track16];
@@ -20,7 +20,9 @@ function audit(){
       check(Math.hypot(b.cx-x,b.cz-z)<1e-7,'corner '+j)
     }else check(kf[j]===labels[j/2],'street '+j)
   }
-  const gateLegs=[2,4,6,8,10,12,14,16,18,18,20,22,24,26,28,0];
+  const gateLegs=[2,4,6,8,10,12,14,16,18,20,24,26,28,30,32,0];
+  const crossing=Pt(Qi[10]);
+  check(Math.abs(crossing.x-12.914)<.001&&Math.abs(crossing.z+363)<.001&&rise29(crossing.x,crossing.z)===0,'underpass gate');
   check(Qi.length===gateLegs.length&&Qi.at(-1)===Sn,'finish');
   Qi.forEach((d,i)=>{
     check(Pt(d).leg===gateLegs[i]&&d>(Qi[i-1]||0),'gate '+i);
@@ -74,6 +76,6 @@ function audit(){
     await p.waitForFunction(()=>!!window.audit29,null,{timeout:150000});
     const result=await p.evaluate(()=>audit29());
     console.log(result);
-    assert(Math.abs(result.metres-5295.6757)<.001)
+    assert(Math.abs(result.metres-5405.3748)<.001)
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

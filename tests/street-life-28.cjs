@@ -18,6 +18,29 @@ function inspect() {
       bowls: bowls28.length, samples: 0, minGap: Infinity, maxSpeed: 0,
       minCanopyGap: Infinity, minWindowGap: Infinity
     };
+    report.south = {routes:walks29.length, walkers:0, minKerb:Infinity, minClearance:Infinity};
+    for (const route of walks29) {
+      const {x,z,c,s,len}=route.path, group=commuters.filter(p=>p.walk28.route===route);
+      report.south.walkers+=group.length;
+      const {period}=group[0].walk28;
+      for(let t=0;t<period;t+=.25){
+        const pos=group.map(a=>walk28(a,t,{}));
+        for(const [i,p] of pos.entries()){
+          const u=(p.x-x)*c-(p.z-z)*s,kerb=-(p.x-x)*s-(p.z-z)*c;
+          if(!(Math.abs(u)<len/2-5&&kerb>1.37&&kerb<2.96))throw Error('Left footpath '+JSON.stringify(p));
+          report.south.minKerb=Math.min(report.south.minKerb,kerb);
+          for(const b of pos.slice(i+1))report.south.minClearance=Math.min(report.south.minClearance,Math.hypot(p.x-b.x,p.z-b.z));
+        }
+      }
+    }
+    for(const [i] of stands16.entries()){
+      const group=Um.filter(a=>a.queue28===i);
+      if(new Set(group.map(a=>a.c)).size!==group.length)throw Error('Duplicate outfit at stop '+i);
+      for(const a of group){
+        const {r,g,b}=a.col15;
+        if(!(r<0&&Math.min(-r,g,b)>.06&&Math.max(-r,g,b)<.83))throw Error('Missing commuter colour at stop '+i);
+      }
+    }
     for (const route of walks28) {
       const group = commuters.filter(a => a.walk28.route === route);
       const {period} = group[0].walk28;
@@ -145,6 +168,7 @@ function inspect() {
     await p.waitForFunction(()=>!!window.street28);
     const stats = await p.evaluate(()=>street28.census());
     console.log(stats);
+    assert(stats.south.routes>=15 && stats.south.walkers>60 && stats.south.minClearance>1);
     assert(stats.routes>=25 && stats.walkers>=250 && stats.minGap>1);
     assert(Number.isFinite(stats.minCanopyGap) && stats.minCanopyGap>0);
     assert(Number.isFinite(stats.minWindowGap) && stats.minWindowGap>.67);

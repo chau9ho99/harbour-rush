@@ -89,7 +89,7 @@ function inspect(){
   const report=await page.evaluate(()=>window.rivalTest());
   console.log(JSON.stringify(report,null,2));
   const {lap,open,behind,blocked}=report;
-  assert(lap.distance>=lap.length&&lap.elapsed<200&&lap.peak===49);
+  assert(lap.distance>=lap.length&&lap.elapsed<200&&lap.peak===53);
   assert.equal(lap.count,77);
   assert.deepEqual(lap.contacts,[]);
   assert.deepEqual(lap.footprints,[]);

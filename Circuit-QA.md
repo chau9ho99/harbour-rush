@@ -1,6 +1,20 @@
 # Mong Kok circuit
 
-[Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Numbered route](screenshots/iteration-29/circuit/map.jpg)
+[Play on GitHub Pages](https://chau9ho99.github.io/harbour-rush/) · [Numbered route](screenshots/iteration-29/footbridge/map.jpg)
+
+## 29.1.0-footbridge
+
+The first nine gates follow the 29.0 route below. Continue north through Argyle, turn right into Fife Street (gate 10), left up the northern block of Tung Choi Street and left onto Mong Kok Road. Drive west **under the covered footbridge** at gate 11, about 2,057 m into the lap, just before crossing Nathan Road. The remaining turns follow the same West Kowloon, harbourfront, Harbour Bridge, South Pier and Nathan Road return. The road under the pedestrian deck is at ground level. The later Harbour Bridge is the elevated driving section.
+
+The new course measures 5,405.375 m in plan, or 5,405.972 m following the elevation profile. It uses a separate personal-best key. The new span is an artistic interpretation of Mong Kok's covered walkways. Its 28 m deck connects to the existing eastern landing. The teal piers stand on the pavements, with a flat canopy, white railings, yellow handrails and 17 additional pedestrians above the road.
+
+[Approach](screenshots/iteration-29/footbridge/approach.jpg) · [Passing under](screenshots/iteration-29/footbridge/under.jpg) · [Checkpoint 11 in the keyboard replay](screenshots/iteration-29/footbridge/checkpoint.png) · [Red-light queue](screenshots/iteration-29/footbridge/queue.jpg)
+
+Run `node tests/footbridge-29.cjs captures` to reproduce these views. The red-light exercise places two taxis at the stop line and starts the rival 95 m from the crossing at 31 m/s. The actual traffic controller and rival then run at 120 Hz. The test checks that the taxis stay stopped while the F1 steers clear and passes through before the light changes. The full 77-vehicle race in `node tests/rival-27.cjs` runs independently from the starting grid.
+
+The solo rival finished in 178.3957 s with zero track-space contacts and zero overlapping world-space vehicle footprints. The keyboard and touch drivers both finished in 175.5305 s. The player test driver now targets 52 m/s on clear straights and 32 m/s on broad curves. Only the test inputs changed for the player. The rival has a fixed 53 m/s ceiling, up from 49 m/s. Ambient traffic still responds to the lights. The rival uses its vehicle clearance checks instead of the traffic signal speed limit.
+
+In the portrait opening view, the previous and new builds both submitted 61 WebGL draw calls, with 115,191 and 115,255 triangles respectively. The 1152 × 720 approach capture submitted 78 calls and 180,703 triangles. These are Chromium submissions, not measurements of phone FPS.
 
 ## 29.0.0-circuit
 

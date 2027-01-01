@@ -63,8 +63,8 @@ function instrumentation(){
         // Follow the centreline using ordinary digital input. Slow down
         // for short-radius turns and tuck in on the two Nathan Road legs.
         const bend=nextBend16(ei),road=Pt(ei),tight=Math.abs(road.radius||bend.r)<30;
-        const corner=tight?Math.sqrt(10.9*Math.abs(road.radius||bend.r)):29,look=Math.max(4.3,Math.abs(I.v)*.36+1.25);
-        const target=Math.min(49,road.bend?corner:Math.sqrt(corner**2+21*Math.max(0,bend.d-6)));
+        const corner=tight?Math.sqrt(12.6*Math.abs(road.radius||bend.r)):32,look=Math.max(4.3,Math.abs(I.v)*.36+1.25);
+        const target=Math.min(52,road.bend?corner:Math.sqrt(corner**2+21*Math.max(0,bend.d-6)));
         const d=ei+look,h=Pt(d);
         let offset=h.leg===0||h.leg===route29.home?-2.3:-1;
         if(h.leg===route29.mongKok&&Math.abs(h.x)<12)offset=-1.4;

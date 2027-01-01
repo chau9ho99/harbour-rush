@@ -1,0 +1,7 @@
+// 29.1.0-footbridge. By is copied verbatim from index.html, including the 120 Hz steering/slip model.
+const ne=Math.sin,fe=Math.cos,se=Math.abs,et=Math.min,Fe=Math.max,ze=(n,e,t)=>et(t,Fe(n,e)),
+ Cr=(n,e,t)=>{let i=ze((n-e)/(t-e),0,1);return i*i*(3-2*i)};
+let Sd=0;
+const Oa={value:{x:0}};
+export const I={};
+export function By(n,e,t,i,r){let s=se(I.v),o=I.v>=0,a=e&&!t,l=t?o&&I.v>.06?-14.7:-4.6:a?o?7.72:12:0,c=I.v*(.038+.00211*s),u=(!a&&!t?1.16:0)+(i?a?11.6:8.4:0)+4.3*se(I.slip),f=I.v+(l-c)*n;I.v=ze(Math.sign(f)*Fe(0,se(f)-u*n),-9.4,52),Oa.value.x+=I.v*n;let h=I.slip*r<-.055,d=h?11:r?7.7-2.2*Cr(s,14,48):10;I.steer+=(r-I.steer)*(1-Math.exp(-n*d));let p=I.steer*(.73+.27*se(I.steer)),x=ze(I.v/7,-1,1),g=15.8-1.9*Cr(s,30,50)-(t?2:0),m=p*(1.76-.0195*s)*x,S=se(m)*s/g,v=Cr(S,.83,1.86),_=i?Cr(s,4,15):0,C=g/Fe(s,5),A=Math.sign(m)*et(se(m),C*(1+.24*v)),w=A*(1-.12*v)+_*(p*.83+I.slip*.36);h&&!i&&se(I.slip)>.1&&(w-=I.slip*4.4),I.yaw+=(w-I.yaw)*et(1,n*(h?10:7.5));let P=ze(.045*A*s/16+v*p*.068+_*(p*.76+I.slip*.41),-.85,.85),T=(P-I.slip)*(1-Math.exp(-n*(h?6.2:i?4.8:3.35)));se(P)>se(I.slip)&&I.yaw*T>0&&(T=Math.sign(T)*et(se(T),se(I.yaw)*n*(i?.88:.4))),I.slip+=T,s<4&&(I.slip*=Math.exp(-n*7)),I.h+=I.yaw*n,Sd+=I.yaw*n,I.x+=ne(I.h-I.slip)*I.v*n,I.z-=fe(I.h-I.slip)*I.v*n;let M=ze(I.yaw*I.v*.004,-.078,.078);I.leanV+=((M-I.roll)*81-12*I.leanV)*n,I.roll+=I.leanV*n;let L=ze((l-c-Math.sign(I.v)*u)*.0031,-.043,.031);I.pitchV+=((L-I.pitch)*122-14*I.pitchV)*n,I.pitch+=I.pitchV*n,I.spring+=(-I.bounce*164-14*I.spring)*n,I.bounce+=I.spring*n}

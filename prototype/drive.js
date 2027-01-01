@@ -7,7 +7,7 @@ const scene=new T.Scene(),cam=new T.PerspectiveCamera(65,1,.09,490);
 scene.background=new T.Color(0xc9dce4);
 const renderer=new T.WebGLRenderer({canvas:$('world'),antialias:true,alpha:false});
 const data=await fetch(new URL('./district.json',import.meta.url)).then(r=>r.json());
-const update=city(scene,data);
+const update=await city(scene,data);
 const segments=[];
 for(const [,name,,,points] of data.roads)for(let j=1;j<points.length;j++)
  segments.push([...points[j-1],...points[j],name]);
@@ -44,6 +44,7 @@ function look(enable){
 $('look').onclick=()=>look(!looking);
 function reset(){
  Object.assign(I,{x:1.58,z:-113,h:Math.PI,v:0,slip:0,steer:0,yaw:0,roll:0,leanV:0,pitch:0,pitchV:0,spring:0,bounce:0});
+ update.traffic.reset();
  passed=false;time=tilt=0;look(false)
 }
 reset();
@@ -58,6 +59,7 @@ function step(){
    else {I.x=x;I.z=z}
    I.v*=.82
  }
+ update.traffic.step(I,{x,z});
  if(z<0&&I.z>=0&&I.x>-16&&I.x<6)passed=true;
  tilt+=((looking?.56:0)-tilt)*.07;
  time+=1/120

@@ -1,8 +1,16 @@
+import {fleet} from './fleet.js';
+import {walkers,street} from './street.js';
+import {height,frontage} from './frontage.js';
 import * as T from './three.module.min.js';
 import {atlas} from './atlas.js';
 
 // Local X points across Nathan, Z follows southbound traffic. One unit is one metre.
-export function city(scene,data){
+export async function city(scene,data){
+ const [brands,bays,places,windows,asphalt]=await Promise.all(
+   ['./lettering.webp','../assets/shop-bays.webp','../assets/places.webp','../assets/windows.webp','../assets/clean_asphalt_Diffuse.webp'].map(async file=>{
+     const t=await new T.TextureLoader().loadAsync(new URL(file,import.meta.url).href);
+     t.flipY=false;t.anisotropy=4;t.wrapS=t.wrapT=T.RepeatWrapping;return t
+   }));
  const tex=new T.CanvasTexture(atlas());tex.flipY=false;tex.anisotropy=4;
  // Project block silhouettes once. No shadow-map pass on a moving camera.
  const shade=document.createElement('canvas');shade.width=shade.height=1536;
@@ -25,20 +33,42 @@ export function city(scene,data){
    ink.beginPath();ink.moveTo(x-.65,z+.58);ink.lineTo(x+.65,z+.58);ink.lineTo(x+2.5,z-2.5);ink.lineTo(x+1.15,z-2.5);ink.fill()
  }
  const shadows=new T.CanvasTexture(shade);shadows.flipY=false;
- const mat=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{sheet:{value:tex},shadowField:{value:shadows},plan:{value:false}},
+ const mat=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{brands:{value:brands},bays:{value:bays},places:{value:places},windows:{value:windows},asphalt:{value:asphalt},sheet:{value:tex},shadowField:{value:shadows},plan:{value:false}},
  vertexShader:`attribute vec3 color;attribute float tile;
  varying vec3 tint;varying vec2 st;varying float id;varying float dist;varying vec3 wp;
  void main(){
  tint=color;st=uv;id=tile;vec4 p=modelViewMatrix*vec4(position,1.);
  wp=(modelMatrix*vec4(position,1.)).xyz;dist=-p.z;gl_Position=projectionMatrix*p;}`,
- fragmentShader:`uniform sampler2D sheet,shadowField;uniform bool plan;
+ fragmentShader:`uniform sampler2D sheet,shadowField,brands,bays,places,windows,asphalt;
+ vec3 sampleTile(sampler2D pic, float n,vec2 cells,vec2 uv){
+   vec2 p=(vec2(mod(n,cells.x),floor(n/cells.x))+.008+.984*fract(uv))/cells;
+   return textureGrad(pic,p,dFdx(uv)/cells,dFdy(uv)/cells).rgb;
+ }uniform bool plan;
  varying vec3 tint;varying vec2 st;varying float id;varying float dist;varying vec3 wp;
  void main(){
  vec3 c=tint;
+ if(id< -1.5){
+   vec2 edge=abs(st-.5)*2.;
+   if(max(edge.x,edge.y)>.98||length(edge)>1.31)discard;
+   c=mix(c,vec3(.205,.22,.24),smoothstep(.66,1.,max(edge.x,edge.y)));
+ }
  if(id>-.5){
  float k=floor(id+.5);
  vec2 p=(vec2(mod(k,4.),floor(k*.25))+.002+.996*fract(st))*.25;
- c*=textureGrad(sheet,p,dFdx(st)*.25,dFdy(st)*.25).rgb;
+ if(k>=64.) c*=sampleTile(brands,k-64.,vec2(4.,16.),st);
+ else if(k>=37.) c*=sampleTile(windows,k-37.,vec2(3.,4.),st);
+ else if(k>=28.) c*=sampleTile(places,k-28.,vec2(3.),st);
+ else if(k>=16.) c*=sampleTile(bays,k-16.,vec2(3.,4.),st);
+ else if(k==14.){
+   vec3 grain=texture2D(asphalt,st).rgb;
+   float stain=texture2D(asphalt,wp.xz*.037).r;
+   float wear=abs(fract((wp.x+.25)/3.25)-.5);
+   float tracks=1.-smoothstep(.015,.13,abs(wear-.25));
+   vec3 base=mix(vec3(.15,.16,.18),grain,.58)*(.87+stain*.33-tracks*.12);
+   float gloss=pow(clamp(1.-1.4/max(1.,dist),0.,1.),5.);
+   float reflection=.5+.5*sin(wp.x*4.3+grain.r*2.);
+   c*=base+vec3(.21,.28,.35)*gloss*smoothstep(.12,.46,stain)*(.5+reflection*.6);
+ }else c*=textureGrad(sheet,p,dFdx(st)*.25,dFdy(st)*.25).rgb;
  }
  if(!plan){
  float road=1.-smoothstep(.05,.3,wp.y);
@@ -46,7 +76,9 @@ export function city(scene,data){
  c*=mix(vec3(1.),shadow,road*.89);
  c*=mix(vec3(.86,.9,.97),vec3(1.1,1.065,1.),smoothstep(0.,22.,wp.y));
  c*=1.-.34*road*(1.-smoothstep(1.7,3.8,abs(wp.z-.5)))*step(-29.,wp.x);
- float haze=1.-exp(-.0026*dist-.000017*dist*dist);
+ float haze=1.-exp(-.00198*dist-.000012*dist*dist);
+ if(id<5.5&&id>-.5) c*=mix(vec3(.76,.83,.89),vec3(1.04,.99,.91),smoothstep(5.,28.,wp.y+wp.x*.36));
+ c*=mix(vec3(.95,.96,.99),vec3(1.05,1.01,.965),smoothstep(0.,34.,wp.y));
  c=mix(c,vec3(.79,.861,.895),clamp(haze,0.,1.));
  }
  gl_FragColor=vec4(c,1.);}`});
@@ -131,16 +163,17 @@ export function city(scene,data){
    for(const d of [0,.22])stripe(x+(x>0?-d:d),(a+b)/2,Math.PI/2,b-a,.115,0xfbbd2e)
  }
  const tones=[0xfff7e1,0xf5ffff,0xe7e1d9,0xffdfd1,0xe5f0fa];
- for(const [id,h,source,rings,inside] of data.buildings){
-   const [bx,bz]=rings[0][0],key=Number(id.slice(1)),tint=tones[key%5];
+ for(const [id,raw,source,rings,inside] of data.buildings){
+   const [bx,bz]=rings[0][0],key=Number(id.slice(1)),tint=tones[key%5],h=height(key,raw,source);
    zone(bx,bz);cap(rings,h,0x9aa9af);
    for(const r of rings)edges(r,(x,z,X,Z,l,a)=>{
      const u=(X-x)/l,v=(Z-z)/l,shade=.86+.12*u-.05*v;
      const point=(t,y,out=0)=>[x+t*u+out*v,y,z+t*v-out*u];
+     if(r===rings[0]&&frontage({key,h,x,z,X,Z,l,a,point,shade,tint,quad,box,select,zone,bx,bz}))return;
      const shop=h>5.4&&l>3.4,base=shop?4.72:0;
      const count=Math.max(1,Math.round(l/6.3));
      zone(bx,bz);
-     quad(point(0,base),point(l,base),point(l,h),point(0,h),tint,key%6,l/11.4,Math.max(1,Math.round((h-base)/3.1))*.25,shade);
+     quad(point(0,base),point(l,base),point(l,h),point(0,h),tint,key%5===2?37+key%12:key%6,l/11.4,Math.max(1,Math.round((h-base)/3.1))*.25,shade);
      if(!shop)return;
      quad(point(0,0),point(l,0),point(l,base),point(0,base),0x555d63);
      if(!inside)return;
@@ -248,6 +281,7 @@ export function city(scene,data){
    box(x,1.86,z,.115,3.72,.115,0x545d59);box(x,3.5,z,.48,1.29,.38,0x222e32);
    for(const y of [3.12,3.5,3.88])box(x,y,z,.257,.245,.4,y===3.12?0x41ffa2:0x403b36)
  }
+ street({select,quad,box,stripe});
  function finish(b){
    const geometry=new T.BufferGeometry();
    for(const [name,key,size] of [['position','p',3],['color','col',3],['tile','t',1],['uv','uv',2]])
@@ -257,11 +291,17 @@ export function city(scene,data){
  }
  for(const [key,b] of batches)if(b.idx.length)chunks.push([finish(b),b.range,key]);
  // One instanced draw for all box components of the articulated walkers.
+ const updateCars=fleet(scene,data,{box,quad,
+   begin:name=>select('car'+name),
+   end:()=>{const mesh=finish(batch);scene.remove(mesh);return mesh}
+ });
+ const updateStreet=walkers(scene);
  const people=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial(),400);
  people.frustumCulled=false;scene.add(people);
  const o=new T.Object3D(),tint=new T.Color();
  function update(cam,time,plan){
    mat.uniforms.plan.value=plan;
+   updateCars(cam,time,plan);updateStreet(cam,time,plan);
    for(const [mesh,range,key] of chunks)
      mesh.visible=plan?!key.startsWith('trim'):mesh.geometry.boundingBox.distanceToPoint(cam.position)<range;
    people.visible=!plan&&Math.abs(cam.position.z)<115;
@@ -284,5 +324,5 @@ export function city(scene,data){
    }
    people.count=count;people.instanceMatrix.needsUpdate=true;people.instanceColor.needsUpdate=true
  }
- return update
+ return Object.assign(update,{traffic:updateCars})
 }

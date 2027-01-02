@@ -1,5 +1,7 @@
 # 旺角飛車 · Harbour Rush
 
+**29.7.0-wayfinding** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Fife Street, wayfinding and full clearance audit](screenshots/iteration-29/wayfinding/)
+
 **29.6.0-langham** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Langham Place before and after](screenshots/iteration-29/langham/)
 
 **29.5.0-landmarks** · [Play](https://chau9ho99.github.io/harbour-rush/) · [Langham Place, Sneakers Street and Goldfish Street](screenshots/iteration-29/landmarks/)

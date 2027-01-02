@@ -1,0 +1,55 @@
+{
+  "build": "29.7.0-wayfinding",
+  "fife": {
+    "calls": 45,
+    "triangles": 63259,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      60.873298217861404,
+      1.411,
+      -290.98755456743686
+    ],
+    "street": "Fife Street",
+    "gl": 0
+  },
+  "fifeArc": {
+    "calls": 36,
+    "triangles": 42841,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      65.00448268388217,
+      1.411,
+      -295.71800063389264
+    ],
+    "street": "Fife Street",
+    "gl": 0
+  },
+  "fifeExit": {
+    "calls": 40,
+    "triangles": 55725,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      89.13,
+      1.411,
+      -298.01472
+    ],
+    "street": "Fife Street",
+    "gl": 0
+  },
+  "start": {
+    "calls": 55,
+    "triangles": 115409,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      -2.24,
+      1.411,
+      -155.13
+    ],
+    "street": "Nathan Road",
+    "gl": 0
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "version": "29.7.0-wayfinding",
+  "sha256": "98181e5ee9e83ef7aba6a270182ab2d53c4082565e0b36689b758a0ddfad3943",
+  "phone": {
+    "initial": {
+      "title": true,
+      "visible": true,
+      "waiting": true,
+      "el": 0,
+      "clock": 0,
+      "player": [
+        -2.24,
+        -154
+      ],
+      "rival": 5.8,
+      "won": "",
+      "mode": "race",
+      "mobile": true,
+      "gas": false,
+      "turn": false,
+      "fingers": 0,
+      "eye": [
+        10.42,
+        1.4771240126382306,
+        -171.9
+      ],
+      "car": [
+        4.784648299106857,
+        0,
+        -178.19832992112828
+      ],
+      "triangles": 0,
+      "calls": 0,
+      "h": 844,
+      "w": 390,
+      "controls": false,
+      "gl": 0,
+      "pressed": 0
+    },
+    "idle": {
+      "title": true,
+      "visible": true,
+      "waiting": true,
+      "el": 0,
+      "clock": 0,
+      "player": [
+        -2.24,
+        -154
+      ],
+      "rival": 5.8,
+      "won": "",
+      "mode": "race",
+      "mobile": true,
+      "gas": false,
+      "turn": false,
+      "fingers": 0,
+      "eye": [
+        10.42,
+        1.4771240126382306,
+        -171.9
+      ],
+      "car": [
+        4.784648299106857,
+        0,
+        -178.19832992112828
+      ],
+      "triangles": 0,
+      "calls": 0,
+      "h": 844,
+      "w": 390,
+      "controls": false,
+      "gl": 0,
+      "pressed": 0
+    },
+    "moving": {
+      "title": true,
+      "visible": true,
+      "waiting": true,
+      "el": 0,
+      "clock": 0,
+      "player": [
+        -2.24,
+        -154
+      ],
+      "rival": 5.8,
+      "won": "",
+      "mode": "race",
+      "mobile": true,
+      "gas": false,
+      "turn": false,
+      "fingers": 0,
+      "eye": [
+        10.996389178023641,
+        1.5488234425606608,
+        -172.20647241117973
+      ],
+      "car": [
+        4.784648299106857,
+        0,
+        -178.19832992112828
+      ],
+      "triangles": 0,
+      "calls": 0,
+      "h": 844,
+      "w": 390,
+      "controls": false,
+      "gl": 0,
+      "pressed": 0
+    },
+    "free": {
+      "title": false,
+      "visible": false,
+      "waiting": false,
+      "el": 0,
+      "clock": 0,
+      "player": [
+        -2.24,
+        -154
+      ],
+      "rival": 5.8,
+      "won": "",
+      "mode": "free",
+      "mobile": true,
+      "gas": false,
+      "turn": false,
+      "fingers": 0,
+      "eye": [
+        -0.7900000000000003,
+        2.49,
+        -146.7
+      ],
+      "car": [
+        -2.24,
+        0,
+        -154
+      ],
+      "triangles": 0,
+      "calls": 0,
+      "h": 844,
+      "w": 390,
+      "controls": true,
+      "gl": 0,
+      "pressed": 0
+    },
+    "back": {
+      "title": true,
+      "visible": true,
+      "waiting": true,
+      "el": 0,
+      "clock": 0,
+      "player": [
+        -2.24,
+        -154
+      ],
+      "rival": 5.8,
+      "won": "",
+      "mode": "race",
+      "mobile": true,
+      "gas": false,
+      "turn": false,
+      "fingers": 0,
+      "eye": [
+        10.996389178023641,
+        1.5488234425606608,
+        -172.20647241117973
+      ],
+      "car": [
+        4.784648299106857,
+        0,
+        -178.19832992112828
+      ],
+      "triangles": 0,
+      "calls": 0,
+      "h": 844,
+      "w": 390,
+      "controls": false,
+      "gl": 0,
+      "pressed": 0
+    },
+    "start": {
+      "title": false,
+      "visible": false,
+      "waiting": false,
+      "el": 0,
+      "clock": 3,
+      "player": [
+        -2.24,
+        -154
+      ],
+      "rival": 5.8,
+      "won": "",
+      "mode": "race",
+      "mobile": true,
+      "gas": false,
+      "turn": false,
+      "fingers": 0,
+      "eye": [
+        10.996389178023641,
+        1.5488234425606608,
+        -172.20647241117973
+      ],
+      "car": [
+        4.784648299106857,
+        0,
+        -178.19832992112828
+      ],
+      "triangles": 0,
+      "calls": 0,
+      "h": 844,
+      "w": 390,
+      "controls": true,
+      "gl": 0,
+      "pressed": 0
+    },
+    "countdown": {
+      "title": false,
+      "visible": false,
+      "waiting": false,
+      "el": 0,
+      "clock": 2.0000000000000036,
+      "player": [
+        -2.24,
+        -154
+      ],
+      "rival": 5.8,
+      "won": "",
+      "mode": "race",
+      "mobile": true,
+      "gas": false,
+      "turn": false,
+      "fingers": 0,
+      "eye": [
+        4.183372482616583,
+        2.1084567051694685,
+        -157.88010584852256
+      ],
+      "car": [
+        -2.24,
+        0,
+        -154
+      ],
+      "triangles": 0,
+      "calls": 0,
+      "h": 844,
+      "w": 390,
+      "controls": true,
+      "gl": 0,
+      "pressed": 0
+    },
+    "go": {
+      "title": false,
+      "visible": false,
+      "waiting": false,
+      "el": 0,
+      "clock": 0,
+      "player": [
+        -2.24,
+        -154
+      ],
+      "rival": 5.8,
+      "won": "",
+      "mode": "race",
+      "mobile": true,
+      "gas": false,
+      "turn": false,
+      "fingers": 0,
+      "eye": [
+        -0.7900000000000003,
+        2.49,
+        -146.7
+      ],
+      "car": [
+        -2.24,
+        0,
+        -154
+      ],
+      "triangles": 0,
+      "calls": 0,
+      "h": 844,
+      "w": 390,
+      "controls": true,
+      "gl": 0,
+      "pressed": 0
+    },
+    "motion": {
+      "title": false,
+      "visible": false,
+      "waiting": false,
+      "el": 1.141666666666665,
+      "clock": 0,
+      "player": [
+        -2.2352218909673236,
+        -158.97871874706757
+      ],
+      "rival": 14.411707443684932,
+      "won": "",
+      "mode": "race",
+      "mobile": true,
+      "gas": true,
+      "turn": true,
+      "fingers": 2,
+      "eye": [
+        -0.7900000000000003,
+        2.49,
+        -146.7
+      ],
+      "car": [
+        -2.24,
+        0,
+        -154
+      ],
+      "triangles": 0,
+      "calls": 0,
+      "h": 844,
+      "w": 390,
+      "controls": true,
+      "gl": 0,
+      "pressed": 2
+    },
+    "shot": {
+      "title": false,
+      "visible": false,
+      "waiting": false,
+      "el": 1.141666666666665,
+      "clock": 0,
+      "player": [
+        -2.2352218909673236,
+        -158.97871874706757
+      ],
+      "rival": 14.411707443684932,
+      "won": "",
+      "mode": "race",
+      "mobile": true,
+      "gas": false,
+      "turn": false,
+      "fingers": 0,
+      "eye": [
+        -1.0719677731074686,
+        2.49,
+        -151.52188598713198
+      ],
+      "car": [
+        -2.2352218909673236,
+        0,
+        -158.97871874706757
+      ],
+      "triangles": 116311,
+      "calls": 59,
+      "h": 844,
+      "w": 390,
+      "controls": true,
+      "gl": 0,
+      "pressed": 0
+    }
+  }
+}

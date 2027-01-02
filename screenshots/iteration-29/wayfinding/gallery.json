@@ -1,0 +1,94 @@
+{
+  "build": "29.7.0-wayfinding",
+  "fife": {
+    "calls": 73,
+    "triangles": 121066,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      60.873298217861404,
+      1.411,
+      -290.98755456743686
+    ],
+    "street": "Fife Street",
+    "gl": 0
+  },
+  "fifeArc": {
+    "calls": 65,
+    "triangles": 82530,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      65.00448268388217,
+      1.411,
+      -295.71800063389264
+    ],
+    "street": "Fife Street",
+    "gl": 0
+  },
+  "fifeExit": {
+    "calls": 64,
+    "triangles": 90674,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      89.13,
+      1.411,
+      -298.01472
+    ],
+    "street": "Fife Street",
+    "gl": 0
+  },
+  "plate": {
+    "calls": 58,
+    "triangles": 95628,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      57.5,
+      2.22,
+      -353.96
+    ],
+    "street": "Mong Kok Road",
+    "gl": 0
+  },
+  "sneakersPost": {
+    "calls": 82,
+    "triangles": 156167,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      176.65,
+      1.72,
+      -178.45
+    ],
+    "street": "Fa Yuen Street",
+    "gl": 0
+  },
+  "fishPost": {
+    "calls": 62,
+    "triangles": 70856,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      117.46,
+      1.72,
+      -305.93
+    ],
+    "street": "Tung Choi Street",
+    "gl": 0
+  },
+  "ladiesPost": {
+    "calls": 71,
+    "triangles": 118000,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      116.24,
+      1.72,
+      -159.2
+    ],
+    "street": "Tung Choi Street",
+    "gl": 0
+  }
+}

@@ -5,6 +5,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const marks = {
+  fife:0, fifeArc:0, fifeExit:0, plate:0, sneakersPost:215, fishPost:0, ladiesPost:390,
   map:0, corner:88, tower:62, distantLP:40, skylineLP:40, nathanLP:34, mallEarly:49, mallApproach:66, shoeApproach:214, fishApproach:0, langham:86, sneakers:231, goldfish:0, wide:73, bags:0, start:0, neon:5320, wet:10, skyline:3350, argyle:113, avenue:62, eastEnd:142, busStop:98, arterial:81, faYuen:236, nelson:318, market:404, entry:378, goods:400, canopy:390, crowd:410,
   soy:585, east:784, yimPoFong:856, waterloo:942, dundas:1065,
   choi:1344, north:1662, mongKok:1934, west:2140, harbour:2850,
@@ -13,7 +14,7 @@ const marks = {
 function capture(){
   window.gallery29=(args)=>{
     const [name,mark]=args;
-    const d=name==="fishApproach"?station29("northMarket",-2):
+    const d=name==="fifeArc"?station29("fife",-8):name==="plate"?station29("mongKok",46):name==="fife"?station29("fife",-14):name==="fifeExit"?station29("fife",16):name==="fishPost"?station29("northMarket",3):name==="fishApproach"?station29("northMarket",-2):
       name==="goldfish"||name==="bags"?station29("northMarket",4):mark;
     hl();bn=true;bi=1;
     ei=d;cn=Qi.filter(t=>t<d).length;
@@ -24,6 +25,10 @@ function capture(){
     j0(1/60);rn.updateMatrixWorld(true);
     // Low detail shot. The planar mirror needs the same aim as the eye.
     const views={
+      plate:[57.5,2.22,-353.96,55.23,2.68,-354.4,38],
+      sneakersPost:[176.65,1.72,-178.45,173.52,2.73,-175.95,49],
+      fishPost:[117.46,1.72,-305.93,114.01,2.74,-308.46,51],
+      ladiesPost:[116.24,1.72,-159.2,113,2.73,-156.6,51],
       corner:[63,1.7,-186,74,8,-176,78],
       tower:[49,1.7,-194,85,56,-160,99],
       distantLP:[-91,1.65,-195,86,77,-163,69],

@@ -1,0 +1,94 @@
+{
+  "build": "29.6.0-langham",
+  "mallApproach": {
+    "calls": 89,
+    "triangles": 178226,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      36.13885142487144,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "langham": {
+    "calls": 84,
+    "triangles": 153922,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      56.13885142487144,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "corner": {
+    "calls": 83,
+    "triangles": 175340,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      63,
+      1.7,
+      -186
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "tower": {
+    "calls": 90,
+    "triangles": 223911,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      49,
+      1.7,
+      -194
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "nathanLP": {
+    "calls": 90,
+    "triangles": 218338,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      0,
+      1.65,
+      -192
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "skylineLP": {
+    "calls": 69,
+    "triangles": 151884,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      -94,
+      58,
+      -199
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "distantLP": {
+    "calls": 88,
+    "triangles": 210344,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      -91,
+      1.65,
+      -195
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  }
+}

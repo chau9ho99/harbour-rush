@@ -29,6 +29,24 @@ async function test(){
      gap=Math.min(gap,clearance(x,z))
    }
    if(!(gap>0&&gap<4))throw Error(name+' kerb gap '+gap);
+   if(name==='Argyle • Langham Place'){
+     const bounds=mesh.geometry.boundingBox;
+     if(bounds.max.y<210||bounds.min.x<=64||bounds.max.x>=114.4)
+       throw Error('Langham Place height or street clearance');
+     // Regression for the old 130 m cull and the four lots penetrating the mall.
+     for(const x of [-94,0,54]){
+       rn.position.set(x,1.41,-191);rn.lookAt(80,12,-177);showPlaces17();
+       if(!mesh.visible||!mallInView296(rn))throw Error('Missing Langham Place from x='+x)
+     }
+     for(const [axis,t,side] of lots8){
+       const front=axis.x+side*14.5;
+       if(front>64&&front<114.4&&-t> -180&&-t< -136)
+         throw Error('Tenement overlaps the mall')
+     }
+     rn.position.set(-2.24,1.41,-155);rn.lookAt(-2.24,1.15,-166);
+     if(mallInView296(rn))throw Error('Tower drawn outside the opening driver view');
+     stats.towerHeight=bounds.max.y
+   }
    stats.landmarks[name]=gap
  }
  // Check the actual merged stock and trim vertices, including distant stalls.

@@ -1,0 +1,68 @@
+{
+  "build": "29.6.0-langham",
+  "mallEarly": {
+    "calls": 53,
+    "triangles": 105693,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      19.138851424871437,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "mallApproach": {
+    "calls": 56,
+    "triangles": 108725,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      36.13885142487144,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "langham": {
+    "calls": 54,
+    "triangles": 97707,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      56.13885142487144,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "start": {
+    "calls": 57,
+    "triangles": 114929,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      -2.24,
+      1.411,
+      -155.13
+    ],
+    "street": "Nathan Road",
+    "gl": 0
+  },
+  "tower": {
+    "calls": 53,
+    "triangles": 86480,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      49,
+      1.7,
+      -194
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  }
+}

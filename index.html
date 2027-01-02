@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="29.5.0-landmarks"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="harbour-rush-build" content="29.6.0-langham"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>旺角飛車 · Harbour Rush</title>
 <style>
 *{box-sizing:border-box}body{font-variant-numeric:tabular-nums;margin:0;background:#121427;color:white;overflow:hidden;user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#hud{z-index:2}#loading{position:absolute;top:48%;width:100%;text-align:center;font-weight:bold;letter-spacing:normal;color:#ffdb54}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -7460,6 +7460,14 @@ function district14(lights){
       for(let i=0;i<3;i++){rnd();rnd();rnd();rnd();rnd()}
       continue
     }
+    // Reserve both halves of the mall site, retaining the seeded foot traffic.
+    if(b===2&&j<2&&(x===60&&side>0||x===120&&side<0)){
+      for(let n=0;n<(x===60?8:3);n++){
+        const pz=z+(rnd()-.5)*(span-3);
+        people(x+side*(w+1.1+rnd()*1.79),pz,n%2?pi:0)
+      }
+      continue
+    }
     lots8.push([axis,-z,side,span,tower,k,H,k%16]);
     const mx=outer+side*thick/2;
     const open21=z> -450&&z<103&&thick>5.1;
@@ -7831,6 +7839,7 @@ function district14(lights){
    for(let z=-168;z<-96;z+=10)lights.push([179+s*5,z,5,6,'#ffc880',.72]);
    for(let z=-348;z<-306;z+=9)lights.push([120+s*6,z,6,6,'#48dbff',.88])
  }
+ lights.push([70,-179,10,10,'#ffac4a',1.24]);
  for(let x=72;x<=106;x+=7)lights.push([x,-182,7,6,'#ffb15c',.72]);
  // Open-front booths. The stock sits at three depths, behind independent
  // rails, pin lights and bashed-up plywood display tables.
@@ -13611,19 +13620,13 @@ function landmarkArt295(){
  }
  const snow='#fffef4',ink='#0a111e';
  tile(0,()=>{
-   fade(0,0,512,256,'#253849','#08101e','#1a3544');
-   for(const [x,y,w,h] of [[102,21,71,129],[181,38,61,112],[255,61,75,89],[336,26,70,124]]){
-     fade(x,y,w,h,'#fff398','#ffad21','#eb6207');
-     path('M'+x+' '+y+'l19 -10v'+h+'l-19 10Z','#de5906');
-     path('M'+x+' '+y+'l19 -10h'+w+'l-19 10Z','#ffc851')
-   }
-   c.shadowBlur=9;c.shadowColor='#5293ff';
-   label('LANGHAM',256,184,60,464,snow);label('P L A C E',256,231,45,316,snow)
+   label('LANGHAM',256,67,112,490,snow);
+   label('P L A C E',256,185,100,390,snow)
  });
  tile(1,()=>{
-   fade(0,0,512,256,'#243648','#080f19');
-   label('朗 豪 坊',256,89,116,415,'#ffb44b',Er);
-   label('LANGHAM PLACE',256,197,60,460,snow)
+   fade(0,0,512,256,'#101923','#263948');
+   label('朗 豪 坊',113,128,150,182,'#ffc475',Er);
+   label('LANGHAM PLACE',355,128,103,269,snow)
  });
  for(let i=0;i<3;i++)tile(2+i,()=>{
    fade(0,0,512,256,'#28303a','#090b11','#15151d');
@@ -13772,10 +13775,48 @@ vec3 signColor22(float id,vec2 s){
    float a=smoothstep(.124,1.76,pt.y);
    float side=.93+.091*N.y-.05*N.x;
    vec3 fill=(light*.259+spill*.195)*(1.-smoothstep(5.,20.,pt.y));
-   if(id>=300.&&id<316.){
+   if(id==316.||id==317.||id==318.){
+     bool mall=id==317.;
+     vec2 grid=vec2(uv.x/(mall?1.53:1.31),pt.y/(mall?3.3:4.));
+     vec2 f=fract(grid),aa=clamp(fwidth(grid)*.54,.001,.24);
+     vec2 seam=smoothstep(.475-aa,.49+aa,abs(f-.5));
+     float room=hash17(floor(grid*vec2(.25,1.)));
+     float panel=hash17(floor(grid));
+     float recess=clamp(dot(V,N),.25,1.);
+     float ceiling=fract(grid.y+.22*V.y/recess);
+     float strip=smoothstep(.84,.91,ceiling)*(1.-smoothstep(.94,.99,ceiling));
+     float warm=step(.53,room);
+     float on=step(mall?.41:.57,room);
+     vec3 lamp=mix(vec3(.39,.67,.87),vec3(1.,.53,.18),warm);
+     vec3 glass=vec3(.007,.022,.043)+env*(.14+.33*rim);
+     glass+=vec3(.021,.057,.089)*(.2+panel);
+     glass+=vec3(.07,.14,.23)*pow(abs(dot(N,vec3(.64,0.,-.77))),12.);
+     float roomLight=(.14+.19*panel+.55*strip)*on;
+     if(mall){
+       // Dark spandrel behind the applied letters. The sloping ceiling
+       // reflections and floor lights continue around both corner returns.
+       float bay=step(.57,room)*step(14.9,pt.y);
+       float spot=1.-smoothstep(.028,.097,length(vec2(f.x-.5,ceiling-.79)));
+       roomLight=bay*(.19+.24*strip+.21*panel)+.8*spot*step(.33,room);
+       lamp=vec3(1.,.55,.164);
+       glass*=.72;
+     }
+     glass+=lamp*roomLight*(.6+.4*recess);
+     glass*=.52+.48*smoothstep(.08,.22,f.y);
+     if(id==318.)glass=mix(vec3(.054,.27,.54),vec3(.53,.92,1.),smoothstep(.3,.92,uv.x-floor(uv.x)))+.12*env;
+     color=mix(glass,vec3(.06,.1,.14)+.15*env,max(seam.x,seam.y)*.88);
+     if(!mall)color+=vec3(.11,.17,.24)*seam.x;
+     if(id==317.)color+=vec3(.058,.031,.009)*exp(-.4*abs(pt.y-12.));
+   }else if(id==319.){
+     float facing=dot(N,vec3(-.83,0.,-.56));
+     color=mix(vec3(.55,.113,.007),vec3(1.12,.32+.23*uv.y,.018),smoothstep(.35,.86,facing));
+     color+=.18*pow(max(0.,dot(V,N)),18.)+.08*env;
+   }else if(id>=300.&&id<316.){
      float tile=id-300.;
      vec2 cell=vec2(mod(tile,4.),3.-floor(tile/4.));
-     color=texture2D(shops295,(cell+.008+.984*uv)*.25).rgb;
+     vec4 print295=texture2D(shops295,(cell+.008+.984*uv)*.25);
+     if(id==300.&&print295.a<.35)discard;
+     color=print295.rgb;
      color*=(id==308.||id==309.||id==310.?.87:1.07)+.1*fine.g;
      color+=env*(.05+.13*rim);
    }else if(id<.5){
@@ -14453,31 +14494,125 @@ else if(id==71.){
  }
  // Bring the three shopping districts onto the timed circuit. Keep the
  // older off-course entrances accessible in free roam.
- const mall=at(89,-179.35,le);
- batch('Argyle • Langham Place',89,-175,130,false,()=>{
+ // Argyle / Sai Yeung Choi. This block replaces four lots. The curved
+ // corner is centred at (80,-168), with its doors facing north-west.
+ const mall=at(89,-157,le);
+ batch('Argyle • Langham Place',89,-157,455,false,()=>{
    const {box,quad,lit}=mall;
-   const tower=wrap17(mall,1,-14,15,14,7,6);
-   tower(18,0,155,-2,chrome,58);
-   tower(155,-2,161,-4,chrome,60);
-   tower(161,-4,161.5,-4,0xffc15a,4);
-   box(1,161,-14,20,1,19,chrome,2);
-   const podium=wrap17(mall,0,-10,21.6,11,3,5);
-   podium(3.4,0,22,0,chrome,60);
-   for(let y of [5,12,21.8])podium(y,.16,y+.16,.16,chrome,2);
-   for(let j=-2;j<=2;j++){
-     const u=j*7.58;
-     box(u,2,-.4,7.6,3.8,1.2,iron);
-     quad(u,1.83,.23,7.52,3.36,[14,15,17,15,13][j+2],0xfffbe9);
-     for(let k=-2;k<=2;k++)box(u+1.52*k,1.82,1.39,.076,3.44,.103,chrome,2);
-     box(u,3.57,1.12,7.58,.22,2.1,iron,2);
-     lit(u,3.44,1.97,7.55,.035,.16);
-     quad(u,4.3,1.35,7.55,1.35,[303,315,301,315,303][j+2])
+   const dark=0x162837,ice=0xa3ddff,gold=0xffbb57;
+   // Continuous distance UV around each floor, including the rounded ends.
+   // A raked crown rises towards the west above a recessed mechanical level.
+   const sides=52;
+   function point(i,y,r,tilt=0){
+     const a=i*2*le/sides;
+     return mall.P(2.6+r*ne(a),y+tilt*ne(a),1.6+r*1.075*fe(a))
    }
-   // Two street-facing facets return around the glass corner.
-   for(let [u,y,w,angle,width,height,id] of [[3.5,8.62,1.26,0,10.6,6.45,301],[15,8.62,2.09,.24,6.45,6.45,300],[.2,15,1.27,0,7,6,300]]){
-     box(u,y,w,width+.18,height+.18,.35,iron,2,angle);
-     quad(u+.19*ne(angle),y,w+.19*fe(angle),width,height,id,Ct,angle);
-     box(u,y-height*.5,w,width,.055,.39,0xff9621,4,angle)
+   function skin(y,r,h,t,id,col=chrome,a=0,b=0){
+     const strip=Array.from({length:sides+1},(_,i)=>[point(i,y,r,a),point(i,h,t,b)]);
+     E(0,0,0,1,1,1,col,id,0,sheet17(strip))
+   }
+   skin(26,16.7,39,18,316);
+   skin(39,18,194,15.9,316);
+   for(const y of [39,79,119,159,193]){
+     const r=18.18-(y-39)*2.1/155;
+     skin(y,r,y+.84,r,2);
+     skin(y+.84,r,y+1.08,r,4,ice)
+   }
+   for(const i of [0,1,12,13,26,27,38,39]){
+     Kn(point(i,39,18.14),point(i,194,16.04),.27,.31,ice,4)
+   }
+   skin(194,15.9,201,15.8,2);
+   skin(198,16.1,213,15.1,318,ice,0,8);
+   skin(213,15.1,215,14.8,4,0xffcc60,8,8);
+   skin(215,14.8,215,0,2,chrome,8,8);
+   skin(194,16.1,194.55,16.1,4,gold);
+   // Full-height curtain wall, not a flat return behind street signs.
+   const podium=wrap17(mall,0,0,21,23,12,12);
+   podium(6.6,0,28,0,chrome,317);
+   for(let y of [6.6,16,26.8]){
+     podium(y,.14,y+.52,.14,dark,2);
+     podium(y+.52,.15,y+.64,.15,y===16?gold:ice,4)
+   }
+   podium(27.96,0,28.5,-.6,chrome,2);
+   podium(28.5,-.6,28.5,-11.9,dark,2);
+   box(0,28,0,19,.77,23,dark,2);
+   // Ground arcade. Leave a 12 m chord open for the recessed atrium.
+   const ring=[];
+   for(let j=0;j<4;j++)for(let k=0;k<=12;k++){
+     if(j===0&&k>2&&k<10)continue;
+     const a=(j+k/12)*half;
+     const p=y=>mall.P((j<2?9:-9)+12*ne(a),y,(j===0||j===3?11:-11)+12*fe(a));
+     ring.push([p(.11),p(6.62)])
+   }
+   ring.push(ring[0]);
+   for(const strip of [ring.slice(0,3),ring.slice(3)]){
+     E(0,0,0,1,1,1,dark,317,0,sheet17(strip))
+   }
+   // Radiating posts and curved canopy surround the cutaway entrance.
+   function corner(a,r){
+     return at(80-r*ne(a),-168-r*fe(a),le+a)
+   }
+   for(let k=0;k<=12;k++){
+     const a=k*half/12,p=corner(a,12.14);
+     p.box(0,16.8,0,.096,20.3,.12,chrome,2);
+     if(k<=2||k>=10)p.box(0,3.38,0,.18,6.48,.25,iron,2);
+     if(k===12)continue;
+     const f=corner(a+half/24,12.9);
+     f.box(0,5.98,-.68,1.91,.35,3.9,dark,2);
+     f.lit(0,5.93,1.29,1.89,.115,.08,0xffebbe);
+     f.lit(0,5.78,.38,.18,.03,.18)
+   }
+   const hall=corner(le/4,10.4);
+   // The rounded setback exposes a triangle beyond the old square paving.
+   box(12.8,.064,15.6,12.2,.15,11.2,0xb19e83,57);
+   hall.box(0,.158,-3.7,12.4,.025,10.6,0xc5af90,1);
+   hall.box(0,6.16,-3.1,12.5,.86,9.8,0xd59c63,8);
+   hall.box(0,3.06,-9,12.6,6,.2,0x451e0d);
+   // Light wells, gallery rail and stone fins behind the escalator.
+   for(let i=-4;i<=4;i++){
+     hall.box(i*1.39,3,-8.68,1.23,5.86,.33,0xe79842,8);
+     hall.lit(i*1.39,4.73,-8.49,.83,.16,.04,0xffb751);
+     hall.lit(i*1.39,1.61,-8.49,.81,1.84,.04,0xffcd78)
+   }
+   for(let y of [3.3,4.2]){
+     hall.box(0,y,-7.65,12,.21,.54,chrome,2);
+     hall.lit(0,y,-7.35,12,.04,.1,0xffdd99)
+   }
+   for(const d of [-1,1]){
+     hall.box(6*d,3,-4.44,.21,6,9,0x7c492d,1);
+     for(let j=0;j<4;j++){
+       hall.box(5.81*d,3,-1-j*2,.27,5.8,1.86,0xb38042,8);
+       hall.lit(5.65*d,3,-1.7-j*2,.06,5.71,.09,0xffdd9a);
+       hall.lit(3.73*d,5.62,-1-j*1.72,.49,.14,.49,0xffb44e)
+     }
+     hall.box(d*5.86,3.12,.08,.39,6,.38,chrome,2);
+     if(d>0)for(let i=0;i<4;i++)hall.lit(0,5.71,-i*1.86,11.95,.06,.19,0xffc675);
+     hall.link([1.29*d,.44,-2],[1.29*d,4.63,-7.5],.23,chrome,2);
+     hall.link([1.32*d,.25,-2],[1.32*d,4.44,-7.5],.064,gold,4);
+     hall.link([1.29*d,1.18,-2],[1.29*d,5.37,-7.5],.09,ice,4)
+   }
+   for(let i=0;i<16;i++){
+     hall.box(0,.22+i*.261,-2.1-i*.345,2.45,.27,.36,iron,2);
+     hall.box(0,.348+i*.261,-1.91-i*.345,2.44,.037,.05,ivory,8)
+   }
+   for(let k=-3;k<=3;k++)if(k)hall.box(k*1.82,2.16,.03,.092,4.02,.13,chrome,2);
+   hall.lit(0,4.21,.04,11.8,.09,.26,0xffe6b7);
+   hall.quad(0,4.94,.14,10.95,1.28,301);
+   // Separate folded amber blades. Letters have no opaque backing board.
+   const badge=corner(.665,12.31);
+   for(const [u,h,yaw] of [[-2.85,4.04,.37],[-.98,3.61,-.36],[.98,2.61,.36],[2.85,3.92,-.36]]){
+     badge.box(u*.855,10.21+h*.45,0,1.66,h*.9,.82,0xff970d,319,yaw);
+   }
+   badge.quad(0,8.73,.59,7.64,2.37,300);
+   // Recessed retail at each side, with a luminous fluted fascia.
+   for(const [site,id,stock] of [[at(89,-180.12,le),303,14],[at(67.87,-157,-half),315,15]]){
+     site.quad(0,2.13,.04,14.3,3.92,stock);
+     for(let k=-4;k<=4;k++)site.box(k*1.79,2.17,.21,.09,4,.22,chrome,2);
+     site.box(0,5.36,.32,14.6,2.48,.69,dark,2);
+     site.quad(0,5.31,.68,8.62,2,id);
+     site.lit(0,4.14,.68,14.6,.104,.18);
+     for(let d of [-1,1])for(let n=0;n<9;n++)
+       site.box(d*(4.56+n*.31),5.37,.73,.117,2.28,.14,n%3?chrome:ice,n%3?2:4)
    }
  });
  // Rows share culling and a material. Recessed back boards, separate
@@ -15225,6 +15360,15 @@ else if(id==71.){
 }
 
 const showPlaces17=buildPlaces17();
+// The 223 m tower's bounding sphere also encloses large parts of Nathan
+// Road. Test its tight world-space box for each eye, including the mirror.
+const mall296=di.children.find(m=>m.name==='Argyle • Langham Place');
+const view296=new go(),matrix296=rn.projectionMatrix.clone();
+function mallInView296(camera){
+ camera.updateMatrixWorld();
+ matrix296.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+ return view296.setFromProjectionMatrix(matrix296).intersectsBox(mall296.geometry.boundingBox)
+}
 // Nathan Road / Argyle Street. One unwrapped material, real corner geometry.
 // Station increases west to east along the fascia then curves north; depth
 // is positive towards the street. The back and the podium close the parcel.
@@ -16514,7 +16658,10 @@ function reflect29(){
  yr.up.set(scale*g,1-scale,0);yr.projectionMatrix.copy(rn.projectionMatrix);
  yr.lookAt(Os.x+b*g,Os.y-b,Os.z)
 }
-var Xh=0,qh=0;function Q0(){platforms294(),showMarket293(),signs26.show(),showQuay24(),showCorner22(),updateCoat(),scene8(),showPlaces17(),wy(),showStreet15(),illuminate9(),market.tick(),drawFleet282(),showHeads282(),Jv(),reflect29(),Ws.visible=!1,tl.position.copy(yr.position);let n=true;if(n)for(let e of Nh)e.m.count=zi<.72?e.near:e.medium;if(limitMirror17(),Mi.setRenderTarget(cd),Mi.render(di,yr),Xh=Mi.info.render.calls,qh=Mi.info.render.triangles,n)for(let e of Nh)e.m.count=e.full;Ws.visible=!0,tl.position.copy(rn.position),optics.begin(),Mi.getDrawingBufferSize(Yo.size.value),Mi.render(di,rn),Xh+=Mi.info.render.calls,qh+=Mi.info.render.triangles,optics.finish()}var lt="#ffda3e",st="#f7f9ff",fl="#bec6df",Bi="#0b0d1e",dl="#ff485c",pl="#50f9e8",V=im,ml=[];function On(n,e){V.fillStyle=e,V.beginPath(),n.forEach(([t,i],r)=>r?V.lineTo(t,i):V.moveTo(t,i)),V.closePath(),V.fill()}function Yn(n,e,t,i,r,s,o){V.beginPath(),V.roundRect(n,e,t,i,r),V.fillStyle=s,V.fill(),o&&(V.lineWidth=1.3,V.strokeStyle=o,V.stroke())}function Ae(n,e,t,i,r=st,s="left",o=!1,a=0,l=800,c=ri){if(V.save(),V.translate(e,t),o&&i>=20&&V.transform(1,0,-.17,1,0,0),V.font=l+" "+i+"px "+c,V.textAlign=s,V.textBaseline="middle",V.fillStyle=r,typeof n=="string"&&/^\d[0-9:.]+$/.test(n)){let u=V.measureText("0").width,f=u*n.replace(/\D/g,"").length+V.measureText(n.replace(/\d/g,"")).width,h=s==="center"?-f/2:s==="right"?-f:0;V.textAlign="center";for(let d of n){let p=d===":"||d==="."?V.measureText(d).width:u;V.fillText(d,h+p*.5,0),h+=p}}else V.fillText(n,0,0);V.restore()}function Wt(n,e,t,i,r=0,s=0,o=wt){V.beginPath(),V.arc(n,e,t,s,o),r?(V.strokeStyle=i,V.lineWidth=r,V.stroke()):(V.fillStyle=i,V.fill())}function ki(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(Math.floor(n)%60).padStart(2,"0")+"."+String(Math.floor(n*100)%100).padStart(2,"0")}function es(n,e,t,i,r){ml.push({x:n,y:e,w:t,h:i,key:r})}function Uh(n,e,t,i=26){Yn(e,t-12,i,24,5,"#fafbff1a","#ffffff90"),Ae(n,e+i/2,t+1,14,st,"center")}// Both maps are derived from the same signed arc lengths as the race.
+var Xh=0,qh=0;function Q0(){platforms294(),showMarket293(),signs26.show(),showQuay24(),showCorner22(),updateCoat(),scene8(),showPlaces17(),wy(),showStreet15(),illuminate9(),market.tick(),drawFleet282(),showHeads282(),Jv(),reflect29(),Ws.visible=!1,tl.position.copy(yr.position);const showMall=mall296.visible;
+mall296.visible=showMall&&mallInView296(yr);
+let n=true;if(n)for(let e of Nh)e.m.count=zi<.72?e.near:e.medium;if(limitMirror17(),Mi.setRenderTarget(cd),Mi.render(di,yr),Xh=Mi.info.render.calls,qh=Mi.info.render.triangles,n)for(let e of Nh)e.m.count=e.full;mall296.visible=showMall&&mallInView296(rn);
+Ws.visible=!0,tl.position.copy(rn.position),optics.begin(),Mi.getDrawingBufferSize(Yo.size.value),Mi.render(di,rn),Xh+=Mi.info.render.calls,qh+=Mi.info.render.triangles,optics.finish()}var lt="#ffda3e",st="#f7f9ff",fl="#bec6df",Bi="#0b0d1e",dl="#ff485c",pl="#50f9e8",V=im,ml=[];function On(n,e){V.fillStyle=e,V.beginPath(),n.forEach(([t,i],r)=>r?V.lineTo(t,i):V.moveTo(t,i)),V.closePath(),V.fill()}function Yn(n,e,t,i,r,s,o){V.beginPath(),V.roundRect(n,e,t,i,r),V.fillStyle=s,V.fill(),o&&(V.lineWidth=1.3,V.strokeStyle=o,V.stroke())}function Ae(n,e,t,i,r=st,s="left",o=!1,a=0,l=800,c=ri){if(V.save(),V.translate(e,t),o&&i>=20&&V.transform(1,0,-.17,1,0,0),V.font=l+" "+i+"px "+c,V.textAlign=s,V.textBaseline="middle",V.fillStyle=r,typeof n=="string"&&/^\d[0-9:.]+$/.test(n)){let u=V.measureText("0").width,f=u*n.replace(/\D/g,"").length+V.measureText(n.replace(/\d/g,"")).width,h=s==="center"?-f/2:s==="right"?-f:0;V.textAlign="center";for(let d of n){let p=d===":"||d==="."?V.measureText(d).width:u;V.fillText(d,h+p*.5,0),h+=p}}else V.fillText(n,0,0);V.restore()}function Wt(n,e,t,i,r=0,s=0,o=wt){V.beginPath(),V.arc(n,e,t,s,o),r?(V.strokeStyle=i,V.lineWidth=r,V.stroke()):(V.fillStyle=i,V.fill())}function ki(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(Math.floor(n)%60).padStart(2,"0")+"."+String(Math.floor(n*100)%100).padStart(2,"0")}function es(n,e,t,i,r){ml.push({x:n,y:e,w:t,h:i,key:r})}function Uh(n,e,t,i=26){Yn(e,t-12,i,24,5,"#fafbff1a","#ffffff90"),Ae(n,e+i/2,t+1,14,st,"center")}// Both maps are derived from the same signed arc lengths as the race.
 // The small one looks ahead. The larger one shows the entire lap.
 const trace16=[];
 for(let b of fn.slice(0,track16)){

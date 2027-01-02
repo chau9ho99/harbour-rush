@@ -5,7 +5,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const marks = {
-  map:0, mallApproach:66, shoeApproach:214, fishApproach:0, langham:86, sneakers:231, goldfish:0, wide:73, bags:0, start:0, neon:5320, wet:10, skyline:3350, argyle:113, avenue:62, eastEnd:142, busStop:98, arterial:81, faYuen:236, nelson:318, market:404, entry:378, goods:400, canopy:390, crowd:410,
+  map:0, corner:88, tower:62, distantLP:40, skylineLP:40, nathanLP:34, mallEarly:49, mallApproach:66, shoeApproach:214, fishApproach:0, langham:86, sneakers:231, goldfish:0, wide:73, bags:0, start:0, neon:5320, wet:10, skyline:3350, argyle:113, avenue:62, eastEnd:142, busStop:98, arterial:81, faYuen:236, nelson:318, market:404, entry:378, goods:400, canopy:390, crowd:410,
   soy:585, east:784, yimPoFong:856, waterloo:942, dundas:1065,
   choi:1344, north:1662, mongKok:1934, west:2140, harbour:2850,
   ramp:3215, deck:3426, pier:4460, finish:5190
@@ -23,6 +23,18 @@ function capture(){
     $t=name==='map';
     j0(1/60);rn.updateMatrixWorld(true);
     // Low detail shot. The planar mirror needs the same aim as the eye.
+    const views={
+      corner:[63,1.7,-186,74,8,-176,78],
+      tower:[49,1.7,-194,85,56,-160,99],
+      distantLP:[-91,1.65,-195,86,77,-163,69],
+      skylineLP:[-94,58,-199,85,94,-158,72],
+      nathanLP:[0,1.65,-192,88,61,-157,86]
+    };
+    if(views[name]){
+      const [x,y,z,a,b,c,fov]=views[name];
+      rn.position.set(x,y,z);Os.set(a,b,c);rn.fov=fov;
+      rn.updateProjectionMatrix();rn.lookAt(Os);rn.updateMatrixWorld(true)
+    }
     if(name==='wet'){
       rn.position.set(-3.4,.39,-166);
       Os.set(-8,1.02,-191);

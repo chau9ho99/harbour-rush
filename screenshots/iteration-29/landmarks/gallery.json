@@ -1,0 +1,68 @@
+{
+  "build": "29.5.0-landmarks",
+  "langham": {
+    "calls": 84,
+    "triangles": 154832,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      56.13885142487144,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "sneakers": {
+    "calls": 73,
+    "triangles": 151048,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      179.9632,
+      1.411,
+      -162.85229715025713
+    ],
+    "street": "Fa Yuen Street",
+    "gl": 0
+  },
+  "goldfish": {
+    "calls": 73,
+    "triangles": 124838,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      118.77696,
+      1.411,
+      -314.13
+    ],
+    "street": "Tung Choi Street",
+    "gl": 0
+  },
+  "wide": {
+    "calls": 86,
+    "triangles": 180992,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      43,
+      5,
+      -198
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "bags": {
+    "calls": 61,
+    "triangles": 75332,
+    "width": 1152,
+    "height": 720,
+    "eye": [
+      125,
+      1.55,
+      -330
+    ],
+    "street": "Tung Choi Street",
+    "gl": 0
+  }
+}

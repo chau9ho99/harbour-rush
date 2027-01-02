@@ -12,6 +12,25 @@ async function test(){
  });
  const eyes=[[46,-193,95,-193],[103,-192,154,-192],[-20.46,-194.243,-20.427,-204],[722.2,-365,722.21,-244],[155.1,-186,152.6,-203],[0,-162,0,-206],[113.1,-404,109,-397],[121,-65,121,-35],[115,-48,113,-39]];
  const stats={street:types(street),parties:types(group),inside:Um.length-street.length,checks:0,maxPeople:0};
+ // Check the final world-space geometry, including the projecting signs.
+ stats.landmarks={};
+ for(const [name,clearance,lo,hi] of [
+   ['Argyle • Langham Place',(x,z)=>z+182.7,64,114.4],
+   ['Fa Yuen • Sneakers Street',(x,z)=>Math.abs(x-179)-4.3,-182.7,-88.9],
+   ['Tung Choi • Goldfish Street',(x,z)=>Math.abs(x-120)-5.6,-355.7,-301.6]
+ ]){
+   const mesh=di.children.find(m=>m.name===name);
+   if(!mesh)throw Error('Missing '+name);
+   const p=mesh.geometry.getAttribute('position');
+   let gap=Infinity;
+   for(let i=0;i<p.count;i++){
+     const x=p.getX(i),z=p.getZ(i),along=name.startsWith('Argyle')?x:z;
+     if(!(along>lo&&along<hi))throw Error(name+' extends into a junction');
+     gap=Math.min(gap,clearance(x,z))
+   }
+   if(!(gap>0&&gap<4))throw Error(name+' kerb gap '+gap);
+   stats.landmarks[name]=gap
+ }
  // Check the actual merged stock and trim vertices, including distant stalls.
  const booths=di.children.filter(m=>m.material?.uniforms?.goods293);
  if(booths.length){
@@ -35,7 +54,9 @@ async function test(){
    for(const batch of Nh)for(const a of batch.items){
      const tile=batch.paint[a.i+3];
      if(tile>=914&&tile<=925&&!batch.block16){
-        checkFootprint(a.x,a.z,179);faYuen++
+        checkFootprint(a.x,a.z,179);
+        if(a.z<14)throw Error('Stall in Sneakers Street shop row');
+        faYuen++
      }
    }
    if(!faYuen||marketBays294.length!==50)throw Error('Missing market displays');

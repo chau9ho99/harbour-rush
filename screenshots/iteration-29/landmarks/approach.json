@@ -1,0 +1,42 @@
+{
+  "build": "29.5.0-landmarks",
+  "mallApproach": {
+    "calls": 57,
+    "triangles": 105673,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      36.13885142487144,
+      1.411,
+      -193.1056
+    ],
+    "street": "Argyle Street",
+    "gl": 0
+  },
+  "shoeApproach": {
+    "calls": 54,
+    "triangles": 93560,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      179.7747438499793,
+      1.411,
+      -180.14250529503258
+    ],
+    "street": "Fa Yuen Street",
+    "gl": 0
+  },
+  "fishApproach": {
+    "calls": 59,
+    "triangles": 97695,
+    "width": 488,
+    "height": 1055,
+    "eye": [
+      118.90276013009994,
+      1.411,
+      -308.311737159934
+    ],
+    "street": "Tung Choi Street",
+    "gl": 0
+  }
+}
